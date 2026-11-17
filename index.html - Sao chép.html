@@ -1,488 +1,744 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>VoiceStudio — Tạo giọng đọc MC chuyên nghiệp</title>
-<meta name="description" content="Tool tạo giọng đọc tiếng Việt chuyên nghiệp phong cách MC, miễn phí, powered by FPT AI."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBC201 — Ôn Thi Trắc Nghiệm</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#08080f;
-  --bg2:#0d0d1a;
-  --bg3:#111120;
-  --card:#0f0f1e;
-  --card2:#141428;
-  --border:#1e1e38;
-  --border2:#2a2a48;
-  --accent:#5a5aff;
-  --accent2:#7070ff;
-  --accent-dim:#1a1a40;
-  --text:#e8e8f0;
-  --text2:#9090b0;
-  --text3:#505070;
-  --green:#22c55e;
-  --green-bg:#0d1f10;
-  --green-border:#1a3a1e;
-  --red:#f87171;
-  --red-bg:#1f0d0d;
-  --red-border:#3a1a1a;
-  --radius:8px;
-  --radius-lg:14px;
-}
-html{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
-body{min-height:100vh;padding:0 0 4rem}
-
-/* Layout */
-.container{max-width:680px;margin:0 auto;padding:0 1.25rem}
-
-/* Header */
-.header{padding:2rem 0 1.5rem;border-bottom:0.5px solid var(--border);margin-bottom:2rem}
-.header-inner{display:flex;align-items:center;gap:14px}
-.logo{width:42px;height:42px;border-radius:10px;background:var(--accent-dim);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo svg{width:22px;height:22px;stroke:var(--accent2);stroke-width:1.5;fill:none}
-.brand h1{font-size:20px;font-weight:600;letter-spacing:-0.02em;color:var(--text)}
-.brand p{font-size:13px;color:var(--text2);margin-top:2px}
-.badge-free{display:inline-block;background:var(--green-bg);border:0.5px solid var(--green-border);color:var(--green);font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle;letter-spacing:0.03em}
-
-/* Section label */
-.section-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:10px}
-.section-label i{font-size:13px}
-
-/* Card */
-.card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem}
-
-/* API Key */
-.api-row{display:flex;gap:8px}
-.api-input{flex:1;background:#050510;border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:'JetBrains Mono',monospace;padding:0 12px;height:38px;outline:none;transition:border-color 0.15s}
-.api-input:focus{border-color:var(--accent)}
-.api-input::placeholder{color:var(--text3)}
-.icon-btn{width:38px;height:38px;background:var(--card2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.15s,color 0.15s;flex-shrink:0}
-.icon-btn:hover{border-color:var(--border2);color:var(--text)}
-.icon-btn i{font-size:16px}
-.hint{font-size:12px;color:var(--text3);margin-top:7px}
-.hint a{color:var(--accent2);text-decoration:none}
-.hint a:hover{text-decoration:underline}
-
-/* Voice grid */
-.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:480px){.voice-grid{grid-template-columns:1fr}}
-.voice-card{background:#080814;border:0.5px solid var(--border);border-radius:var(--radius);padding:11px 13px;cursor:pointer;transition:border-color 0.15s,background 0.15s;position:relative;user-select:none}
-.voice-card:hover{border-color:var(--border2);background:#0a0a18}
-.voice-card.active{border-color:var(--accent);background:var(--accent-dim)}
-.voice-card.active::after{content:'';position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--accent2)}
-.voice-name{font-size:13px;font-weight:500;color:var(--text)}
-.voice-meta{font-size:11px;color:var(--text2);margin-top:1px}
-.voice-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;margin-top:5px;background:#15152a;color:#8080c0;border:0.5px solid #2a2a50;letter-spacing:0.02em}
-.voice-card.active .voice-tag{background:#1a1a40;border-color:#4040a0;color:#a0a0e0}
-
-/* Speed */
-.speed-row{display:flex;align-items:center;gap:12px}
-.speed-label{font-size:12px;color:var(--text3);flex-shrink:0}
-input[type=range]{-webkit-appearance:none;flex:1;height:3px;border-radius:2px;background:var(--border2);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg);cursor:pointer}
-.speed-val{font-size:13px;font-weight:500;color:var(--accent2);min-width:28px;text-align:right;font-family:'JetBrains Mono',monospace}
-
-/* Textarea */
-.script-wrap{position:relative}
-textarea{width:100%;min-height:130px;background:#050510;border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:14px;line-height:1.75;padding:12px;font-family:'Inter',sans-serif;resize:vertical;outline:none;transition:border-color 0.15s}
-textarea:focus{border-color:var(--accent)}
-textarea::placeholder{color:var(--text3)}
-.char-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.char-count{font-size:11px;color:var(--text3)}
-.char-count .num{color:var(--accent2);font-family:'JetBrains Mono',monospace}
-.char-warn{font-size:11px;color:var(--red);display:none}
-
-/* Generate button */
-.generate-btn{width:100%;height:46px;background:var(--accent);border:none;border-radius:var(--radius);color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background 0.15s,transform 0.1s;margin-bottom:1rem;letter-spacing:-0.01em}
-.generate-btn:hover{background:var(--accent2)}
-.generate-btn:active{transform:scale(0.99)}
-.generate-btn:disabled{background:#1a1a38;color:#404060;cursor:not-allowed;transform:none}
-.generate-btn i{font-size:19px}
-
-/* Status */
-.status{border-radius:var(--radius);padding:11px 14px;font-size:13px;display:none;align-items:center;gap:9px;margin-bottom:1rem}
-.status.loading{display:flex;background:#0d0d20;border:0.5px solid #2a2a50;color:#8080c0}
-.status.error{display:flex;background:var(--red-bg);border:0.5px solid var(--red-border);color:var(--red)}
-.status.success{display:flex;background:var(--green-bg);border:0.5px solid var(--green-border);color:var(--green)}
-.status i{font-size:16px;flex-shrink:0}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spin{animation:spin 1s linear infinite}
-
-/* Player */
-.player-card{background:var(--card2);border:0.5px solid var(--accent);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;display:none}
-.player-card.visible{display:block}
-.player-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.player-info h3{font-size:14px;font-weight:500;color:var(--text)}
-.player-info p{font-size:12px;color:var(--text2);margin-top:2px}
-.player-actions{display:flex;align-items:center;gap:7px}
-.play-btn{width:42px;height:42px;border-radius:50%;background:var(--accent);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
-.play-btn:hover{background:var(--accent2)}
-.play-btn i{font-size:18px}
-.dl-btn{width:36px;height:36px;border-radius:var(--radius);background:var(--card);border:0.5px solid var(--border2);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s,color 0.15s}
-.dl-btn:hover{border-color:var(--accent);color:var(--accent2)}
-.dl-btn i{font-size:15px}
-
-/* Waveform */
-.waveform{display:flex;align-items:center;gap:2px;height:44px;background:#060610;border-radius:6px;padding:0 10px;overflow:hidden}
-.bar{border-radius:2px;width:3px;flex-shrink:0;transition:background 0.2s}
-
-/* Footer */
-.footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border)}
-.footer p{font-size:12px;color:var(--text3)}
-.footer a{color:var(--accent2);text-decoration:none}
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c5cfc;
+    --accent2: #fc5c7d;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --gold: #f4c430;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Sora', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(252,92,125,0.06) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+  .header { text-align: center; padding: 40px 0 30px; }
+  .header .badge { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 16px; text-transform: uppercase; }
+  .header h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; margin-bottom: 10px; }
+  .header p { color: var(--muted); font-size: 14px; font-weight: 300; }
+  .stats-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; flex: 1; min-width: 100px; text-align: center; }
+  .stat-num { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent); }
+  .stat-num.correct-num { color: var(--correct); }
+  .stat-num.wrong-num { color: var(--wrong); }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+  .progress-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+  .progress-info span:first-child { color: var(--muted); }
+  .progress-info span:last-child { font-family: 'Space Mono', monospace; color: var(--accent); }
+  .progress-bar { background: var(--border); border-radius: 10px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 10px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 20px; position: relative; overflow: hidden; animation: slideIn 0.4s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .question-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .q-number { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .q-text { font-size: 16px; font-weight: 600; line-height: 1.65; color: var(--text); margin-bottom: 28px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 15px 20px; color: var(--text); font-family: 'Sora', sans-serif; font-size: 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; transition: all 0.2s ease; text-align: left; width: 100%; line-height: 1.5; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(124,92,252,0.08); transform: translateX(4px); }
+  .option-btn:disabled { cursor: default; }
+  .option-label { min-width: 32px; height: 32px; background: var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; flex-shrink: 0; transition: all 0.2s; margin-top: 1px; }
+  .option-btn.correct { background: rgba(34,197,94,0.12); border-color: var(--correct); animation: correctPop 0.4s ease; }
+  .option-btn.correct .option-label { background: var(--correct); color: white; }
+  @keyframes correctPop { 0% { transform: scale(1); } 40% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  .option-btn.wrong { background: rgba(239,68,68,0.1); border-color: var(--wrong); animation: wrongShake 0.4s ease; }
+  .option-btn.wrong .option-label { background: var(--wrong); color: white; }
+  @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  .option-btn.show-correct { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.5); }
+  .option-btn.show-correct .option-label { background: rgba(34,197,94,0.4); color: white; }
+  .feedback { border-radius: 14px; padding: 18px 22px; margin-top: 16px; display: none; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback.correct-fb { display: block; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); }
+  .feedback.wrong-fb { display: block; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); }
+  .feedback-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-title.correct-title { color: var(--correct); }
+  .feedback-title.wrong-title { color: var(--wrong); }
+  .feedback-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .next-btn { display: none; width: 100%; padding: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 14px; color: white; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; transition: all 0.2s; letter-spacing: 0.5px; }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,92,252,0.4); }
+  .next-btn.visible { display: block; }
+  .controls { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .ctrl-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; color: var(--muted); font-family: 'Sora', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+  .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(124,92,252,0.08); }
+  .completion { display: none; text-align: center; padding: 60px 20px; animation: slideIn 0.5s ease; }
+  .completion.visible { display: block; }
+  .completion .trophy { font-size: 72px; margin-bottom: 20px; animation: bounce 1s ease infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+  .completion h2 { font-size: 36px; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+  .completion p { color: var(--muted); margin-bottom: 30px; }
+  .score-big { font-family: 'Space Mono', monospace; font-size: 64px; font-weight: 700; background: linear-gradient(135deg, var(--correct), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 30px; }
+  .restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 14px; color: white; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; padding: 16px 40px; cursor: pointer; transition: all 0.2s; }
+  .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(124,92,252,0.5); }
+  .particle { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 999; animation: fall linear forwards; }
+  @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+  @media (max-width: 600px) { .question-card { padding: 20px; } .q-text { font-size: 14px; } .option-btn { font-size: 13px; padding: 12px 14px; } .stats-bar .stat { min-width: 70px; } }
+  .q-text { white-space: pre-line; }
+  .kbd-hint { text-align: center; color: var(--muted); font-size: 12px; margin: -8px 0 16px; }
+  .kbd-hint kbd { font-family: 'Space Mono', monospace; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+  @media (hover: none) { .kbd-hint { display: none; } }
 </style>
 </head>
 <body>
+<div class="container">
+  <div class="header">
+    <div class="badge">✦ Quizlet Mode ✦</div>
+    <h1>IBC201<br>Ôn Thi Cuối Kỳ</h1>
+    <p>338 câu hỏi trắc nghiệm · Click đáp án để kiểm tra</p>
+  </div>
 
-<header class="header">
-  <div class="container">
-    <div class="header-inner">
-      <div class="logo">
-        <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10a7 7 0 0 1-14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-      </div>
-      <div class="brand">
-        <h1>VoiceStudio <span class="badge-free">FREE</span></h1>
-        <p>Tạo giọng đọc MC chuyên nghiệp · Powered by FPT AI</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num" id="totalStat">338</div><div class="stat-label">Tổng câu</div></div>
+    <div class="stat"><div class="stat-num" id="doneStat">0</div><div class="stat-label">Đã trả lời</div></div>
+    <div class="stat"><div class="stat-num correct-num" id="correctStat">0</div><div class="stat-label">Đúng ✓</div></div>
+    <div class="stat"><div class="stat-num wrong-num" id="wrongStat">0</div><div class="stat-label">Sai ✗</div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info"><span>Tiến độ</span><span id="progressText">0 / 338</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" onclick="shuffleQuestions()" id="shuffleBtn">🔀 Xáo trộn</button>
+    <button class="ctrl-btn" onclick="resetQuiz()" id="resetBtn">↺ Bắt đầu lại</button>
+    <button class="ctrl-btn" id="modeBtn" onclick="toggleMode()">📖 Chỉ câu sai</button>
+  </div>
+
+  <div class="kbd-hint">⌨️ Phím <kbd>1</kbd>–<kbd>5</kbd> chọn đáp án (A–E) · <kbd>→</kbd> câu tiếp · <kbd>←</kbd> câu trước</div>
+
+  <div id="quizArea">
+    <div class="question-card" id="questionCard">
+      <div class="q-number" id="qNumber">CÂU 1 / 338</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-body" id="feedbackBody"></div>
       </div>
     </div>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- API Key -->
-  <div class="card">
-    <div class="section-label"><i class="ti ti-key"></i> FPT AI API Key</div>
-    <div class="api-row">
-      <input class="api-input" id="apiKey" type="password" placeholder="Dán API key vào đây..." autocomplete="off" spellcheck="false"/>
-      <button class="icon-btn" id="eyeBtn" title="Hiện / ẩn key" aria-label="Hiện hoặc ẩn API key">
-        <i class="ti ti-eye" id="eyeIcon"></i>
-      </button>
-    </div>
-    <p class="hint">Lấy key miễn phí tại <a href="https://fpt.ai" target="_blank" rel="noopener">fpt.ai</a> → My Account → API Key · 2.000 ký tự / request, không giới hạn số lần</p>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Câu tiếp theo →</button>
   </div>
 
-  <!-- Voice -->
-  <div class="card">
-    <div class="section-label"><i class="ti ti-microphone"></i> Giọng đọc</div>
-    <div class="voice-grid" id="voiceGrid">
-      <div class="voice-card active" data-voice="leminh">
-        <div class="voice-name">Lê Minh</div>
-        <div class="voice-meta">Nam · Miền Nam</div>
-        <span class="voice-tag">Trầm ấm · MC</span>
-      </div>
-      <div class="voice-card" data-voice="minhquang">
-        <div class="voice-name">Minh Quang</div>
-        <div class="voice-meta">Nam · Miền Bắc</div>
-        <span class="voice-tag">Rõ ràng · Tin tức</span>
-      </div>
-      <div class="voice-card" data-voice="lannhi">
-        <div class="voice-name">Lan Nhi</div>
-        <div class="voice-meta">Nữ · Miền Nam</div>
-        <span class="voice-tag">Nhẹ nhàng · Tự nhiên</span>
-      </div>
-      <div class="voice-card" data-voice="thuminh">
-        <div class="voice-name">Thu Minh</div>
-        <div class="voice-meta">Nữ · Miền Bắc</div>
-        <span class="voice-tag">Chuyên nghiệp</span>
-      </div>
-      <div class="voice-card" data-voice="giahuy">
-        <div class="voice-name">Gia Huy</div>
-        <div class="voice-meta">Nam · Miền Nam</div>
-        <span class="voice-tag">Trẻ · Năng động</span>
-      </div>
-      <div class="voice-card" data-voice="ngoclam">
-        <div class="voice-name">Ngọc Lam</div>
-        <div class="voice-meta">Nữ · Miền Nam</div>
-        <span class="voice-tag">Ấm áp · Podcast</span>
-      </div>
-    </div>
+  <div class="completion" id="completionScreen">
+    <div class="trophy">🏆</div>
+    <h2>Hoàn Thành!</h2>
+    <p>Bạn đã hoàn thành toàn bộ bộ câu hỏi IBC201</p>
+    <div class="score-big" id="finalScore">0%</div>
+    <p id="finalDetail" style="margin-bottom:30px;color:#888"></p>
+    <button class="restart-btn" onclick="resetQuiz()">Ôn lại từ đầu</button>
   </div>
-
-  <!-- Speed -->
-  <div class="card">
-    <div class="section-label"><i class="ti ti-adjustments-horizontal"></i> Tốc độ đọc</div>
-    <div class="speed-row">
-      <span class="speed-label">Chậm</span>
-      <input type="range" id="speedSlider" min="-3" max="3" step="1" value="0"/>
-      <span class="speed-label">Nhanh</span>
-      <span class="speed-val" id="speedVal">0</span>
-    </div>
-  </div>
-
-  <!-- Script -->
-  <div class="card">
-    <div class="section-label"><i class="ti ti-align-left"></i> Nội dung cần đọc</div>
-    <div class="script-wrap">
-      <textarea id="scriptText" placeholder="Nhập văn bản tiếng Việt cần chuyển thành giọng đọc...&#10;&#10;Ví dụ: Xin chào quý vị và các bạn, hôm nay chúng ta sẽ cùng nhau khám phá những điều thú vị nhất trong tuần qua..."></textarea>
-    </div>
-    <div class="char-row">
-      <span class="char-count"><span class="num" id="charCount">0</span> / 2000 ký tự</span>
-      <span class="char-warn" id="charWarn">Vượt giới hạn 2000 ký tự</span>
-    </div>
-  </div>
-
-  <!-- Status -->
-  <div class="status" id="statusMsg">
-    <i class="ti ti-loader spin" id="statusIcon"></i>
-    <span id="statusText"></span>
-  </div>
-
-  <!-- Player -->
-  <div class="player-card" id="playerCard">
-    <div class="player-header">
-      <div class="player-info">
-        <h3 id="playerTitle">Audio đã tạo</h3>
-        <p id="playerSub"></p>
-      </div>
-      <div class="player-actions">
-        <button class="play-btn" id="playBtn" aria-label="Phát hoặc dừng">
-          <i class="ti ti-player-play" id="playIcon"></i>
-        </button>
-        <button class="dl-btn" id="dlBtn" title="Tải về MP3" aria-label="Tải về MP3">
-          <i class="ti ti-download"></i>
-        </button>
-      </div>
-    </div>
-    <div class="waveform" id="waveform"></div>
-    <audio id="audioPlayer" style="display:none"></audio>
-  </div>
-
-  <!-- Generate -->
-  <button class="generate-btn" id="generateBtn">
-    <i class="ti ti-sparkles"></i>
-    Tạo giọng đọc
-  </button>
-
-</main>
-
-<footer class="footer">
-  <div class="container">
-    <p>VoiceStudio · Powered by <a href="https://fpt.ai" target="_blank" rel="noopener">FPT AI TTS</a> · Hoàn toàn miễn phí</p>
-  </div>
-</footer>
+</div>
 
 <script>
-let selectedVoice = 'leminh';
-let audioBlob = null;
-let isPlaying = false;
+const ALL_QUESTIONS = [
+  {"q": "Which term describes the situation where parties depend on each other to achieve their goals?", "opts": ["Conflict", "Competition", "Interdependence", "Independence"], "ans": 2},
+  {"q": "Which definition of culture focuses on behaviors negotiators can observe?", "opts": ["Shared values", "Culture in context", "Culture as learned behavior", "Culture as dialectic"], "ans": 2},
+  {"q": "Which of the following is a key step in the integrative negotiation process?", "opts": ["Surface interests and needs", "Make extreme offers", "Misrepresent information", "Avoid common ground"], "ans": 0},
+  {"q": "What does target setting require?", "opts": ["It requires positive thinking about one's own objectives.", "It requires considering how to package several issues and objectives.", "It requires an understanding of trade-offs and throwaways.", "All of above"], "ans": 3},
+  {"q": "What is negotiation primarily about?", "opts": ["Winning at all costs", "Reaching a mutual agreement", "Avoiding conflicts", "stablishing dominance"], "ans": 1},
+  {"q": "Which is a key step in closing a negotiation?", "opts": ["Opening stance", "Initial offer", "Providing alternatives", "Setting the agenda"], "ans": 2},
+  {"q": "What makes integrative negotiation difficult to achieve?", "opts": ["High trust levels", "Mixed-motive nature of most negotiating situations", "Open communication", "Collaborative goals"], "ans": 1},
+  {"q": "What consequences do negotiators from high uncertainty-avoidance cultures bring to negotiations?", "opts": ["Negotiators will strongly depend on cultivating and sustaining a long-term relationship.", "Negotiators may be more likely to \"swap\" negotiators, using whatever short-term criteria seem appropriate.", "Negotiators may need to seek approval from their supervisors more frequently.", "Negotiators may not be comfortable with ambiguous situations and may be more likely to seek stable rules and procedures when they negotiate."], "ans": 3},
+  {"q": "Which type of leader oversees followers performance and intervenes when there are deviations from established standards?", "opts": ["A contingent reward leader", "An active management-by-exception leader", "A passive management-by-exception leader", "A laissez-faire leader"], "ans": 1},
+  {"q": "What is perception defined as in negotiation?", "opts": ["The process of making offers and counteroffers", "The process by which individuals connect to their environment", "The use of power to influence others", "The method of reaching a final agreement"], "ans": 1},
+  {"q": "Which tactic is typically used to influence the other party's perception of their own resistance point?", "opts": ["Making extreme offers", "Using flattery", "Misrepresenting information", "Offering bribes"], "ans": 0},
+  {"q": "What is the difference between strategy and tactics in negotiation?", "opts": ["Strategy is short-term goals, while tactics are long-term goals", "Strategy is the overall plan, while tactics are short-term moves", "Tactics are the overall plan, while strategy is short-term moves", "Strategy and tactics are the same"], "ans": 1},
+  {"q": "Which type of perceptual distortion involves giving more weight to information that supports one's own point of view?", "opts": ["Stereotyping", "Halo ffect", "Selective Perception", "Projection"], "ans": 2},
+  {"q": "Which of the following is a characteristic of a distributive bargaining situation?", "opts": ["Resources are abundant and flexible", "Goals of one party are in fundamental, direct conflict to another party", "The focus is on long-term relationship building", "Both parties seek to create value and mutual gains"], "ans": 1},
+  {"q": "Which of the following is NOT one of the four important tactical tasks for negotiators?", "opts": ["Assess outcome values and the costs of termination for the other party", "Manage the other party's impressions and modify the other party's perceptions", "Manipulate the actual costs of delay or termination", "Develop a mutual gains strategy"], "ans": 3},
+  {"q": "What is the primary goal in a distributive bargaining situation?", "opts": ["Maximizing one's own share of resources", "Building long-term relationships", "Achieving mutual gains", "Avoiding direct conflict"], "ans": 0},
+  {"q": "Which term describes the point at which a negotiator is indifferent to whether they reach an agreement or not?", "opts": ["Target Point", "Resistance Point", "Settlement Range", "BATNA"], "ans": 1},
+  {"q": "What are the fundamental building blocks of all social encounters?", "opts": ["Perception", "Cognition, including framing and cognitive biases", "motion", "All of the above"], "ans": 3},
+  {"q": "Which of the following statements best describes the difference between bargaining and negotiation according to the text?", "opts": ["Bargaining is used for creating value, while negotiation is used for claiming value.", "Bargaining refers to win-win situations, while negotiation refers to win-lose situations.", "Bargaining describes competitive situations, while negotiation refers to mutually acceptable solutions.", "Bargaining involves formal communication, while negotiation does not."], "ans": 2},
+  {"q": "What does successful negotiation involve?", "opts": ["Resolution of intangibles, such as winning and saving face*", "Management of tangibles**", "Ignoring psychological motivations***", "A and B"], "ans": 3},
+  {"q": "Which behavior is essential for a successful integrative negotiation?", "opts": ["Concealing information", "Focusing on commonalities rather than differences", "Address positions, not needs and interests", "Ignoring the other party's needs"], "ans": 1},
+  {"q": "Which factor facilitates successful integrative negotiation?", "opts": ["Short-time perspectives", "Mixed-motive situations", "Trust", "Competition"], "ans": 2},
+  {"q": "Which strategy is pursued when both substantive outcomes and relationship goals are important?", "opts": ["Avoidance", "Accommodation", "Competition", "Collaboration"], "ans": 3},
+  {"q": "What is the impact of a mixed-motive nature in most negotiation situations?", "opts": ["It leads to a purely competitive outcome", "It eliminates the need for integrative strategies", "It requires a combination of both distributive and integrative tactics", "It simplifies the negotiation process"], "ans": 2},
+  {"q": "How can a negotiator effectively manage the other party's impressions during a distributive bargaining process?", "opts": ["By revealing all their strategic information upfront", "By saying and doing as little as possible to avoid giving away information.", "By consistently agreeing with the other party's demands.", "By ignoring the other party's reactions and focusing only on their own goals."], "ans": 1},
+  {"q": "Which leadership style typically centers its attention on work progress, work procedures, and obstacles that hinder goal achievement?", "opts": ["Participative", "Authoritarian", "Paternalistic", "Laissez-faire"], "ans": 1},
+  {"q": "What does BATNA stand for?", "opts": ["Best Agreement to Negotiate Away", "Best Alternative to a Negotiated Agreement", "Better Alternatives to Negotiate Agreement", "Best Attempt to Negotiate Agreement"], "ans": 1},
+  {"q": "In the context of integrating the dimensions of culture, which of the following are very useful in depicting what countries appear similar in values and to what extent they differ from other country groupings?", "opts": ["Use of pie charts", "Use of concentric circles", "Normal distribution", "Cluster distribution"], "ans": 3},
+  {"q": "In group-oriented cultures", "opts": ["the individual comes before the group's needs.", "decisions are primarily made by senior executives.", "decision making is an efficient, streamlined process.", "negotiators may be faced with a series of discussions over the same issues and materials with many different people."], "ans": 3},
+  {"q": "The concept of criticality in a communication network involves", "opts": ["the degree to which the key individual can exercise discretion in how certain decisions are made or who gains access.", "how visible the task performance is to others in the organization.", "the amount of information that passes through a node, the number of transactions that occur through the node, or the degree to which the node is central to managing information.", "the essentiality of the information that flows through the node to the organization's mission, major task, or key product."], "ans": 3},
+  {"q": "When working to create a new approach that may include aspects of either home culture or adopt practices from a third culture, negotiators are using what approach?", "opts": ["effect symphony", "improvise an approach", "embrace the other party's approach", "employ agents or advisors"], "ans": 0},
+  {"q": "The \"embrace the other party's approach\" strategy involves", "opts": ["adopting completely the approach of the other party.", "both parties making mutual adjustments to find a common process for negotiation.", "creating a new approach that may include aspects of either home culture or practices from a third culture.", "persuading the other party to use your approach."], "ans": 0},
+  {"q": "\"Coordinating adjustment\" involves", "opts": ["adopting completely the approach of the other party.", "making conscious changes to your approach so that it is more appealing to the other party.", "both parties making mutual adjustments to find a common process for negotiation.", "crafting an approach that is specifically tailored to the negotiation situation."], "ans": 2},
+  {"q": "\"Adapting to the other party's approach\" is best used by parties with", "opts": ["no familiarity.", "low familiarity.", "moderate familiarity.", "high familiarity."], "ans": 2},
+  {"q": "Which of the following lists only joint strategies for cross-cultural negotiations?", "opts": ["employ agents or advisors, bring in a mediator, adapt to the other party's approach, improvise an approach", "employ agents or advisors, adapt to the other party's approach, embrace the other party's approach, effect symphony", "bring in a mediator, coordinate adjustment, improvise an approach, effect symphony", "coordinate adjustment, improvise an approach, adapt to the other party's approach, embrace the other party's approach"], "ans": 2},
+  {"q": "Which of the following strategies should negotiators with a low familiarity with the other culture choose?", "opts": ["employ agents or advisers", "adapt to the other party's approach", "coordinate adjustment", "embrace the other party's approach"], "ans": 0},
+  {"q": "According to Weiss, when choosing a strategy, negotiators should", "opts": ["choose one strategy and stick with it throughout the entire negotiation.", "be aware of their own culture, but minimize the other culture's norms.", "not try to predict or influence the other party's approach.", "understand the specific factors in the current relationship."], "ans": 3},
+  {"q": "According to Graham, which of the following statements would be characteristic of a Japanese negotiator?", "opts": ["Higher profits are associated with making opponents feel uncomfortable.", "Higher profits are achieved by making opponents feel comfortable.", "The use of powerful and deceptive strategies is more likely to receive higher outcomes.", "Representational strategies are negatively related to profits."], "ans": 1},
+  {"q": "Risk-avoiding cultures will", "opts": ["be willing to move early on a deal.", "generally take more chances.", "seek further information.", "be less likely to take a wait-and-see stance."], "ans": 2},
+  {"q": "Power distance describes", "opts": ["the extent to which the less powerful members of organizations and institutions accept and expect that power is distributed unequally.", "the extent to which the society is organized around individuals or the group.", "the extent to which cultures hold values that were traditionally perceived as masculine or feminine.", "the extent to which a culture programs its members to feel either uncomfortable or comfortable in unstructured situations."], "ans": 0},
+  {"q": "The individualism/collectivism dimension describes ___________", "opts": ["the extent to which the less powerful members of organizations and institutions accept and expect that power is distributed unequally.", "the extent to which the society is organized around individuals or the group.", "the extent to which cultures hold values that were traditionally perceived as masculine or feminine.", "the extent to which a culture programs its members to feel either uncomfortable or comfortable in unstructured situations."], "ans": 1},
+  {"q": "The \"culture-as-shared-value\" approach", "opts": ["concentrates on documenting the systematic negotiation behavior of people in different cultures.", "concentrates on understanding the central values and norms of a culture and then building a model for how these norms and values influence negotiations within that culture.", "recognizes that all cultures contain dimensions or tensions among their different values.", "recognizes that no human behavior is determined by a single cause."], "ans": 1},
+  {"q": "Which of the following is not one of Janosik's four ways that culture is used in international negotiation?", "opts": ["culture as learned behavior", "culture as economic indicator", "culture as shared values", "culture as dialectic"], "ans": 1},
+  {"q": "Which of the following factors most influences relative bargaining power?", "opts": ["the extent to which negotiators frame the negotiation differently", "tangible and intangible factors", "management control", "personal motivations of external stakeholders"], "ans": 2},
+  {"q": "How can we reward people for what they say during a negotiation?", "opts": ["acknowledge and support a point that they have made", "ignore or underplay points that we feel need to be emphasized but which weren't", "encourage the other party to develop unfavorable points", "accept all concessions and favors without returning any"], "ans": 0},
+  {"q": "Which of the following is an immediate context factor in cross-cultural negotiations?", "opts": ["external stterm-22akeholders", "instability", "international economic factors", "relationship between negotiators"], "ans": 3},
+  {"q": "According to Salacuse, which of the following is not a factor in the environmental context of negotiations?", "opts": ["political and legal pluralism", "foreign governments and bureaucracies", "relative bargaining power", "international economic factors"], "ans": 2},
+  {"q": "We use the term \"culture\" to refer to the", "opts": ["religious beliefs of a group of people.", "ethnicity of a group of people.", "geographic nationality of a group of people.", "shared values and beliefs of a group of people."], "ans": 3},
+  {"q": "What is the implication of the dilemma of trust?", "opts": ["We believe everything the other says and can be manipulated by their dishonesty.", "We do not believe anything the other says and therefore are immune to their dishonesty.", "We tell the other party our exact requirements and limits in negotiation, and therefore we will never do better than this minimum level.", "We never reveal our requirements and limits in negotiation, and therefore are able to far exceed that minimum level."], "ans": 0},
+  {"q": "How can negotiators prevent the other party from making public commitments?", "opts": ["emphasize statements of commitment", "respond to all statements of commitment", "look for a rationale to explain why the commitment does not apply at this time", "make pubic commitments of their own"], "ans": 2},
+  {"q": "In what way can resources be used in negotiation?", "opts": ["as a means to get attention and a means to overcome resistance", "through the principles of social proof and the norm of reciprocity", "as a BATNA and an exchange tactic", "in exchange and pressure tactics"], "ans": 3},
+  {"q": "Researchers have found that expressing high anger and low compassion toward another led the negotiators to", "opts": ["a greater desire to work together in the future.", "achieve more joint gains.", "find and explore commonalties in experience.", "an unaffected ability to yield greater individual gains."], "ans": 3},
+  {"q": "What are the most dominant contributors to breakdowns and failures in negotiation?", "opts": ["failures and distortions in perception, meaning, and feedback", "failures and distortions in perception, feedback, and behaviors", "failures and distortions in perception, communication, and framing", "failures and distortions in perception, cognition, and communication."], "ans": 3},
+  {"q": "One way that lower power parties can deal with the big players in business deals and partnerships is by limiting the ways you can do business or who you can do business with and it is an example of one of the following dealings. Which one?", "opts": ["Never do an all-or-nothing deal.", "Make yourself bigger.", "Build momentum by doing deals in sequence.", "Constrain yourself."], "ans": 3},
+  {"q": "A moderator who sends out a questionnaire to all parties asking for input is one strategy used to avoid destructive conflict and emotion. That strategy is known as", "opts": ["nominal group technique.", "the Delphi technique.", "brainstorming.", "the consensus technique."], "ans": 1},
+  {"q": "During the information management phase, coordinators", "opts": ["\"patrol\" the environment and bring in relevant external information that may be useful to the group.", "represent a formal link to some important constituency and help to acquire resources the group needs to continue to operate.", "provide a more formal link between the group members and the constituencies they represent.", "are specifically designated to keep some information inside the group and assure that there are no leaks or premature disclosures of key information or discussions."], "ans": 2},
+  {"q": "When a group wants to achieve a consensus or unanimous decision, the responsibility of the chair is to be constantly attentive to the group process. Identify which of the pointers below for how to chair a multiparty negotiation effectively is not correct.", "opts": ["xplicitly describe the role you will take as chair. Assure individual members t hat they will have an opportunity to make opening statements or other ways of p lacing their individual concerns and issues on the table.", "Introduce the agenda or build one based on the group's issues, concerns, and priorities. Be an active gatekeeper.", "Make logistical arrangements that will help the negotiation process. Listen for interests and commonalities.", "Introduce unnecessary ground rules or let the parties suggest them to distract. Introduce internal information that will help illuminate the issues and interests."], "ans": 3},
+  {"q": "Which of the following questions should not be asked as part of the requirements for building a relationship in the connect model?", "opts": ["Can we agree to have a constructive conversation?", "Can our conversation be productive enough to make a difference?", "Can we restructure the agreement to include the original issue?", "Can we all commit to making improvements?"], "ans": 2},
+  {"q": "What does the 'winner's curse' refer to in negotiation?", "opts": ["Overconfidence in one's negotiation abilities", "The tendency to settle too quickly on an outcome that seems too good to be true", "The act of deliberately misleading the other party", "The phenomenon where the highest bidder wins the auction"], "ans": 3},
+  {"q": "In the Connect Model and the Requirements for Building a Relationship, what does the \"t\" stand for?", "opts": ["Toss it!", "Try it!", "Time it!", "Track it!"], "ans": 3},
+  {"q": "The prenegotiation phase of multilateral negotiations", "opts": ["is when the parties are employing decision rules and criteria.", "manages the group process and outcome.", "is when the chair is appointed.", "is characterized by lots of informal contact among the parties."], "ans": 3},
+  {"q": "Many complex international negotiations devote a great deal of time to the question of just who will be recognized and who can speak for others. The issue about participants can be decided by asking which of the following questions?", "opts": ["Whose presence is likely to keep other parties from achieving their objectives?", "Whose presence is likely to help other parties achieve their objectives?", "Who could spoil the deal if they were excluded?", "All of the above questions can help decide who to recognize."], "ans": 3},
+  {"q": "What are the three key stages and phases that characterize multilateral negotiations?", "opts": ["the prenegotiation stage, managing the actual negotiations, and managing the agreement stage.", "the coalition building stage, the relationship development stage, the networking stage.", "the coalition building stage, the networking stage, and the actual negotiation stage.", "the prenegotiation stage, the networking stage, and the managing the agreement stage."], "ans": 0},
+  {"q": "Considering the many attributes of an effective group, under which one of the following would you find a need to fully explain or define key words or language that may be part of the agreement?", "opts": ["Test assumptions and inferences.", "Focus on interests, not positions.", "Disagree openly with any member of the group.", "Agree on the meaning of important words."], "ans": 3},
+  {"q": "There are five ways in which the complexity increases as three or more parties simultaneously engage in negotiation. One of those listed below is not a correct statement. Which one?", "opts": ["There are simply more parties involved in the negotiation.", "More parties bring more issues and positions to the table, and thus more perspectives must be presented and discussed.", "When negotiations become socially more complex, the social norms emerge that affect member participation, which reduces the stronger pressures to conform and suppress disagreement.", "As the negotiations become procedurally more complex, the parties may have to negotiate a new process that allows them to coordinate their actions more effectively."], "ans": 2},
+  {"q": "One-on-one negotiations in full view of all group members would have all but one of the following consequences on negotiators. Which one would not be a consequence?", "opts": ["A) Negotiators who have some way to control the number of parties at the table (or even in the room) may begin to act strategically.", "Since the exchanges are under surveillance negotiators will be sensitive to being observed and may feel the need to be tough.", "Negotiators can simply choose to ignore the complexity of the three or more parties and proceed strategically as a two-party negotiation.", "Negotiators can explicitly engage in coalition building as a way to marshal support."], "ans": 2},
+  {"q": "In multiparty negotiations, research shows that parties who approached multiple issues simultaneously:", "opts": ["achieved lower quality agreements.", "increased the likelihood of achieving agreement.", "exchanged less information.", "have less insight into the preferences and priorities of the other parties at the table."], "ans": 1},
+  {"q": "What is the result of procedural complexity in multiparty negotiations?", "opts": ["The fewer the number of parties, the more complex the decision making process becomes.", "The increased number of negotiators will streamline the decision making process.", "Negotiators can ignore the problem of multiple related issues.", "Negotiators will probably have to devote discussion time to how they will manage the process to arrive at the type of solution or agreement they want."], "ans": 3},
+  {"q": "Which of the following \"distances\" is used for communicating very confidential messages?", "opts": ["Social", "Public", "Personal", "Intimate"], "ans": 3},
+  {"q": "A(n) _____ style of communication focuses on the speaker and the reduction of barriers between the parties.", "opts": ["personal", "contextual", "affective", "instrumental"], "ans": 0},
+  {"q": "Which of the following terms refers to the quality of being effective and producing the desired results?", "opts": ["Capacity", "Validity", "Reliability", "Stability"], "ans": 1},
+  {"q": "Research shows that small firms undertaking international business generally rely on _____.", "opts": ["standard training programs", "strategic alliances", "trade zones", "uniform commercial codes"], "ans": 0},
+  {"q": "Traditionally, multinational corporations (MNCs) relied only on _____ as an important selection criterion for overseas assignments.", "opts": ["trainability", "technical competence", "previous experience", "education"], "ans": 1},
+  {"q": "All of the following are correct with regard to the impact of age, experience, and education on expatriate managers except:", "opts": ["there is universal agreement that degrees in marketing or engineering are the most desirable for expatriate managers.", "most multinational corporations (MNCs) strive for a balance between age and experience.", "many companies consider an academic degree, preferably a graduate degree, to be of critical importance to an international executive.", "there is evidence that younger managers are more eager for international assignments than older managers."], "ans": 0},
+  {"q": "_____ are managers who are citizens of countries other than the one in which a multinational corporation (MNC) is headquartered or the one in which they are assigned to work by the multinational corporation (MNC).", "opts": ["Multipatriates", "Home-country nationals", "Inpatriates", "Third-country nationals"], "ans": 3},
+  {"q": "Adversaries can be described as", "opts": ["parties who will not take a stand one way or the other on the issue.", "people with whom negotiator has conflicting goals and objectives, but who can be trusted to be principled and candid in their opposition.", "parties who a negotiator believes are in agreement with their goals and vision, and whom they trust.", "negotiators who are low in agreement and low in trust."], "ans": 3},
+  {"q": "Bedfellows are parties with whom a negotiator has", "opts": ["high agreement and low trust.", "low agreement and high trust.", "low agreement and low trust.", "high agreement and high trust."], "ans": 0},
+  {"q": "Allies can be defined as", "opts": ["people with whom a negotiator has conflicting goals and objectives, but who can be trusted to be principled and candid in their opposition.", "parties who are in agreement with their goals and vision, and whom the negotiator trusts.", "parties with whom a negotiator has high agreement on the vision or objectives, but low to moderate levels of trust.", "negotiators who are low in agreement and low in trust"], "ans": 1},
+  {"q": "Block argues that authentic tactics require parties to", "opts": ["say \"yes\" when they mean \"no.\"", "share only the information that is relevant to the issue at hand.", "use language that describes reality.", "reposition their endorsement or support for the sake of acceptance."], "ans": 2},
+  {"q": "Strategic power in coalitions", "opts": ["emerges from the availability of alternative coalition partners.", "derives from what parties consider a fair or just distribution of the outcomes and results of a coalition.", "is dependent on which party's arguments ultimately shape the allocation rule used by the group.", "is shaped by the compatibility of preferences between two or more parties."], "ans": 0},
+  {"q": "Those advocating a need allocation standard argue that", "opts": ["those who contributed more should receive more, in proportion to the magnitude of their contribution.", "everyone should receive the same outcome.", "parties should receive more in proportion to some demonstrated need for the resource.", "decision rules in coalitions should be made on an individual, case-by-case basis."], "ans": 2},
+  {"q": "The \"joining threshold\" is", "opts": ["the total number of people who can join a specific coalition.", "the level where a minimum number of people have joined a coalition and others begin to join because they recognize that their current friends and associates are already members.", "the minimum number of people required for a coalition to be successful.", "the level at which a new member must \"pay\" in order to join the coalition"], "ans": 1},
+  {"q": "Coalitions build by", "opts": ["organizing members through formal meetings .", "adding one member at a time.", "mobilizing departments or divisions.", "unification in a single, defining event"], "ans": 1},
+  {"q": "What is the \"paradox\" of being a coalition founder?", "opts": ["arly in the coalition building process, the founder may have to give away a lot i n order to apparently gain a little.", "The founder's position shifts from strength to weakness as the coalition grows.", "The founder is usually not a part of the leadership of the coalition.", "The founder's early share in the coalition is large, and grows as more members are added."], "ans": 0},
+  {"q": "____________ ____________ are emergent interest groups that have not yet formed into an operating coalition.", "opts": ["Informal coalitions", "Formal coalitions", "Latent coalitions", "Dormant coalitions"], "ans": 2},
+  {"q": "Which of the following lists three of the major types of coalitions?", "opts": ["potential coalitions, operating coalitions, and recurring coalitions", "external coalitions, operating coalitions, and recurring coalitions", "latent coalitions, established coalitions, and potential coalitions", "established coalitions, operating coalitions, and temporary coalitions"], "ans": 0},
+  {"q": "Which of the following cognitive biases can lead negotiators to discount the worth or validity of the judgment of others?", "opts": ["Mythical fixed-pie beliefs", "Anchoring and adjustment", "Availability of information", "Overconfidence"], "ans": 3},
+  {"q": "The ndowment ffect", "opts": ["is making attributions to the person or the situation", "is drawing conclusions from small sample sizes", "is negotiators believing that their ability to be correct or accurate is greater than actually true", "is the tendency to overvalue something you own or believe you possess"], "ans": 3},
+  {"q": "The distinction between mood and emotion is based on which of the following characteristics?", "opts": ["specificity", "intensity", "duration", "spcificity, intensity and duration"], "ans": 3},
+  {"q": "Negative emotions may lead parties to", "opts": ["more integrative processes", "escalate the conflict", "promote persistence", "define the situation as integrative"], "ans": 1},
+  {"q": "Negotiation is fundamentally a skill involving analysis and _____________ that everyone can learn.", "opts": ["preparation", "cooperation", "communication", "process"], "ans": 2},
+  {"q": "Which of the following statements about how emotion plays a part in negotiation is accurate?", "opts": ["Negotiations only create negative emotions.", "Positive feelings do not promote persistence.", "Negative feelings may create positive outcomes.", "Positive emotion may result from impasse."], "ans": 2},
+  {"q": "Constructive bargaining relationships are typically marked by conditions of", "opts": ["high trust", "high distrust", "high vigilance", "high monitoring behaviors"], "ans": 0},
+  {"q": "It is important negotiators consider the shadow negotiation carefully before meeting with the other party so they", "opts": ["understand where the boundaries of the current negotiations are and should be.", "are clear in their own minds about the scope of the negotiations.", "understand how they would ideally like to work with the other party.", "determine what ground the negotiation is going to cover and how the negotiators are going to work together."], "ans": 1},
+  {"q": "Promises and offers can be made more attractive in what way?", "opts": ["minimizing the attractive qualities of the offer", "showing how the offer meets your own needs", "increasing the disadvantages of accepting the offer", "setting deadlines on offers"], "ans": 3},
+  {"q": "At the top of the best practice list for every negotiator is", "opts": ["managing coalitions.", "diagnosing the structure of the negotiation.", "remembering the intangibles.", "preparation."], "ans": 3},
+  {"q": "Getting the other party to reveal why he or she is sticking so strongly to a given point is an example of which of the following practices?", "opts": ["Remember the intangibles", "Actively manage coalitions", "Savor and protect your reputation", "Remember that rationality and fairness is relative"], "ans": 0},
+  {"q": "Negotiators need to be reminded that certain factors influence their own behavior. What are those factors?", "opts": ["strengths", "tangibles", "weaknesses", "intangibles"], "ans": 3},
+  {"q": "Which of the following is not a property of a coalition?", "opts": ["A coalition is an interacting group of individuals.", "A coalition is independent of the formal structure of the organization.", "A coalition consists of mutually perceived membership.", "A coalition is focused on a goal or goals internal to the coalition."], "ans": 3},
+  {"q": "A coalition is determined by the commitment of its members to", "opts": ["meet on a regular basis.", "collectively focus their action on an intended target.", "the formal hierarchy of the coalition.", "maintain regular and accurate communication."], "ans": 1},
+  {"q": "The availability of information bias operates with which of the following statements?", "opts": ["when negotiators sometimes maintain commitment to a course of action even when that commitment constitutes irrational behavior on their part.", "when thorough preparation, along with the use of a devil's advocate or reality check, can help prevent errors.", "when information that is presented in vivid, colorful, or attention-getting ways becomes easy to recall, and thus also becomes central and critical in evaluating events and options.", "when the tendency of negotiators to believe that their ability to be correct or accurate is greater than is actually true"], "ans": 2},
+  {"q": "The irrational escalation of commitment bias refers to", "opts": ["the standard against which subsequent adjustments are measured during negotiation.", "the perspective or point of view that people use when they gather information and solve problems.", "how easily information can be recalled and used to inform or evaluate a process of a decision.", "a negotiator's commitment to a course of action, even when that commitment constitutes irrational behavior on his/her part."], "ans": 3},
+  {"q": "What is the first step in the negotiation process?", "opts": ["Building a strategy", "Determining goals", "Specifying goals and objectives clearly", "stablishing a timeline"], "ans": 1},
+  {"q": "What is the first step in the integrative negotiation process?", "opts": ["Generate alternative solutions", "Identify and define the problem", "valuate and select alternatives", "Surface interests and needs"], "ans": 1},
+  {"q": "An insight drawn from research of the frames negotiators use in disputes would suggest that parties discussing salary may be likely to use outcome frames and may be related to which of the following.", "opts": ["Negotiators can use more than one frame.", "Mismatches in frames between parties are sources of conflict.", "Particular types of frames may led to particular types of agreements.", "Specific frames may be likely to be used with certain types of issues."], "ans": 3},
+  {"q": "In which type of frame would parties be more likely to engage primarily in distributive (win-lose or lose-lose) negotiations than in other types?", "opts": ["Identity", "Loss-gain", "Outcome", "Process"], "ans": 2},
+  {"q": "Frames are important in negotiation because", "opts": ["they allow parties to develop separate definitions of the issues", "they can be avoided", "disputes are often nebulous and open to different interpretations", "do not allow negotiators to articulate an aspect of a complex social situation"], "ans": 2},
+  {"q": "Projection occurs when", "opts": ["attributes are assigned to an individual solely on the basis of his or her membership in a particular social or demographic group.", "people generalize about a variety of attributes based on the knowledge of one attribute of an individual.", "the perceiver singles out certain information that supports or reinforces a prior belief, and filters out information that does not confirm that belief.", "people ascribe to others the characteristics or feelings that they possess themselves."], "ans": 3},
+  {"q": "Halo effects occur when", "opts": ["attributes are assigned to an individual solely on the basis of his or her membership in a particular social or demographic group.", "people generalize about a variety of attributes based on the knowledge of one attribute of an individual.", "the perceiver singles out certain information that supports or reinforces a prior belief, and filters out information that does not confirm that belief.", "people ascribe to others the characteristics or feelings that they possess themselves."], "ans": 1},
+  {"q": "Which of the following lists the stages of the perceptual process in the correct order?", "opts": ["stimulus, translation, attention, recognition, behavior", "stimulus, behavior, translation, attention, recognition", "stimulus, attention, recognition, translation, behavior", "behavior, stimulus, recognition, attention, translation"], "ans": 2},
+  {"q": "Under which of the following questions of protocol would you find a bargaining relationship discussion about procedural issues that should occur before the major substantive ones have been raised?", "opts": ["Where should we negotiate?", "What is the time period of the negotiation?", "What might be done if negotiation fails?", "How will we keep track of what is agreed to?"], "ans": 3},
+  {"q": "If the other party has a strong and viable alternative, he/she will", "opts": ["be dependent on achieving a satisfactory agreement", "appear aggressive and hostile in negotiations", "set and push for high objectives", "have unlimited negotiating authority"], "ans": 2},
+  {"q": "Reactive strategies:", "opts": ["encourage negotiators to be more flexible and creative", "can efficiently clear up confusion about issues", "will lessen a negotiator's defensive posture", "can make negotiators feel threatened and defensive"], "ans": 3},
+  {"q": "Which represents the best deal we can possibly hope to achieve?", "opts": ["specific target point", "resistance point", "alternative", "asking price"], "ans": 3},
+  {"q": "Does any of the following represent the point at which we realistically expect to achieve a settlement?", "opts": ["specific target point", "resistance point", "alternative", "asking price"], "ans": 0},
+  {"q": "Which is not true of limits?", "opts": ["Are the point where you should stop the negotiation", "Are also called resistance point", "stablishing them is a critical part of planning", "They should be ignored in a bidding war"], "ans": 3},
+  {"q": "What is the dominant force for success in negotiation?", "opts": ["a distributive vs. integrative strategy", "the planning that takes place prior to the dialogue", "the discussions that precede planning sessions", "the tactics selected in support of strategic goals"], "ans": 1},
+  {"q": "The general structure of a phase model of negotiations involves:", "opts": ["Three phases: initiation; problem-solving; resolution", "Four phases: pre-initiation; initiation; problem-solving; resolution", "Two phases: problem-solving and resolution", "Three phases: pre-initiation; initiation; resolution"], "ans": 0},
+  {"q": "Getting to know the other party and understanding similarities and differences represents what key step in the negotiation process:", "opts": ["preparation", "information gathering", "relationship building", "information using"], "ans": 2},
+  {"q": "Accommodative strategies emphasize:", "opts": ["Subordinating one's own goals in favor of those of others.", "Secrecy and defensiveness", "Abandonment of bad images and consideration of ideas based on merit", "A key attitude of \"I win; you lose\""], "ans": 0},
+  {"q": "In an accommodative negotiation, the relationships have:", "opts": ["a short-term focus", "a long-term focus", "may be either short term or long term", "both short term and long term"], "ans": 2},
+  {"q": "Which one of the following is as much a win-lose strategy as competition, although it has a decidedly different image?", "opts": ["collaboration", "avoidance", "engagement", "accommodation"], "ans": 3},
+  {"q": "Avoidance could best be used when:", "opts": ["negotiation is necessary to meet your needs", "the time and effort to negotiate are negligible", "the available alternatives are very strong", "the only available negotiator is a senior manager."], "ans": 2},
+  {"q": "A strong interest in achieving only the relationship outcomes suggests one, if any, of the following strategies. Which one?", "opts": ["competitive", "accommodation", "collaborative", "avoidance"], "ans": 1},
+  {"q": "A strong interest in achieving only substantive outcomes tends to support which of the following strategies?", "opts": ["collaborative", "accommodating", "competitive", "avoidance"], "ans": 2},
+  {"q": "Which is not a difference between strategy and tactics?", "opts": ["Scale", "Goals", "Perspective", "Immediacy"], "ans": 1},
+  {"q": "The less concrete and measurable goals are:", "opts": ["the harder it is to communicate to the other party what we want", "the easier it is to understand what your opponent wants", "the easier it is to determine whether a particular outcome satisfies our goals", "the harder it is to restate what the initial goal was"], "ans": 0},
+  {"q": "A negotiator's goals:", "opts": ["are intrinsically in conflict with his opponent's goals", "have no boundaries or limits", "are explicitly stated wishes", "must be reasonably attainable"], "ans": 3},
+  {"q": "Which of the following is not a reason that negotiations fail?", "opts": ["Allowing insufficient time for planning", "Failing to set clear objectives", "Understanding the strengths and weaknesses of their and the other party's positions", "Depending on being quick and clever during negotiations"], "ans": 2},
+  {"q": "What are the most critical precursors for achieving negotiation objectives?", "opts": ["ffective strategizing, planning and preparation", "goal setting and target planning", "defining frames and setting goals", "framing and strategizing"], "ans": 0},
+  {"q": "In nonspecific compensation", "opts": ["resources are added in such a way that both sides can achieve their objectives.", "one party achieves his/her objectives and the other's costs are minimized if he/she agrees to go along.", "the parties are able to invent new options that meet each sides' needs.", "one person is allowed to obtain his/her objectives and \"pay off\" the other person for accommodating his interests."], "ans": 3},
+  {"q": "What questions can be asked to facilitate nonspecific compensation?", "opts": ["What are the other party's goals and values?", "How can both parties get what they are demanding?", "What issues are of higher and lower priority to me?", "What risks and costs does my proposal create for the other?"], "ans": 0},
+  {"q": "Which of the following 5-step processes has been used successfully in a collective bargaining situation?", "opts": ["commitment, explanation, validation, prioritization, negotiation", "commitment, exploration, verification, prioritization, negotiation", "collaboration, explanation, validation, prioritization, negotiation", "collaboration, exploration, verification, prioritization, negotiation"], "ans": 0},
+  {"q": "When people do not trust each other they are more than likely to engage in which of the following behaviors?", "opts": ["promoting collaboration", "communicating accurately", "positional bargaining", "committing to a joint solution"], "ans": 2},
+  {"q": "Parties feel better about a settlement when negotiations involve a(n)", "opts": ["immediate settlement.", "single round of concessions.", "progression of concessions.", "fait accomplish."], "ans": 2},
+  {"q": "Which of the following is not necessary for integrative negotiation to succeed?", "opts": ["ach party should be as interested in the objectives and problems of the other a s each is in his/her own—each must assume responsibility for the other's needs a nd outcomes as well as for his/her own.", "The parties must be committed to a goal that benefits both of them rather than to pursuing only their own ends.", "The parties must be willing to adopt interpersonal styles that are more congenial than combative, more open and trusting than evasive and defensive, more flexible (but firm) than stubborn (but yielding).", "Needs have to be made explicit, similarities have to be identified, and differences have to be recognized and accepted."], "ans": 0},
+  {"q": "Which of the following is not an element of integrative negotiations?", "opts": ["a focus on commonalities", "an attempt to address positions", "a required exchange of information and ideas", "the use of objective criteria for standards of performance"], "ans": 1},
+  {"q": "Which of the following processes is central to achieving almost all integrative agreements?", "opts": ["moderating the free flow of information to ensure that each party's position is accurately stated", "exchanging information about each party's position on key issues", "emphasizing the commonalities between the parties", "searching for solutions that maximize the substantive outcome for both parties"], "ans": 2},
+  {"q": "Which of the following factors does not contribute to the development of trust between negotiators?", "opts": ["We are more likely to trust someone we perceive as similar to us or as holding a positive attitude toward us.", "We often mistrust people who are dependent upon us because we are in a position to help or hurt them.", "We are more likely to trust people who initiate cooperative, trusting behavior.", "We are more likely to trust negotiators who make concessions."], "ans": 1},
+  {"q": "A joint goal is one in which", "opts": ["all parties share the result equally.", "the parties work toward a common end but benefit differently.", "individuals with different personal goals agree to combine them in a collective effort.", "all parties work together to achieve some output that will be shared."], "ans": 2},
+  {"q": "In which major step of the integrative negotiation process of identifying and defining the problem would you likely find that if the problem is complex and multifaceted the parties may not even be able to agree on a statement of the problem?", "opts": ["define the problem in a way that is mutually acceptable to both sides.", "state the problem with an eye toward practicality and comprehensiveness.", "state the problem as a goal and identify the obstacles to attaining this goal.", "depersonalizing the problem."], "ans": 1},
+  {"q": "An interest is instrumental if", "opts": ["the parties value it because it helps them derive other outcomes in the future.", "the parties value the interest in and of itself.", "it relates to \"tangible issues\" or the focal issues under negotiation.", "the relationship is valued for both its existence and for the pleasure that sustaining the relationship creates."], "ans": 0},
+  {"q": "A common goal is one in which", "opts": ["all parties share the result equally", "the parties work toward a common end but benefit differently", "all parties work together to achieve some output that will be shared", "individuals with different personal goals agree to combine them in a collective effort."], "ans": 1},
+  {"q": "Which guideline should be used in evaluating options and reaching a consensus?", "opts": ["keep the range of solution options as wide as possible", "evaluate the solutions on the basis of speed and expediency", "keep detailed records throughout the discussion and evaluation process", "be alert to the influence of intangibles in selecting options"], "ans": 3},
+  {"q": "Substantive interests", "opts": ["are the interests that relate to the focal issues under negotiation.", "are related to the way we settle the dispute.", "mean that one or both parties value their relationship with each other and do not want to take actions that will damage the relationship.", "regard what is fair, what is right, what is acceptable, what is ethical, or what has been done in the past and should be done in the future."], "ans": 0},
+  {"q": "Which strategy is most associated with distributive bargaining?", "opts": ["Win-Win", "Win-Lose", "Lose-Lose", "No-Win"], "ans": 1},
+  {"q": "What should negotiators do to close the deal effectively?", "opts": ["Provide alternatives", "Assume the close without commission", "Make no concession", "Use different tactics like hardball or chicken"], "ans": 0},
+  {"q": "Which of the following statements about interests is true?", "opts": ["There is only one type of interest in a dispute.", "Parties are always in agreement about the type of interests at stake.", "Interests are often based in more deeply rooted human needs or values.", "Interests do not change during the course of an integrative negotiation."], "ans": 2},
+  {"q": "When confronted with complex problems, or a large number of alternative options, which of the following steps is necessary?", "opts": ["broaden the range of solution options", "evaluate solutions on the basis of quality, standards, and acceptability", "decide on criteria while evaluating options", "maintain a focus on the influence of tangibles in selecting options"], "ans": 1},
+  {"q": "\"What are the other's real underlying interests and needs?\" is a question that can facilitate the _____________ process.", "opts": ["expanding the pie", "logrolling", "nonspecific compensation", "bridging"], "ans": 3},
+  {"q": "Successful logrolling requires", "opts": ["that the parties establish more than one issue in conflict and then agree to trade off among these issues so one party achieves a highly preferred outcome on the first issue and the other person achieves a highly preferred outcome on the second issue.", "no additional information about the other party than his/her interests, and assumes that simply enlarging the resources will solve the problem.", "that one party is allowed to obtain his/her objectives and he/she then \"pays off\" the other party for accommodating his/her interests.", "a fundamental reformulation of the problem such that the parties are disclosing sufficient information to discover their interests and needs and then inventing options that will satisfy both parties' needs."], "ans": 0},
+  {"q": "What approach can parties use to generate alternative solutions by redefining the problem or problem set?", "opts": ["brainstorming", "logrolling", "surveys", "nonspecific compensation"], "ans": 3},
+  {"q": "In brainstorming", "opts": ["individuals work in a large group to select a single optimal solution.", "all solutions are judged and critiqued as they are recorded, and a weighted-average percentage is assigned to each solution.", "parties are urged to be spontaneous and even impractical.", "the success of the approach depends on the item-by-item evaluation and critique of the solutions as presented."], "ans": 2},
+  {"q": "The negotiator's basic strategy is to", "opts": ["get information about the opposition and its positions.", "reach the final settlement as close to the other's resistance point as possible.", "convince members of the other party to change their minds about their ability to achieve their own goals.", "promote his or her own objectives as desirable, necessary, and inevitable."], "ans": 0},
+  {"q": "Hardball tactics are designed to", "opts": ["be used primarily against powerful negotiators.", "clarify the user's adherence to a distributive bargaining approach.", "pressure targeted parties to do things they would not otherwise do.", "eliminate risk for the person using the tactic."], "ans": 2},
+  {"q": "To prevent the other party from establishing a committed position, a negotiator could", "opts": ["give them the opportunity to evaluate the matter fully.", "acknowledge the other's commitment.", "reiterate the commitment.", "make a joke about the commitment."], "ans": 3},
+  {"q": "Negotiators who make threats", "opts": ["are perceived as more powerful than negotiators who do not use threats.", "receive higher outcomes than negotiators who do not use threats.", "are perceived as more cooperative in distributive negotiations.", "should use detailed, complex statements of demands, conditions and consequences."], "ans": 0},
+  {"q": "A commitment statement should have a", "opts": ["low degree of finality.", "high degree of specificity.", "an indefinite statement of consequences.", "a high degree of emotionality."], "ans": 1},
+  {"q": "A commitment", "opts": ["should not be interpreted as a threat.", "postpones the threat of future action.", "is designed to increase both parties' choices to a portfolio of options.", "removes ambiguity about the actor's intended course of action."], "ans": 3},
+  {"q": "Which of the following tactics is the least preferable method of responding to another party's distributive tactics or \"dirty tricks\"?", "opts": ["ignoring the tactic", "\"calling\" the tactic", "responding in kind", "discussing what you see and offer to help them change to more honest behaviors"], "ans": 2},
+  {"q": "What statement about concessions is false?", "opts": ["Concessions are central to negotiations.", "Concessions is another word for adjustments in position.", "Concession making exposes the concession maker to some risk.", "Reciprocating concessions is a haphazard process."], "ans": 3},
+  {"q": "Which of the following results can occur when a negotiation becomes derailed?", "opts": ["The parties share interests and opinions.", "Perceptions become distorted and judgments are biased.", "Integrative negotiation is effectively used by both parties.", "The parties maintain open lines of communication."], "ans": 1},
+  {"q": "When successive concessions get smaller, the most obvious message is that", "opts": ["the negotiator is reaching the fatigue point.", "the resistance point is being reached.", "the concession maker's position is weakening.", "the negotiator has passed the resistance point."], "ans": 1},
+  {"q": "Role reversal __________.", "opts": ["is applicable and useful only in integrative bargaining situations.", "is only useful in sharpening the differences between actual positions.", "gives negotiators a chance to correct specific misperceptions.", "gives the negotiator inside information about the opposing negotiator's strategy."], "ans": 2},
+  {"q": "Distributive bargaining strategies ___________.", "opts": ["are the most efficient negotiating strategies to use.", "are used in all interdependent relationships.", "are useful in maintaining long term relationships.", "can cause negotiators to ignore what the parties have in common."], "ans": 3},
+  {"q": "The bargaining range is defined by", "opts": ["the opening stance and the initial concession.", "the initial round of concessions.", "the bargaining mix and the opening stance.", "the opening offer and the counteroffer."], "ans": 3},
+  {"q": "Good distributive bargainers will", "opts": ["begin negotiations with the other party with an opening offer close to their own resistance point.", "ensure that there is enough room in the bargaining range to make some concessions.", "accept an offer that is presented as a fait accompli.", "immediately identify the other party's target point."], "ans": 1},
+  {"q": "The target point is the", "opts": ["point at which a negotiator would like to conclude negotiations.", "negotiator's bottom line.", "first offer a negotiator quotes to his opponent.", "initial price set by the seller."], "ans": 0},
+  {"q": "Starting points", "opts": ["are usually contained in the opening statements each negotiator makes.", "are usually learned or inferred as negotiations get under way.", "are not known to the other party.", "are given up as concessions are made."], "ans": 0},
+  {"q": "The opening stance is", "opts": ["another name for the first round of concessions.", "the first price that a buyer quotes to a seller.", "the attitude to adopt during the negotiation.", "a package of concessions."], "ans": 2},
+  {"q": "A large majority of agreements in distributive bargaining are reached when the deadline is", "opts": ["near.", "flexible.", "past.", "undefined."], "ans": 0},
+  {"q": "The objective of both parties in distributive bargaining is to obtain as much of which of the following as possible?", "opts": ["bargaining range", "resistance point", "target point", "bargaining mix"], "ans": 0},
+  {"q": "The resistance point is established by the ____________ expected from a particular outcome, which is in turn the product of the ____________ and ____________ of an outcome.", "opts": ["cost, value, worth", "value, worth, cost", "value, cost and timeliness", "cost, importance, value"], "ans": 1},
+  {"q": "The more you can convince the other party that your costs of delay or aborting negotiations are ____________, the more modest will be the other's resistance point.", "opts": ["high", "modest", "extreme", "low"], "ans": 3},
+  {"q": "Which of the following is the distinction between mood and emotion based on three characteristics", "opts": ["Specificity", "Intensity", "Duration", "All of the above"], "ans": 3},
+  {"q": "The more you can convince the other that you value a particular outcome outside the other's bargaining range, the more pressure you put on the other party to set by one of the following resistance points.", "opts": ["high", "low", "modest", "extreme"], "ans": 2},
+  {"q": "In intragroup conflict,", "opts": ["sources of conflict can include ideas, thoughts, emotions, values, predispositions, or drives that are in conflict with each other.", "conflict occurs between individual people.", "conflict affects the ability of the group to resolve differences and continue to achieve its goals effectively.", "conflict is quite intricate because of the large number of people involved and possible interactions between them."], "ans": 2},
+  {"q": "Which type of negotiation is characterized by trust and openness?", "opts": ["Distributive Negotiation", "Integrative Negotiation", "Competitive Negotiation", "Coercive Negotiation"], "ans": 1},
+  {"q": "An individual who pursues his or her own outcomes strongly and shows little concern for whether the other party obtains his or her desired outcomes is using another of the following strategies. Which one?", "opts": ["yielding", "compromising", "contending", "problem solving"], "ans": 2},
+  {"q": "Negotiators pursuing the yielding strategy", "opts": ["show little interest or concern in whether they attain their own outcomes, but are quite interested in whether the other party attains his or her outcomes.", "pursue their own outcome strongly and shows little concern for whether the other party obtains his or her desired outcome.", "shows little interest or concern in whether they attain their own outcomes, and does not show much concern about whether the other party obtains his or her outcomes.", "show high concern for attaining their own outcomes and high concern for whether the other attains his or her outcomes."], "ans": 0},
+  {"q": "Whereas distributive bargaining is often characterized by mistrust and suspicion, integrative negotiation is characterized by which of the following?", "opts": ["obligation and perseverance", "avoidance and compromise", "influence and persuasiveness", "trust and openness"], "ans": 3},
+  {"q": "Interdependent parties' relationships are characterized by", "opts": ["interlocking goals.", "solitary decision making.", "established procedures.", "rigid structures."], "ans": 0},
+  {"q": "Which of the following contribute to conflict's destructive image?", "opts": ["increased communication", "misperception and bias", "clarifying issues", "minimized differences; magnified similarities"], "ans": 1},
+  {"q": "In the Dual Concerns Model, the level of concern for the individual's own outcomes and the level of concern for the other's outcomes are referred to as the", "opts": ["cooperativeness dimension and the competitiveness dimension.", "the assertiveness dimension and the competitiveness dimension.", "the competitiveness dimension and the aggressiveness dimension.", "the cooperativeness dimension and the assertiveness dimension."], "ans": 3},
+  {"q": "Which of the following statements about conflict is true?", "opts": ["Conflict is the result of tangible factors.", "Conflict can occur when two parties are working toward the same goal and generally want the same outcome.", "Conflict only occurs when both parties want a very different settlement.", "Conflict has a minimal effect on interdependent relationships."], "ans": 1},
+  {"q": "Satisfaction with a negotiation is determined by", "opts": ["the process through which an agreement is reached and the dollar value of concessions made by each party.", "the actual outcome obtained by the negotiation as compared to the initial bargaining positions of the negotiators.", "the process through which an agreement is reached and by the actual outcome obtained by the negotiation.", "the total dollar value of concessions made by each party."], "ans": 2},
+  {"q": "What are the two dilemmas in mutual adjustment?", "opts": ["Dilemma of time and dilemma of money", "Dilemma of honesty and dilemma of trust", "Dilemma of resources and dilemma of outcomes", "Dilemma of power and dilemma of position"], "ans": 1},
+  {"q": "What are the two dilemmas of negotiation?", "opts": ["the dilemma of cost and the dilemma of profit margin", "the dilemma of honesty and the dilemma of profit margin", "the dilemma of trust and the dilemma of cost", "the dilemma of honesty and the dilemma of trust"], "ans": 3},
+  {"q": "Which of the following describes a perspective or point of view that people use when they gather information and solve problems?", "opts": ["Frame", "Halo effect", "Selective perception", "Projection"], "ans": 0},
+  {"q": "BATNA stands for", "opts": ["best alternative to a negotiated agreement.", "best assignment to a negotiated agreement.", "best alternative to a negative agreement.", "best alternative to a negative assignment."], "ans": 0},
+  {"q": "A zero-sum situation is also known by another name of a situation. Which of the following is that?", "opts": ["integrative", "distributive", "win-lose", "lose-lose"], "ans": 1},
+  {"q": "Which of the following is not an intangible factor in a negotiation?", "opts": ["the need to look good", "final agreed price on a contract", "the desire to book more business", "fear of setting a precedent"], "ans": 1},
+  {"q": "Tangible factors", "opts": ["include the price and terms of agreement.", "are psychological motivations that influence the negotiations.", "include the need to look good in negotiations.", "cannot be measured in quantifiable terms."], "ans": 0},
+  {"q": "What shapes the nature and consequences of negotiation?", "opts": ["Weather", "Technology", "Interdependence", "Random Chance"], "ans": 2},
+  {"q": "Which is not a characteristic of a negotiation or bargaining situation?", "opts": ["conflict between parties", "two or more parties involved", "an established set of rules", "a voluntary process"], "ans": 2},
+  {"q": "A situation in which solutions exist so that both parties are trying to find a mutually acceptable solution to a complex conflict is known as which of the following?", "opts": ["mutual gains", "win-lose", "zero-sum", "win-win"], "ans": 3},
+  {"q": "To most people the words \"bargaining\" and \"negotiation\" are", "opts": ["mutually exclusive.", "interchangeable.", "not related.", "interdependent."], "ans": 1},
+  {"q": "In which of the following steps of the negotiation process does each group set forth its position on critical issues?", "opts": ["Persuasion", "xchanging task-related information", "Interpersonal relationship building", "Planning"], "ans": 1},
+  {"q": "Which of the following statements about negotiation is false?", "opts": ["It is used in creating joint ventures with local firms and in getting the operation off the ground.", "It is a learnable skill that is imperative for the international manager but not for the domestic manager.", "It often follows assessing political environments.", "It can be used as an approach to conflict management."], "ans": 1},
+  {"q": "Which of the following is a persuasion tool generally used by the Japanese during negotiations?", "opts": ["Time pressure", "Intergroup connections", "Hospitality", "mphasis on family"], "ans": 1},
+  {"q": "During the planning stage of negotiations, consideration should be given to all of the following areas except:", "opts": ["determining the location in which to discuss the various issues.", "setting limits on single-point objectives.", "dividing issues into short- and long-term considerations and deciding how to handle each.", "focusing on common ground between the parties."], "ans": 0},
+  {"q": "The steps taken to improve communication effectiveness in the international arena include all of the following except:", "opts": ["improving feedback systems.", "incorporating U.S. values regarding time into international operations.", "providing language and cultural training.", "increasing flexibility and cooperation."], "ans": 1},
+  {"q": "In the United States, it is common to wear black when one is in mourning, while in some locations in India people wear white when they are in mourning. This is an example of:", "opts": ["chronemics.", "chromatics.", "proxemics.", "haptics."], "ans": 1},
+  {"q": "A monochronic time schedule is one in which:", "opts": ["things are done in a linear fashion.", "people tend to do several things at the same time irrespective of the amount of work involved.", "people tend to place higher value on personal involvement than on getting things done on time.", "things are done in a random way."], "ans": 0},
+  {"q": "A good example of proxemics is _____.", "opts": ["office layout", "eye gaze", "business structure", "body language"], "ans": 0},
+  {"q": "_____ distance is used to handle most business transactions while communicating on a face-to-face basis.", "opts": ["Social", "Public", "Personal", "Intimate"], "ans": 0},
+  {"q": "Canadians shake hands, Japanese bow, and Middle asterners of the same sex k iss on the cheek. These gestures are examples of _____.", "opts": ["chromatics", "haptics", "chronemics", "proxemics"], "ans": 1},
+  {"q": "Haptics refers to communicating through the use of _____.", "opts": ["eye contact and gaze", "physical space", "bodily contact", "artifacts and charts"], "ans": 2},
+  {"q": "The transmission of information from manager to subordinate is referred to as:", "opts": ["lateral communication.", "upward communication.", "downward communication.", "horizontal communication."], "ans": 2},
+  {"q": "The _____ style of communication is characterized by language that requires the listener to carefully note what is being said and to observe how the sender is presenting the message.", "opts": ["instrumental", "conductive", "affective", "facilitating"], "ans": 2},
+  {"q": "Which of the following styles of communication focuses on the speaker and relationship of the parties?", "opts": ["Personal", "Contextual", "Individual", "Indigenous"], "ans": 1},
+  {"q": "Which of the following styles of communication focuses on precision and the use of the right amount of words to convey the message?", "opts": ["Flexible", "Succinct", "laborate", "xacting"], "ans": 3},
+  {"q": "Which of the following are the three degrees of communication quantity?", "opts": ["laborate, exacting, and succinct", "Unified, equivocal, and refined", "Succinct, affective, and precise", "Flexible, detailed, and fixed"], "ans": 0},
+  {"q": "Researchers have found that the contextual style of communication is often associated with:", "opts": ["low-power-distance, collective, high-context cultures.", "low-power-distance, individualistic, high-context cultures.", "high-power-distance, individualistic, low-context cultures.", "high-power-distance, collective, high-context cultures."], "ans": 3},
+  {"q": "Messages are implicit and often highly coded in:", "opts": ["low-context societies.", "moderate-context societies.", "high-context societies.", "variable-context societies."], "ans": 2},
+  {"q": "_____ is the information that surrounds a communication and helps convey the message.", "opts": ["Contingency", "Stipulation", "Context", "Circumstance"], "ans": 2},
+  {"q": "Communication is the process of:", "opts": ["transferring meanings from sender to receiver.", "choosing a course of action among alternatives.", "giving teams the resources they need to develop ideas and effectively implement them.", "using reports and other written forms to control business operations."], "ans": 0},
+  {"q": "_____ is the acquisition of skills, knowledge, and abilities that result in a relatively permanent change in behavior.", "opts": ["Learning", "Development", "Motivation", "Controlling"], "ans": 0},
+  {"q": "A(n) _____ multinational corporation (MNC) puts home-office people in charge of key international management positions.", "opts": ["ethnocentric", "polycentric", "multicentric", "geocentric"], "ans": 0},
+  {"q": "The four basic philosophical positions that multinationals can assume and influence a company's training program are:", "opts": ["polycentric, geocentric, multicentric, and ultracentric positions.", "ethnocentric, globalcentric, regiocentric, and unicentric positions.", "multicentric, globalcentric, geocentric, and unicentric positions.", "ethnocentric, polycentric, regiocentric, and geocentric positions."], "ans": 3},
+  {"q": "_____ is defined as the process of altering employee behavior and attitudes in a way that increases the probability of goal attainment.", "opts": ["Organizing", "Planning", "Training", "Controlling"], "ans": 2},
+  {"q": "Strategies used to help smooth the adjustment from an overseas to a stateside assignment are referred to as _____.", "opts": ["readjustment strategies", "transition strategies", "changeover strategies", "progression strategies"], "ans": 1},
+  {"q": "The most common approach to formulating a compensation package of an expat is the _____, which involves ensuring that the expat is \"made whole\" and does not lose money by taking the assignment.", "opts": ["regional system approach", "balance-sheet approach", "cafeteria approach", "localization approach"], "ans": 1},
+  {"q": "Which of the following statements is true about localization as an approach to formulating compensation packages?", "opts": ["According to Mercer's findings, localization is practiced in Latin America and Asia Pacific more than urope and North America.", "Localization is a direct consequence of increasing corporate growth and profitability, as well as a stable economic environment.", "The increasing trend toward localization reflects companies' efforts to either tap into the local talents or to offer less generous packages to locally hired foreign workers.", "The trend toward localization failed in emerging markets because the local compensation and benefits packages are more generous than home-country plans."], "ans": 2},
+  {"q": "An allowance may cover a variety of expenses, including all of the following except _____.", "opts": ["relocation", "housing", "education", "salary"], "ans": 3},
+  {"q": "xpatriate salaries typically are set according to the base pay of:", "opts": ["an index of firms maintained by the United Nations.", "the home country.", "the host-country.", "a neutral third-country determined by the expatriate and his/her company."], "ans": 1},
+  {"q": "The organizational input into anticipatory adjustment is most directly related and concerned with the _____.", "opts": ["motivation process", "selection process", "compensation plan", "quality of leadership"], "ans": 1},
+  {"q": "Which of the following is a factor that influences an expatriate while making an anticipatory adjustment?", "opts": ["The previous experience the expat may have had with the assigned country or with countries with similar cultures", "The toughness with which the expatriate faces a whole new cultural experience", "The job itself, as reflected by the clarity of the role the expat plays in the host management team", "The expat's ability to maintain a positive outlook in the face of a high-pressure situation"], "ans": 0},
+  {"q": "The two most common selection procedures used by multinational corporations (MNCs) are _____.", "opts": ["assessment centers and tests", "references and interviews", "application forms and assessment centers", "tests and interviews"], "ans": 3},
+  {"q": "Borstorff and her associates examined a number of factors associated with employee willingness to work overseas and concluded that:", "opts": ["unmarried employees are least willing than any other group to accept expat assignments.", "employee and spouse perceptions of organizational support for expatriates are critical to employee willingness to work overseas.", "married couples with children at home or those with teenage children are probably the most willing to move.", "individuals most committed to their professional careers and to their employing organizations are prone to be less willing to work as expatriates."], "ans": 1},
+  {"q": "Factors used to choose personnel for international assignments are referred to as _____.", "opts": ["global placement criteria", "international selection criteria", "global selection heuristics", "international recruitment and selection heuristics"], "ans": 1},
+  {"q": "Which of the following statements about third-country nationals (TCNs) is false?", "opts": ["Third-country nationals (TCNs) can often achieve corporate objectives more effectively than expatriates.", "During periods of rapid expansion, third-country nationals (TCNs) can substitute for expatriates in well-established operations.", "During rapid expansion, third-country nationals (TCNs) can offer different perspectives that can expand on the narrowly focused viewpoints of local nationals.", "In joint ventures, third-country nationals (TCNs) can demonstrate a global image and bring unique cross-cultural skills to the relationship."], "ans": 1},
+  {"q": "Which of the following statements is true about host-country nationals?", "opts": ["One of the most common reasons why multinational corporations (MNCs) use host-country nationals is for starting up operations.", "Historically, multinational corporations (MNCs) have staffed key positions in their foreign affiliates with host-country nationals.", "Multinational corporations (MNCs) use them at the middle- and lower-level ranks because many countries expect the MNC to hire local talent.", "They are individuals from a host country who are assigned by a multinational corporation (MNC) to work in the home country."], "ans": 2},
+  {"q": "Identify a true statement about third-country national (TCN) managers.", "opts": ["They frequently have a deep understanding of a corporation's policies from the perspective of a foreigner.", "They are often incapable of achieving corporate objectives more effectively than expatriates or local nationals.", "They are most effective when they are in charge of subsidiaries located in developing countries or those that relied on a local customer base.", "They are often unable to offer different perspectives that can complement the narrowly focused viewpoints of both local nationals."], "ans": 0},
+  {"q": "Which of the following statements is true about home-country nationals?", "opts": ["They are third-country nationals who are assigned to work in the home country.", "They are expatriate managers who are citizens of the country where a multinational corporation (MNC) is headquartered.", "They are managers who are citizens of countries other than the country in which the multinational corporation (MNC) is headquartered.", "They are likely to be used by multinational corporations (MNCs) at the middleand lower-level ranks."], "ans": 1},
+  {"q": "One study found that _____ were most effective in subsidiaries located in developing countries or those that relied on a local customer base.", "opts": ["inpatriates", "local managers", "home-country nationals", "third-country nationals"], "ans": 1},
+  {"q": "There are four basic sources that multinational companies (MNCs) can tap for positions. These are:", "opts": ["host-country nationals, third-country nationals, United Nations placements, and International Monetary Fund (IMF) placements.", "home-country nationals, International Monetary Fund (IMF) placements, inpatriates, and multipatriates.", "home-country nationals, host-country nationals, International Monetary Fund (IMF) placements, and multipatriates.", "home-country nationals, host-country nationals, third-country nationals, and inpatriates."], "ans": 3},
+  {"q": "Positive organizational scholarship:", "opts": ["focuses on positive outcomes, processes, and attributes of organizations and their members.", "focuses on avoiding, intervening, or accepting responsibility for follower actions.", "takes action or intervenes in situations only when standards are not met.", "monitors follower performance and takes corrective action when deviations from standards occur."], "ans": 0},
+  {"q": "This leader avoids intervening or accepting responsibility for follower actions.", "opts": ["A passive management-by-exception leader", "A laissez-faire leader", "A contingent reward leader", "An active management-by-exception leader"], "ans": 1},
+  {"q": "This individual monitors follower performance and takes corrective action when deviations from standards occur.", "opts": ["A contingent reward leader", "An active management-by-exception leader", "A passive management-by-exception leader", "A laissez-faire leader"], "ans": 1},
+  {"q": "The research stream known as the study of _____ leaders has explored how the individual abilities of an executive work to inspire and motivate her or his subordinates.", "opts": ["narcissistic", "charismatic", "transactional", "transformational"], "ans": 1},
+  {"q": "There is a tendency toward _____ leadership styles among young Arab middle management, as well as among highly educated managers of all ages.", "opts": ["participative", "autocratic", "authoritarian", "paternalistic"], "ans": 0},
+  {"q": "All of the following are accurate depictions of the Japanese approach to leadership except:", "opts": ["management's concern for its employees extends to the whole life, business and social, of the worker.", "decision making is carried out via group decision-making techniques.", "employment is often for life; layoffs are rare.", "control mechanisms are very explicit; people know exactly what to control and how to do it."], "ans": 3},
+  {"q": "The leadership process used by Japanese managers places a strong emphasis on _____ goals.", "opts": ["distinct", "indeterminate", "ambiguous", "specific"], "ans": 2},
+  {"q": "As a general statement, most evidence indicates that uropean managers tend t o use this approach to leadership.", "opts": ["Paternalistic", "Participative", "Autocratic", "Authoritarian"], "ans": 1},
+  {"q": "In the context of Theory Y managers in China, managers who are skilled in the management of people and possessing political and ideological expertise are called _____.", "opts": ["the xperts", "P supervisors", "M supervisors", "the Reds"], "ans": 3},
+  {"q": "_____ leadership is very popular in many technologically advanced countries.", "opts": ["Narcissistic", "Participative", "Paternalistic", "Transactional"], "ans": 1},
+  {"q": "These leaders expect everyone to work hard; in turn, the employees are guaranteed employment and given security benefits such as medical and retirement programs.", "opts": ["Participative", "Paternalistic", "Autocratic", "Authoritarian"], "ans": 1},
+  {"q": "Which of the following statements is true about the authoritarian leadership style?", "opts": ["It is widely used by Theory A managers.", "It is widely used by Theory X managers.", "It is widely used by Theory Y managers.", "It is widely used by Theory Z managers."], "ans": 1},
+  {"q": "_____ leaders typically encourage their people to play an active role in assuming control of their work, and authority usually is highly decentralized.", "opts": ["Suppressive", "Autocratic", "Participative", "Team-oriented"], "ans": 2},
+  {"q": "The focus of attention of this leadership style usually is on work progress, work procedures, and roadblocks that are preventing goal attainment.", "opts": ["Participative", "Authoritarian", "Paternalistic", "Laissez-faire"], "ans": 1},
+  {"q": "All of the following are assumptions that underlie Theory Z management except:", "opts": ["people are motivated by a strong sense of commitment to be part of a greater whole—the organization in which they work.", "people are motivated by financial rewards, not by job security.", "employees seek out responsibility and look for opportunities to advance in an organization.", "employees who learn different aspects of the business will be in a better position to contribute to the broader goals of the organization."], "ans": 1},
+  {"q": "U.S. managers believe that to motivate workers, it is necessary to satisfy their:", "opts": ["higher-order needs.", "safety needs.", "lower-order needs.", "physiological needs."], "ans": 0},
+  {"q": "This manager believes that if people are committed to their goals, they will exercise self-direction and self-control.", "opts": ["Theory X", "Theory Z", "Theory Y", "Theory A"], "ans": 2},
+  {"q": "Which of the following is a specific assumption of Theory Y managers?", "opts": ["By their very nature, people do not like to work and will avoid it whenever possible.", "mployees who learn different aspects of the business will be in a better position t o contribute to the broader goals of the organization.", "The expenditure of physical and mental effort at work is as natural to people as resting or playing.", "To get people to attain organizational objectives, it is necessary to use coercion, control, and threats of punishment."], "ans": 2},
+  {"q": "Which of the following is a specific assumption of Theory X managers?", "opts": ["The expenditure of physical and mental effort at work is as natural to people as resting or playing.", "It is necessary to use coercion, control, and threats of punishment to get people to attain organizational objectives.", "mployees who learn different aspects of the business will be in a better position t o contribute to the broader goals of the organization.", "Commitment to objectives is determined by the rewards that are associated with their achievement."], "ans": 1},
+  {"q": "The two-factor theory of motivation holds that two sets of factors influence job satisfaction. These are _____.", "opts": ["inducement and subsistence", "advancement and responsibility", "hygiene factors and motivators", "recognition and rewards"], "ans": 2},
+  {"q": "Which of the following factors would be classified as a motivator as per Herzberg's two-factor theory of motivation?", "opts": ["Interpersonal relations", "Working conditions", "Career advancement", "Company policies"], "ans": 2},
+  {"q": "\"Balance in synergy\" would require a moving away from all of the following except:", "opts": ["individualistic thinking", "avoidance of risk taking", "holistic and idealistic thinking", "emphasis on control"], "ans": 2},
+  {"q": "Some believe that _____ are born, but _____ can be shaped.", "opts": ["leaders; managers", "managers; directors", "directors; controllers", "managers; leaders"], "ans": 0},
+  {"q": "A criticism of Herzberg's theory is that it:", "opts": ["classifies money as a hygiene factor.", "is not simple enough for laymen to understand.", "lacks validity across occupational levels.", "does not hold true for managerial jobs."], "ans": 0},
+  {"q": "In work motivation, factors controlled by the organization, such as conditions, hours, earnings, security, benefits, and promotions are referred to as _____.", "opts": ["job-context factors", "job-content factors", "job-process factors", "job-inducement factors"], "ans": 0},
+  {"q": "_____ theory holds that individuals can have a need to get ahead, to attain success, and to reach objectives.", "opts": ["Achievement motivation", "Two-factor", "Hierarchy of needs", "Quality of life"], "ans": 0},
+  {"q": "Which of the following is a quality of high achievers identified by researchers?", "opts": ["High achievers always understate their victories and achievements.", "High achievers tend to form warm, close relationships with their co-workers.", "High achievers tend to be high risk takers.", "High achievers want concrete feedback on their performance."], "ans": 3},
+  {"q": "Researchers like Hofstede recommend that multinational companies (MNCs) should focus on giving _____ to their lower-level personnel in different countries.", "opts": ["physical rewards", "autonomous roles", "honest feedback", "challenging tasks"], "ans": 0},
+  {"q": "Hofstede's research shows that _____ needs rank highest for professionals and managers.", "opts": ["safety and social", "social and esteem", "esteem and self-actualization", "social and physiological"], "ans": 2},
+  {"q": "A basic assumption of Maslow's theory is that:", "opts": ["lower-level needs must be satisfied before higher-level needs become motivators.", "higher-level needs must be satisfied before lower-level needs become motivators.", "there are more ways to satisfy lower-level needs than there are ways to satisfy higher-level needs.", "a need that has been satisfied can continue to serve as a motivator."], "ans": 0},
+  {"q": "Nevis suggested that a Chinese hierarchy of needs would have four levels, which from lowest to highest would be:", "opts": ["self-actualization in the service of society, safety, social, and esteem.", "belonging, physiological, safety, and self-actualization in the service of society.", "social, esteem, physiological, and safety.", "safety, physiological, esteem, and belonging."], "ans": 1},
+  {"q": "Which of the following needs is correctly matched with its descriptions?", "opts": ["Physiological needs are basic needs such as food, clothing, shelter.", "Safety needs consist of the needs for power and status.", "Social needs are the desires to reach one's full potential by becoming everything one is capable of becoming.", "Self-actualization needs are the desires for security, stability, and the absence of pain."], "ans": 0},
+  {"q": "Maslow postulated that everyone has five basic needs, which constitute a need hierarchy. In ascending order, beginning with the most basic need, they are:", "opts": ["physiological, safety, social, esteem, and self-actualization needs.", "social, safety, physiological, self-actualization, and esteem needs.", "safety, physiological, esteem, self-actualization, and social needs.", "esteem, social, physiological, safety, and self-actualization needs."], "ans": 0},
+  {"q": "Which of the following is a content theory of work motivation?", "opts": ["The hierarchy-of-needs theory", "The goal-setting theory", "The expectancy theory", "The equity theory"], "ans": 0},
+  {"q": "Most research in international human resource management has been _____.", "opts": ["context-oriented", "content-oriented", "procedure-oriented", "process-oriented"], "ans": 1},
+  {"q": "Work motivation in terms of what arouses, energizes, or initiates employee behavior are explained by _____.", "opts": ["extrinsic", "content", "intrinsic", "process"], "ans": 1},
+  {"q": "Work-motivation theories can be broken down into two general categories, which are _____.", "opts": ["method and outcome", "internal and external", "implicit and explicit", "content and process"], "ans": 3},
+  {"q": "In China, _____ is an important need and _____ is an important goal.", "opts": ["group affiliation; professional achievement", "professional achievement; individual success", "group affiliation; social harmony", "individual success; social harmony"], "ans": 2},
+  {"q": "The three basic elements in the process of motivation are:", "opts": ["needs, abilities, and desires.", "desires, drives, and accomplishments.", "needs, drives, and goal attainment.", "perceptions, attitudes, and goal attainment."], "ans": 2},
+  {"q": "_____ is a psychological process through which unsatisfied wants or needs lead to drives that are aimed at goals or incentives.", "opts": ["Ability", "Inducement", "Assurance", "Motivation"], "ans": 3},
+  {"q": "Global firms need:", "opts": ["neither an internal nor an external diversity focus.", "both an internal and an external diversity focus.", "an internal but not an external diversity focus.", "an external but not an internal diversity focus."], "ans": 1},
+  {"q": "As firms begin exporting to foreign clients and become what Adler calls \"international corporations,\" they must:", "opts": ["increase the standardization of products and services.", "adapt their products but not their approach to those of the local market.", "adapt their approach and products to those of the local market.", "adapt their approach but not their products to those of the local market."], "ans": 2},
+  {"q": "A group in which all members but one have the same background is referred to as a _____.", "opts": ["multicultural group", "bicultural group", "token group", "homogeneous group"], "ans": 2},
+  {"q": "Which of the following describes the ways of thinking and learning in the guided missile culture?", "opts": ["Process-oriented, creative, ad hoc, and inspirational", "Problem centered, professional, practical, and cross-disciplinary", "Logical, analytical, vertical, and rationally efficient", "Intuitive, holistic, lateral, and error correcting"], "ans": 1},
+  {"q": "Which of the following describes the relationships between employees in the family culture?", "opts": ["Diffuse relationships to organic whole to which one is bonded", "Specific role in mechanical system of required interaction", "Specific tasks in cybernetic system targeted on shared objectives", "Diffuse, spontaneous relationships growing out of shared creative process"], "ans": 0},
+  {"q": "The _____ culture is characterized by a strong emphasis on equality in the workplace and orientation to the task.", "opts": ["guided missile", "family", "incubator", "iffel Tower"], "ans": 0},
+  {"q": "The _____ culture is characterized by a strong emphasis on hierarchy and orientation to the task.", "opts": ["incubator", "family", "guided missile", "iffel Tower"], "ans": 3},
+  {"q": "Which of the following types of organizational cultures is power-oriented and headed by a leader who is regarded as a caring parent?", "opts": ["The family culture", "The iffel Tower culture", "The guided missile culture", "The incubator culture"], "ans": 0},
+  {"q": "There are three aspects of organizational functioning that seem to be especially important in determining an MNC's organizational culture. They are:", "opts": ["the general views that employees hold about the MNC's purpose, destiny, goals, and their places in them; the age of the organization; and the degree of cultural diversity among the members of the organization.", "the general relationship between the managers and the rank-and-file employees in the organization, the degree of cultural diversity among the members of the organization, and the hierarchical system of authority that defines the roles of managers and subordinates.", "the degree of cultural diversity among the members of the organization, the age of the organization, and the strength of the organization's leadership.", "the general relationship between the employees and their organization; the hierarchical system of authority that defines the roles of man"], "ans": 3},
+  {"q": "How many key steps (phases) are there to an ideal Negotiation Process?", "opts": ["3", "5", "7", "9"], "ans": 1},
+  {"q": "In which of the following types of organizational cultures are organizations typically entrepreneurial and provide an environment for the self-expression and self-fulfillment of their members?", "opts": ["The incubator culture", "The guided missile culture", "The iffel Tower culture", "The family culture"], "ans": 0},
+  {"q": "The guided missile culture is characterized by _____.", "opts": ["individual expertise", "a formal hierarchy", "personal orientation", "a paternal relationship with management"], "ans": 0},
+  {"q": "Which of the following statements is true of the iffel Tower culture?", "opts": ["It is well equipped to handle changes.", "Relationships are specific, and status remains with the job.", "Job assignments are flexible, and personnel do whatever it takes to get the job done.", "Replacing the person holding the top position affects work of the organization members."], "ans": 1},
+  {"q": "Which of the following types of organizational cultures can be considered a fulfillment-oriented culture?", "opts": ["The family culture", "The iffel Tower culture", "The guided missile culture", "The incubator culture"], "ans": 3},
+  {"q": "Which of the following statements is true about Spanish negotiators?", "opts": ["They emphasize intellectual competence.", "They employ persuasion through carefully prepared and skilled rhetoric.", "They base trust on the evaluation of perceived status and intellect.", "They view a contract as a long-lasting relationship."], "ans": 3},
+  {"q": "The United Kingdom's corporate characteristic is:", "opts": ["administrative.", "industrial.", "pragmatic.", "commercial."], "ans": 3},
+  {"q": "A widely held belief that has not been found to be accurate is that organizational culture:", "opts": ["tends to erase the impact of national culture.", "tends to be affected by national culture.", "cannot easily change the cultural values employees bring to the workplace.", "is different in different subsidiaries."], "ans": 0},
+  {"q": "Which of the following is the identity dimension of corporate culture?", "opts": ["To put the demands of the job before the needs of the individual", "To put the needs of the individual before the needs of the job", "To identify with and uphold the expectations of the employing organizations", "To strive for accuracy and attention to detail"], "ans": 2},
+  {"q": "Which of the following cultural characteristics should be kept in mind when conducting business in Russia?", "opts": ["Building personal relationships with partners is important.", "Giving gifts to those with whom one wants to transact business is regarded as bribery.", "Business laws and contracts are given a lot of importance when compared to the West.", "Compromising or settling things quickly is seen as a sign of strength."], "ans": 0},
+  {"q": "Rules that dictate the dos and don'ts of employee behavior relating to areas such as productivity, customer relations, and intergroup cooperation are characteristics associated with an organization's _____.", "opts": ["ethics", "ambience", "culture", "structure"], "ans": 2},
+  {"q": "_____ is a pattern of shared basic assumptions that a group learns as it solves its problems of external adaptation and internal integration, and that has worked well enough to be considered valid and, therefore, is taught to new members as the correct way to perceive, think, and feel in relation to these problems.", "opts": ["Organizational culture", "Organizational learning", "Organizational change", "Organizational structure"], "ans": 0},
+  {"q": "Norms of an organization are reflected by:", "opts": ["the rituals, common language, and terminology used.", "the way employees and customers are treated.", "the amount of work to be done.", "the way participants feel about the way they are treated by higher-level management."], "ans": 0},
+  {"q": "Many in the United States believe that it is more difficult to get along with the _____ than with other uropeans.", "opts": ["Germans", "Austrians", "Spanish", "French"], "ans": 3},
+  {"q": "A partially completed contingency matrix for international human resource management shows that recruitment and selection processes in Mexico should _____.", "opts": ["encourage use of sophisticated selection procedures based on recent public policy shifts", "use expatriates sparingly and recruit home country nationals at U.S. colleges", "obtain skilled labor from government subsidized apprenticeship program", "prepare for a long process; ensure that your firm is \"here to stay\"; and develop trusting relationship with recruits"], "ans": 1},
+  {"q": "A partially completed contingency matrix for international human resource management for labor relations shows that firms doing business in China should _____.", "opts": ["treat unions as partners and allow time for negotiations", "tap the large pool of labor in cities and be prepared that lax labor laws may become more stringent", "understand changing Chinese labor law and prepare for increasing unionization of labor", "be prepared for high wages and short workweek and expect high productivity from unionized workers ANSW R: B"], "ans": 1},
+  {"q": "Which of the following cultures is characterized by a universal method of greeting an equal by pressing one's palms together in front of the chest and saying, \"namaste\"?", "opts": ["The Russian culture", "The Indian culture", "The Arabian culture", "The Brazilian culture"], "ans": 1},
+  {"q": "A partially completed contingency matrix for international human resource management for labor relations shows that firms doing business in Germany should _____.", "opts": ["treat unions as partners and allow time for negotiations", "tap the large pool of labor in cities and be prepared that lax labor laws may become more stringent", "be prepared for high wages and short workweek and expect high productivity from unionized workers", "understand changing German labor law and prepare for increasing unionization of labor"], "ans": 2},
+  {"q": "In practice, guanxi resembles _____.", "opts": ["nepotism", "individualism", "commercialism", "parochialism"], "ans": 0},
+  {"q": "Which of the following statements is true about French workers?", "opts": ["They are known to have an intense work ethic.", "They have a reputation for high productivity.", "They are willing to sacrifice their leisure time.", "They derive motivation from professional accomplishment."], "ans": 1},
+  {"q": "xperienced travelers report that the primary criterion for doing business in China i s _____.", "opts": ["a persuasive top management", "savvy marketing", "technical competence", "hard currency"], "ans": 2},
+  {"q": "The five criteria in the acronym HAIRL stood for _____.", "opts": ["helicopter, analysis, imagination, reality, and leadership", "hierarchy, awareness, ingenuity, reverie, and leadership", "helicopter, action, interest, reality, and leadership", "hierarchy, action, ingenuity, reverie, and leadership"], "ans": 0},
+  {"q": "Malaysia has what could be called a _____.", "opts": ["moderate-context culture", "low-context culture", "variable-context culture", "high-context culture"], "ans": 3},
+  {"q": "Firms with a geocentric predisposition have a _____ culture.", "opts": ["home country", "global", "host country", "regional"], "ans": 1},
+  {"q": "Which of the following countries prefers advertising that is factual and rational?", "opts": ["India", "China", "Germany", "France"], "ans": 2},
+  {"q": "Identify an accurate statement about the link between cultural clusters and compensation strategies.", "opts": ["In high-masculinity cultures, high salaries should be paid to senior-level managers.", "In Pacific Rim countries, incentive plans should be individual-based.", "In countries that have a high individualism index, profit-sharing plans are highly effective.", "In Great Britain, managers value collectivism."], "ans": 0},
+  {"q": "Which of the following is a factor that is moving companies to facilitate the development of unique strategies for different cultures?", "opts": ["The lack of diversity of worldwide industry standards", "A continual demand by local customers for differentiated products", "The importance of being an outsider", "The need to restrain subsidiaries from using their own abilities and talents"], "ans": 1},
+  {"q": "Which of the following is a characteristic of a high-context culture?", "opts": ["Deep personal involvement with others is not valued greatly.", "Individuals are taught from a very early age to say exactly what they mean.", "Insiders and outsiders are not readily distinguishable.", "Agreements tend to be spoken rather than written."], "ans": 3},
+  {"q": "A(n) _____ culture is one in which both public and private space are similar in size and individuals guard their public space carefully because entry into public space affords entry into private space as well.", "opts": ["diffuse", "neutral", "emotional", "specific"], "ans": 0},
+  {"q": "Firms with a(n) _____ predisposition make strategic decisions tailored to suit the cultures of the countries where the MNC operates.", "opts": ["polycentric", "ethnocentric", "regiocentric", "geocentric"], "ans": 0},
+  {"q": "Which of the following statements is true about cultures with high communitarianism?", "opts": ["Negotiations are typically made on the spot by a representative.", "People jointly assume responsibility.", "ntrepreneurial spirit is most likely high.", "People give more importance to personal and individual matters."], "ans": 1},
+  {"q": "Which of the following fundamental questions is not included in the specific objectives of the GLOB project?", "opts": ["Are there leader behaviors, attributes, and organizational practices that are accepted and effective in only some cultures?", "What is the effect of violating cultural norms that are relevant to leadership and organizational practices?", "What is the relative standing of each of the cultures studied on each of the nine core dimensions of culture?", "How do attributes of societal and organizational cultures affect the behaviors of lower-level workers in an organization?"], "ans": 3},
+  {"q": "_____ is a belief that one worldwide approach to doing business is the key to both efficiency and effectiveness.", "opts": ["International complacency", "Globalization imperative", "Worldwide indifference", "Cross-cultural contentment"], "ans": 1},
+  {"q": "In the context of the smartphone industry, which of the following helps Apple differentiate itself from its competitors?", "opts": ["Product innovation", "Low-cost strategy", "Group achievement", "Collective approach to design"], "ans": 0},
+  {"q": "Societal collectivism refers to the degree to which:", "opts": ["individuals express pride, loyalty, and cohesiveness in their organizations or families.", "individuals in organizations or societies encourage and reward individuals for being fair.", "organizational and societal institutional practices encourage and reward collective distribution of resources and collective action.", "individuals in organizations or societies are confrontational."], "ans": 2},
+  {"q": "A company with a(n) _____ predisposition tries to integrate a global systems approach to decision making.", "opts": ["ethnocentric", "polycentric", "geocentric", "regiocentric"], "ans": 2},
+  {"q": "Cultures with low _____ have people who are more willing to accept that risks are associated with the unknown and that life must go on in spite of this.", "opts": ["individualism", "power distance", "uncertainty avoidance", "masculinity index"], "ans": 2},
+  {"q": "____ can be defined as acquired knowledge that people use to interpret experience and generate social behavior.", "opts": ["dification", "Culture", "Symbol", "Cognition"], "ans": 1},
+  {"q": "According to most scholars of culture, culture is:", "opts": ["based on the human capacity to symbolize.", "based on the genetically driven adaptive process of animals.", "specific to single individuals.", "inherited or biologically based."], "ans": 0},
+  {"q": "Nations that are collectivist in their approach tend to be characterized by:", "opts": ["large power distance and low individualism.", "low power distance and high individualism.", "small power distance and weak uncertainty avoidance.", "large power distance and weak uncertainty avoidance."], "ans": 0},
+  {"q": "Countries in which people blindly obey the orders of their superiors have a high _____.", "opts": ["uncertainty avoidance", "masculinity index", "power distance", "individualism index"], "ans": 2},
+  {"q": "When depicting cultural diversity through visually separating its components by using concentric circles, the inner circle:", "opts": ["contains the norms, beliefs, dimensions, and values of society.", "contains the implicit, basic assumptions that govern behavior.", "consists of language and art.", "consists of food and buildings."], "ans": 1},
+  {"q": "Which model helps describe negotiation strategies?", "opts": ["The Dual Concerns Model", "The Conflict Resolution Model", "The Communication Model", "The Competitive Model"], "ans": 0},
+  {"q": "Culturally, an American can be expected to have a _____ handshake.", "opts": ["gentle", "light and quick", "firm", "long and involved ANSW R:C"], "ans": 2},
+  {"q": "Confucianism, associated with China, does not emphasize:", "opts": ["respect for authority", "balance", "harmony", "profit"], "ans": 3},
+  {"q": "According to Hofstede's time orientation dimension, which of the following statements is true about long-term-oriented societies?", "opts": ["Traditions are sacrosanct.", "Family life is guided by shared tasks.", "Service to others is an important goal.", "Students attribute success and failure to luck."], "ans": 1},
+  {"q": "Which of the following dimensions measures the freedom to satisfy one's natural needs and desires within a society?", "opts": ["Achievement versus ascription", "Specific versus diffuse", "Indulgence versus restraint", "Universalism versus particularism"], "ans": 2},
+  {"q": "Which of the following is a characteristic of culture?", "opts": ["Culture is biologically based.", "Culture is specific to each individual.", "Culture has structure.", "Culture is noncumulative."], "ans": 2},
+  {"q": "Which of the following statements is true about restrained societies?", "opts": ["People give importance to freedom of speech.", "People are more likely to remember positive emotions.", "People experience a perception of helplessness.", "People are less likely to give importance to law and order."], "ans": 2},
+  {"q": "_____ are basic convictions that people have regarding what is right and wrong, good and bad, and important or unimportant.", "opts": ["Tenets", "dicts", "Norms", "Values"], "ans": 3},
+  {"q": "Which of the following statements is true about stateside Japanese managers?", "opts": ["They believed that unconditional tenure in one organization is of major importance.", "They believed that job security was important.", "They accepted the idea that one should not question a superior.", "They perceived obedience and conformity to be very important."], "ans": 1},
+  {"q": "A diffuse culture is one in which individuals:", "opts": ["guard their public space carefully.", "greet each other with a great deal of enthusiasm.", "are direct and extroverted.", "have a large public space and a small private space."], "ans": 0},
+];
 
-const $ = id => document.getElementById(id);
-const apiKeyEl = $('apiKey');
-const eyeBtn = $('eyeBtn');
-const eyeIcon = $('eyeIcon');
-const scriptText = $('scriptText');
-const charCountEl = $('charCount');
-const charWarn = $('charWarn');
-const speedSlider = $('speedSlider');
-const speedVal = $('speedVal');
-const generateBtn = $('generateBtn');
-const statusMsg = $('statusMsg');
-const statusIcon = $('statusIcon');
-const statusText = $('statusText');
-const playerCard = $('playerCard');
-const playBtn = $('playBtn');
-const playIcon = $('playIcon');
-const dlBtn = $('dlBtn');
-const audioPlayer = $('audioPlayer');
-const waveform = $('waveform');
-const playerTitle = $('playerTitle');
-const playerSub = $('playerSub');
+let questions = [...ALL_QUESTIONS];
+let currentIdx = 0;
+let answered = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let shuffled = false;
+let wrongOnlyMode = false;
+let wrongIndices = [];
+const results = new Map(); // câu hỏi -> đáp án đã chọn (để quay lại xem được)
 
-// Eye toggle
-eyeBtn.addEventListener('click', () => {
-  const show = apiKeyEl.type === 'password';
-  apiKeyEl.type = show ? 'text' : 'password';
-  eyeIcon.className = show ? 'ti ti-eye-off' : 'ti ti-eye';
-});
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
-// Char count
-scriptText.addEventListener('input', () => {
-  const len = scriptText.value.length;
-  charCountEl.textContent = len;
-  charWarn.style.display = len > 2000 ? 'inline' : 'none';
-  charCountEl.style.color = len > 2000 ? 'var(--red)' : 'var(--accent2)';
-});
+function shuffleQuestions() {
+  shuffled = !shuffled;
+  const btn = document.getElementById('shuffleBtn');
+  if (shuffled) {
+    questions = shuffle([...ALL_QUESTIONS]);
+    btn.classList.add('active');
+    btn.textContent = '🔀 Đã xáo trộn';
+  } else {
+    questions = [...ALL_QUESTIONS];
+    btn.classList.remove('active');
+    btn.textContent = '🔀 Xáo trộn';
+  }
+  resetStats();
+  renderQuestion();
+}
 
-// Speed
-speedSlider.addEventListener('input', () => {
-  const v = speedSlider.value;
-  speedVal.textContent = v > 0 ? '+' + v : v;
-});
+function toggleMode() {
+  wrongOnlyMode = !wrongOnlyMode;
+  const btn = document.getElementById('modeBtn');
+  if (wrongOnlyMode && wrongIndices.length > 0) {
+    questions = wrongIndices.map(i => ALL_QUESTIONS[i]);
+    btn.classList.add('active');
+    btn.textContent = '📖 Tất cả câu';
+    document.getElementById('totalStat').textContent = questions.length;
+  } else {
+    wrongOnlyMode = false;
+    questions = shuffled ? shuffle([...ALL_QUESTIONS]) : [...ALL_QUESTIONS];
+    btn.classList.remove('active');
+    btn.textContent = '📖 Chỉ câu sai';
+    document.getElementById('totalStat').textContent = ALL_QUESTIONS.length;
+  }
+  resetStats();
+  renderQuestion();
+}
 
-// Voice select
-document.querySelectorAll('.voice-card').forEach(card => {
-  card.addEventListener('click', () => {
-    document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    selectedVoice = card.dataset.voice;
+function resetStats() {
+  results.clear();
+  currentIdx = 0;
+  answered = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  updateStats();
+  document.getElementById('completionScreen').classList.remove('visible');
+  document.getElementById('quizArea').style.display = '';
+}
+
+function resetQuiz() {
+  wrongOnlyMode = false;
+  shuffled = false;
+  questions = [...ALL_QUESTIONS];
+  wrongIndices = [];
+  document.getElementById('shuffleBtn').classList.remove('active');
+  document.getElementById('shuffleBtn').textContent = '🔀 Xáo trộn';
+  document.getElementById('modeBtn').classList.remove('active');
+  document.getElementById('modeBtn').textContent = '📖 Chỉ câu sai';
+  document.getElementById('totalStat').textContent = ALL_QUESTIONS.length;
+  resetStats();
+  renderQuestion();
+}
+
+function updateStats() {
+  document.getElementById('doneStat').textContent = answered;
+  document.getElementById('correctStat').textContent = correctCount;
+  document.getElementById('wrongStat').textContent = wrongCount;
+  const total = questions.length;
+  const pct = total > 0 ? (answered / total * 100).toFixed(1) : 0;
+  document.getElementById('progressText').textContent = `${answered} / ${total}`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function renderQuestion() {
+  if (currentIdx >= questions.length) { showCompletion(); return; }
+
+  const q = questions[currentIdx];
+  const total = questions.length;
+  document.getElementById('qNumber').textContent = `CÂU ${currentIdx + 1} / ${total}`;
+  document.getElementById('qText').textContent = q.q;
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+
+  const labels = ['A', 'B', 'C', 'D', 'E'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-label">${labels[i]}</span><span></span>`;
+    btn.lastElementChild.textContent = opt;
+    btn.onclick = () => checkAnswer(i, q.ans, btn, q);
+    container.appendChild(btn);
   });
-});
 
-// Status
-function showStatus(msg, type) {
-  statusMsg.className = 'status ' + type;
-  statusText.textContent = msg;
-  if (type === 'loading') {
-    statusIcon.className = 'ti ti-loader spin';
-  } else if (type === 'error') {
-    statusIcon.className = 'ti ti-alert-circle';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('nextBtn').className = 'next-btn';
+  if (results.has(q)) restoreState(q, container.querySelectorAll('.option-btn'));
+
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'slideIn 0.4s ease';
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function checkAnswer(selected, correct, clickedBtn, q) {
+  if (results.has(q)) return;
+  results.set(q, selected);
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  answered++;
+
+  const feedbackEl = document.getElementById('feedback');
+  const titleEl = document.getElementById('feedbackTitle');
+  const bodyEl = document.getElementById('feedbackBody');
+
+  if (selected === correct) {
+    correctCount++;
+    clickedBtn.classList.add('correct');
+    feedbackEl.className = 'feedback correct-fb';
+    feedbackEl.style.display = 'block';
+    titleEl.className = 'feedback-title correct-title';
+    titleEl.textContent = '✅ Chính xác!';
+    const enc = ['Tuyệt vời! Bạn nắm vững khái niệm này rồi!','Xuất sắc! Tiếp tục phát huy nhé!','Đúng rồi! Bạn đang rất ổn đấy!','Perfect! Kiến thức đàm phán vững chắc!','Bingo! Bạn hiểu đúng hoàn toàn!'];
+    bodyEl.textContent = enc[Math.floor(Math.random() * enc.length)];
+    spawnParticles();
   } else {
-    statusIcon.className = 'ti ti-check';
+    wrongCount++;
+    clickedBtn.classList.add('wrong');
+    allBtns[correct].classList.add('show-correct');
+    feedbackEl.className = 'feedback wrong-fb';
+    feedbackEl.style.display = 'block';
+    titleEl.className = 'feedback-title wrong-title';
+    titleEl.textContent = '❌ Chưa đúng!';
+    const labels = ['A', 'B', 'C', 'D', 'E'];
+    bodyEl.innerHTML = `Đáp án đúng là <strong style="color:var(--correct)">${labels[correct]}. ${esc(q.opts[correct])}</strong>.<br><span style="font-size:12px;color:var(--muted)">Hãy ghi nhớ khái niệm này để không mắc lại lần sau nhé!</span>`;
+    const origIdx = ALL_QUESTIONS.indexOf(q);
+    if (origIdx !== -1 && !wrongIndices.includes(origIdx)) wrongIndices.push(origIdx);
+  }
+
+  updateStats();
+  document.getElementById('nextBtn').className = 'next-btn visible';
+}
+
+function nextQuestion() {
+  currentIdx++;
+  renderQuestion();
+}
+
+function showCompletion() {
+  document.getElementById('quizArea').style.display = 'none';
+  const screen = document.getElementById('completionScreen');
+  screen.classList.add('visible');
+  const total = questions.length;
+  const pct = total > 0 ? Math.round(correctCount / total * 100) : 0;
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalDetail').textContent = `${correctCount} đúng / ${wrongCount} sai trong tổng số ${total} câu`;
+  for (let i = 0; i < 60; i++) setTimeout(() => spawnParticles(true), i * 30);
+}
+
+function spawnParticles(big = false) {
+  const colors = ['#7c5cfc','#fc5c7d','#22c55e','#f4c430','#38bdf8'];
+  const count = big ? 3 : 1;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = '-20px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    p.style.width = (6 + Math.random() * 8) + 'px';
+    p.style.height = (6 + Math.random() * 8) + 'px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 4000);
   }
 }
-function hideStatus() { statusMsg.className = 'status'; }
 
-// Waveform
-function buildWaveform() {
-  waveform.innerHTML = '';
-  for (let i = 0; i < 64; i++) {
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    const h = Math.floor(Math.random() * 28 + 6);
-    bar.style.cssText = `height:${h}px;background:var(--border2)`;
-    waveform.appendChild(bar);
-  }
-}
-
-// Player
-playBtn.addEventListener('click', () => {
-  if (!audioPlayer.src) return;
-  if (isPlaying) {
-    audioPlayer.pause();
-    isPlaying = false;
-    playIcon.className = 'ti ti-player-play';
-    document.querySelectorAll('.bar').forEach(b => b.style.background = 'var(--border2)');
+// Hiện lại trạng thái của câu đã trả lời (khi bấm ← quay lại), không tính thêm vào thống kê
+function restoreState(q, btns) {
+  const sel = results.get(q), correct = q.ans, labels = ['A', 'B', 'C', 'D', 'E'];
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedback');
+  const title = document.getElementById('feedbackTitle');
+  const body = document.getElementById('feedbackBody');
+  fb.style.display = 'block';
+  if (sel === correct) {
+    btns[sel].classList.add('correct');
+    fb.className = 'feedback correct-fb';
+    title.className = 'feedback-title correct-title';
+    title.textContent = '✅ Chính xác!';
+    body.textContent = 'Bạn đã trả lời đúng câu này.';
   } else {
-    audioPlayer.play();
-    isPlaying = true;
-    playIcon.className = 'ti ti-player-pause';
-    document.querySelectorAll('.bar').forEach(b => b.style.background = 'var(--accent)');
+    btns[sel].classList.add('wrong');
+    btns[correct].classList.add('show-correct');
+    fb.className = 'feedback wrong-fb';
+    title.className = 'feedback-title wrong-title';
+    title.textContent = '❌ Chưa đúng!';
+    body.innerHTML = `Đáp án đúng là <strong style="color:var(--correct)">${labels[correct]}. ${esc(q.opts[correct])}</strong>.`;
   }
-});
-audioPlayer.addEventListener('ended', () => {
-  isPlaying = false;
-  playIcon.className = 'ti ti-player-play';
-  document.querySelectorAll('.bar').forEach(b => b.style.background = 'var(--border2)');
-});
-
-dlBtn.addEventListener('click', () => {
-  if (!audioBlob) return;
-  const url = URL.createObjectURL(audioBlob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `voicestudio_${selectedVoice}_${Date.now()}.mp3`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-});
-
-// Generate
-generateBtn.addEventListener('click', async () => {
-  const key = apiKeyEl.value.trim();
-  const text = scriptText.value.trim();
-  const speed = parseInt(speedSlider.value);
-
-  if (!key) { showStatus('Vui lòng nhập API key FPT AI.', 'error'); return; }
-  if (!text) { showStatus('Vui lòng nhập nội dung cần đọc.', 'error'); return; }
-  if (text.length > 2000) { showStatus('Nội dung tối đa 2000 ký tự mỗi lần.', 'error'); return; }
-
-  generateBtn.disabled = true;
-  generateBtn.innerHTML = '<i class="ti ti-loader spin"></i> Đang tạo giọng đọc...';
-  showStatus('Đang kết nối FPT AI...', 'loading');
-  playerCard.classList.remove('visible');
-  audioBlob = null;
-
-  try {
-    const encoder = new TextEncoder();
-    const bodyBytes = encoder.encode(text);
-
-    const res = await fetch('https://api.fpt.ai/hmi/tts/v5', {
-      method: 'POST',
-      headers: {
-        'api-key': key.replace(/[^\x00-\x7F]/g, ''),
-        'speed': String(speed),
-        'voice': selectedVoice,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: bodyBytes
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || `Lỗi API (${res.status}). Kiểm tra lại API key.`);
-    }
-
-    const data = await res.json();
-
-    if (data.error && data.error !== 0) {
-      throw new Error(data.message || 'FPT AI trả về lỗi. Kiểm tra lại API key.');
-    }
-
-    if (data.async === 1 && data.request_id) {
-      showStatus('Đang xử lý audio, vui lòng chờ...', 'loading');
-      await pollResult(key, data.request_id, text);
-    } else if (data.link) {
-      await loadAudio(data.link, text);
-    } else {
-      throw new Error('Không nhận được link audio. Thử lại sau.');
-    }
-
-  } catch (err) {
-    showStatus(err.message, 'error');
-  } finally {
-    generateBtn.disabled = false;
-    generateBtn.innerHTML = '<i class="ti ti-sparkles"></i> Tạo giọng đọc';
-  }
-});
-
-async function pollResult(key, requestId, text) {
-  for (let i = 0; i < 20; i++) {
-    await new Promise(r => setTimeout(r, 2000));
-    try {
-      const res = await fetch(`https://api.fpt.ai/hmi/tts/v5/${requestId}`, {
-        headers: { 'api-key': key }
-      });
-      const data = await res.json();
-      if (data.link) {
-        await loadAudio(data.link, text);
-        return;
-      }
-    } catch (_) {}
-  }
-  throw new Error('Quá thời gian chờ. Vui lòng thử lại.');
+  document.getElementById('nextBtn').className = 'next-btn visible';
 }
 
-async function loadAudio(url, text) {
-  showStatus('Đang tải audio...', 'loading');
-  const audioRes = await fetch(url);
-  if (!audioRes.ok) throw new Error('Không thể tải file audio từ FPT AI.');
-  audioBlob = await audioRes.blob();
-  const objUrl = URL.createObjectURL(audioBlob);
-
-  if (audioPlayer.src) URL.revokeObjectURL(audioPlayer.src);
-  audioPlayer.src = objUrl;
-
-  const voiceCard = document.querySelector('.voice-card.active');
-  const voiceName = voiceCard ? voiceCard.querySelector('.voice-name').textContent : selectedVoice;
-  const spd = parseInt(speedSlider.value);
-
-  playerTitle.textContent = `Giọng ${voiceName}`;
-  playerSub.textContent = `${text.length} ký tự · Tốc độ ${spd > 0 ? '+' + spd : spd}`;
-
-  buildWaveform();
-  playerCard.classList.add('visible');
-  isPlaying = false;
-  playIcon.className = 'ti ti-player-play';
-  hideStatus();
+function prevQuestion() {
+  const qa = document.getElementById('quizArea');
+  if (qa.style.display === 'none') { // đang ở màn hình hoàn thành -> quay lại câu cuối
+    if (questions.length === 0) return;
+    document.getElementById('completionScreen').classList.remove('visible');
+    qa.style.display = '';
+    currentIdx = questions.length - 1;
+    renderQuestion();
+  } else if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
 }
+
+// Phím tắt: 1-5 chọn đáp án A-E, → câu tiếp, ← câu trước
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  const quizVisible = document.getElementById('quizArea').style.display !== 'none';
+  if (e.key === 'ArrowRight') {
+    if (quizVisible && document.getElementById('nextBtn').classList.contains('visible')) {
+      e.preventDefault();
+      nextQuestion();
+    }
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevQuestion();
+  } else if (/^[1-5]$/.test(e.key) && quizVisible && currentIdx < questions.length) {
+    const q = questions[currentIdx];
+    if (results.has(q)) return;
+    const btns = document.querySelectorAll('.option-btn');
+    const i = Number(e.key) - 1;
+    if (i < btns.length) { e.preventDefault(); btns[i].click(); }
+  }
+});
+
+renderQuestion();
 </script>
 </body>
 </html>
