@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRM — Ôn Thi Trắc Nghiệm</title>
+<title>Lịch sử Đảng Cộng sản Việt Nam — Ôn Thi Trắc Nghiệm</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f7ff;
-    --surface: #ffffff;
-    --card: #ffffff;
-    --border: #e2e8f5;
-    --accent: #3b82f6;
-    --accent2: #06b6d4;
-    --correct: #16a34a;
-    --wrong: #e11d48;
-    --text: #1e293b;
-    --muted: #64748b;
-    --gold: #f59e0b;
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c5cfc;
+    --accent2: #fc5c7d;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --gold: #f4c430;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: 'Sora', sans-serif; min-height: 100vh; overflow-x: hidden; }
-  body::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 15% 10%, rgba(167,139,250,0.22) 0%, transparent 45%), radial-gradient(ellipse at 85% 20%, rgba(251,191,146,0.26) 0%, transparent 40%), radial-gradient(ellipse at 70% 90%, rgba(34,211,238,0.20) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  body::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(252,92,125,0.06) 0%, transparent 50%); pointer-events: none; z-index: 0; }
   .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
   .header { text-align: center; padding: 40px 0 30px; }
   .header .badge { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 16px; text-transform: uppercase; }
-  .header h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; background: linear-gradient(135deg, #1e293b 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; margin-bottom: 10px; }
+  .header h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; margin-bottom: 10px; }
   .header p { color: var(--muted); font-size: 14px; font-weight: 300; }
   .stats-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; flex: 1; min-width: 100px; text-align: center; }
@@ -46,7 +46,7 @@
   .q-text { font-size: 16px; font-weight: 600; line-height: 1.65; color: var(--text); margin-bottom: 28px; }
   .options { display: flex; flex-direction: column; gap: 10px; }
   .option-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 15px 20px; color: var(--text); font-family: 'Sora', sans-serif; font-size: 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; transition: all 0.2s ease; text-align: left; width: 100%; line-height: 1.5; }
-  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(59,130,246,0.08); transform: translateX(4px); }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(124,92,252,0.08); transform: translateX(4px); }
   .option-btn:disabled { cursor: default; }
   .option-label { min-width: 32px; height: 32px; background: var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; flex-shrink: 0; transition: all 0.2s; margin-top: 1px; }
   .option-btn.correct { background: rgba(34,197,94,0.12); border-color: var(--correct); animation: correctPop 0.4s ease; }
@@ -66,11 +66,11 @@
   .feedback-title.wrong-title { color: var(--wrong); }
   .feedback-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
   .next-btn { display: none; width: 100%; padding: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 14px; color: white; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; transition: all 0.2s; letter-spacing: 0.5px; }
-  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.4); }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,92,252,0.4); }
   .next-btn.visible { display: block; }
   .controls { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
   .ctrl-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; color: var(--muted); font-family: 'Sora', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
-  .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(59,130,246,0.08); }
+  .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(124,92,252,0.08); }
   .completion { display: none; text-align: center; padding: 60px 20px; animation: slideIn 0.5s ease; }
   .completion.visible { display: block; }
   .completion .trophy { font-size: 72px; margin-bottom: 20px; animation: bounce 1s ease infinite alternate; }
@@ -79,7 +79,7 @@
   .completion p { color: var(--muted); margin-bottom: 30px; }
   .score-big { font-family: 'Space Mono', monospace; font-size: 64px; font-weight: 700; background: linear-gradient(135deg, var(--correct), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 30px; }
   .restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 14px; color: white; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; padding: 16px 40px; cursor: pointer; transition: all 0.2s; }
-  .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(59,130,246,0.5); }
+  .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(124,92,252,0.5); }
   .particle { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 999; animation: fall linear forwards; }
   @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
   @media (max-width: 600px) { .question-card { padding: 20px; } .q-text { font-size: 14px; } .option-btn { font-size: 13px; padding: 12px 14px; } .stats-bar .stat { min-width: 70px; } }
@@ -91,37 +91,26 @@
   @media (hover: none) { .kbd-hint { display: none; } }
   .ctrl-select { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: var(--text); font-family: 'Sora', sans-serif; font-size: 13px; cursor: pointer; max-width: 100%; flex: 1 1 260px; }
   .ctrl-select:hover, .ctrl-select:focus { border-color: var(--accent); outline: none; }
-  .q-cat { display: inline-block; font-size: 12px; color: var(--accent); background: rgba(59,130,246,0.10); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; padding: 3px 12px; margin: -6px 0 14px; }
-  /* ===== Giao diện sáng – trẻ trung (Sky & Peach) ===== */
-  .question-card { box-shadow: 0 12px 40px rgba(59,130,246,0.10); border-color: #dbe6fb; }
-  .stat, .progress-wrap { box-shadow: 0 4px 14px rgba(59,130,246,0.06); }
-  .ctrl-btn, .ctrl-select { box-shadow: 0 2px 8px rgba(59,130,246,0.06); }
-  .option-btn { background: #f8fbff; }
-  .option-btn:hover:not(:disabled) { background: rgba(59,130,246,0.07); }
-  .option-label { background: #e6eeff; color: #3b5bdb; }
-  .option-btn.show-correct .option-label { background: #bbf7d0; color: #166534; }
-  .header .badge { box-shadow: 0 6px 18px rgba(6,182,212,0.30); }
-  .progress-bar { background: #e6eeff; }
-  .next-btn, .restart-btn { box-shadow: 0 8px 22px rgba(59,130,246,0.25); }
+  .q-cat { display: inline-block; font-size: 12px; color: var(--accent); background: rgba(124,92,252,0.10); border: 1px solid rgba(124,92,252,0.25); border-radius: 999px; padding: 3px 12px; margin: -6px 0 14px; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
     <div class="badge">✦ Quizlet Mode ✦</div>
-    <h1>HRM<br>Ôn Thi Cuối Kỳ</h1>
-    <p>350 câu hỏi trắc nghiệm · Click đáp án để kiểm tra</p>
+    <h1>LỊCH SỬ ĐẢNG<br>Ôn Thi Trắc Nghiệm</h1>
+    <p>60 câu hỏi trắc nghiệm · Click đáp án để kiểm tra</p>
   </div>
 
   <div class="stats-bar">
-    <div class="stat"><div class="stat-num" id="totalStat">350</div><div class="stat-label">Tổng câu</div></div>
+    <div class="stat"><div class="stat-num" id="totalStat">60</div><div class="stat-label">Tổng câu</div></div>
     <div class="stat"><div class="stat-num" id="doneStat">0</div><div class="stat-label">Đã trả lời</div></div>
     <div class="stat"><div class="stat-num correct-num" id="correctStat">0</div><div class="stat-label">Đúng ✓</div></div>
     <div class="stat"><div class="stat-num wrong-num" id="wrongStat">0</div><div class="stat-label">Sai ✗</div></div>
   </div>
 
   <div class="progress-wrap">
-    <div class="progress-info"><span>Tiến độ</span><span id="progressText">0 / 350</span></div>
+    <div class="progress-info"><span>Tiến độ</span><span id="progressText">0 / 60</span></div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   </div>
 
@@ -136,7 +125,7 @@
 
   <div id="quizArea">
     <div class="question-card" id="questionCard">
-      <div class="q-number" id="qNumber">CÂU 1 / 350</div>
+      <div class="q-number" id="qNumber">CÂU 1 / 60</div>
       <div class="q-cat" id="qCat"></div>
       <div class="q-text" id="qText"></div>
       <div id="qImgs"></div>
@@ -152,7 +141,7 @@
   <div class="completion" id="completionScreen">
     <div class="trophy">🏆</div>
     <h2>Hoàn Thành!</h2>
-    <p>Bạn đã hoàn thành toàn bộ bộ câu hỏi HRM</p>
+    <p>Bạn đã hoàn thành toàn bộ bộ câu hỏi Lịch sử Đảng Cộng sản Việt Nam</p>
     <div class="score-big" id="finalScore">0%</div>
     <p id="finalDetail" style="margin-bottom:30px;color:#888"></p>
     <button class="restart-btn" onclick="resetQuiz()">Ôn lại từ đầu</button>
@@ -161,358 +150,669 @@
 
 <script>
 const ALL_QUESTIONS = [
-  {"q": "What is a simplified employee pension plan?", "opts": ["A retirement plan that involves employers setting aside money in retirement accounts for employees", "A type of health insurance plan that provides coverage for employees' medical expenses", "A financial investment that allows employees to purchase stocks and bonds", "A government program that provides unemployment benefits to eligible employees,"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "When determining employee compensation, why is it important to consider pay equity?", "opts": ["It ensures workers with similar roles and responsibilities receive equal compensation", "It ensures they pay their workers a fair market wage relative to other organizations", "It ensures their pay practices comply with all applicable laws and regulations", "It ensures employees receive higher pay for less work"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which best practices do employees follow when they have access to unlimited paid time off?", "opts": ["They can take as much time off within reason and the team's needs", "They are expected to take a minimum number of days off each month", "They need to obtain approval from multiple managers for each day off", "The team does not affect time off as long as it's less than five days at a time"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR specialist works with the marketing team on their branding to help with the search for new candidates that lign with the company's values. What does this employer branding sourcing strategy involve?", "opts": ["Managing and influencing an organization's reputation among employees, job seekers, and key stakeholders", "Current employees recommending someone for an open role", "Using a list of individuals who have been partially vetted for open positions in an organization", "Sorting through resume databases and social media profiles"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What does a compa ratio higher or lower than 100% indicate?", "opts": ["That an employee is either overpaid or underpaid", "That the salary data that has been collected is flawed.", "That an employee is receiving the maximum or minimum salary range", "That employees have not been honest when completing salary surveys,"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What do social media policies enable organizations to do?", "opts": ["Manage how employees represent themselves and reflect an organization's values online", "Control employee personal social media accounts outside of work", "Regulate employees' conversations and interactions on social media", "Ban social media platforms for employees"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "One of the goals of human resource management is to comply with legal and social obligations. What does this involve?", "opts": ["Understanding the relevant employment laws and regulations", "Ensuring employees are paid according to their performance", "Enhancing employees' quality of work and productivity", "Implementing activities that seek to enhance employees' knowledge or skills e g"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "When would an organization consider group incentive pay?", "opts": ["When it is difficult to measure individual employee performance", "When employees manage their work without supervision", "When the organization wants to reward employees solely based on seniority", "When the organization wants to measure managers' performance"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "You are an HR professional responsible for implementing an organization's anti-harassment and discrimination training program. What does the training program entail?", "opts": ["Preventing and responding to unfair treatment based on gender, race, beliefs, or other characteristics", "Protecting sensitive information and preventing data breaches", "Ensuring workplace health and safety when handling hazardous materials", "Addressing unconscious bias and cultural sensitivity, and promoting inclusivity"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "The HR team uses a ranking method to sort the sales team based on each employee's performance. How does this method work?", "opts": ["It groups alll employees according to their experience and seniority", "It lists all employees in order of their length of time worked", "It groups all employees based on their commissions", "It lists all employees in order from the best performers to the worst"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Progressive discipline is a form of organizational due process. What does due process refer to?", "opts": ["Employees will be notified of impending actions and will be allowed to defend themselves, if necessary, before any employment decisions are made.", "A process of immediately terminating employees without allowing them to address their behavior", "A system of applying disciplinary actions without following established procedures", "A system of maintaining records of disciplinary communications and employee misbehavior"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "One of an HRM system's capabilities is creating centralized training records. Why is this particular capability helpful for an HR professional tracking employee training?", "opts": ["It stores information on the training completed, training dates, and results in one location.", "It identifies trends and pinpoints where to refine the training program.", "It ensures the organization adheres to relevant regulations and standards for non-compliance.", "It creates training programs tailored to each employee and their leaming needs."], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "One of the core characteristics of a performance evaluation is honesty. What does this entail?", "opts": ["Avoiding negative feedback to maintain a positive work environment", "Eliminating bias from the feedback process", "Focusing on the employee's weaknesses and ignoring their strengths", "Sharing all feedback, whether it is positive, negative, or neutral"], "ans": 3, "cat": "Đánh giá hiệu suất"},
-  {"q": "Jae is a non-exempt employee at SliceU, and their manager asks them to work more than 40 hours this week. What is SliceU required to do in this case?", "opts": ["Pay them 3 times the base rate for each additional hour worked", "Provide them a flexible work schedule", "Offer them vacation days as compensation", "Pay them 1.5 times the base rate for each additional hour worked"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "In the context of risk management, what do negative risks refer to?", "opts": ["Unexpected financial losses due to seasonal shifts", "Events beyond the organization's control that can hurt the organization", "Low rates of employee turnover", "Events related to an organization's product launch feedback"], "ans": 1, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "In the growth phase of an organization, which of the following actions can an organization take to encourage expansion in addition to offering relocation incentives and bonuses to new hires?", "opts": ["Encourage current employees to refer candidates", "Lay off one department to make way for the new employees", "Lay off employees in underperforming regions", "Acquire a competitor"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "In what way can non-compliance affect an organization and its operations?", "opts": ["Loss of employees due to an increase in workloads", "Long-term growth due to an increase in exposure and demand", "Loss of reputation due to being perceived as unethical or irresponsible", "Expansion opportunities due to being perceived as innovative and industry-leading"], "ans": 2, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "During salary negotiations, what is the “walk away point”?", "opts": ["When a candidate replies to an offer with a counteroffer", "When a candidate asks for more than the reservation price", "When a candidate works with the hiring manager to reach an agreement", "When a candidate asks for the reservation price"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "As an HR professional in a growing organization, you use an HRM system to manage various HR processes and tasks. Which of the following is a key benefit of using an HRM system in your daily responsibilities?", "opts": ["It manages all financial aspects of the organization, including budgeting", "It manages IT infrastructure and network maintenance", "It helps organizations comply with legal and social obligations", "It helps ensure workplace safety and enforces compliance with health and safety regulations"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR team aims to remove discriminatory barriers that prevent underrepresented groups from advancing in the workplace. Which of the following is an example of this?", "opts": ["Hiring candidates from the groups already represented in the organization", "Maintaining a workforce with similar characteristics", "Ensuring equal pay", "Offering training opportunities for career development to the executive team"], "ans": 2, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "An employee has a car accident on company property while commuting to work. Why is the employer not Tequired to keep records of this incident, according to OSHA?", "opts": ["The employee had a prior workplace injury", "The employee caused the accident", "The incident did not result in any injury or building damage", "Itis a non-work-related incident"], "ans": 3, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "An organization highlights specialization as one of its core competencies. What does specialization refer to?", "opts": ["It refers to an organization's large influence to outbuy competitors", "It refers to an organization's dedication to environmental sustainability", "It refers to the organization's expertise in a unique area", "It refers to an organization's ability to work on multiple projects simultaneously Vv"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR specialist determines the cost of benefits by measuring the cost per employee per year. What does this method help them determine?", "opts": ["Whether only a small portion of employees is using certain benefits", "Whether certain benefits align with the organization's strategic goals and objectives", "How effectively the benefits attract and retain talent", "The impact of benefits on employee morale and engagement"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager designs a post-training evaluation. What does this enable them to do?", "opts": ["Assess the training program's effectiveness by gathering participant feedback", "Invite employees to participate in real-life workplace scenarios", "Tailor the training for other organizations", "Determine the budget and duration for future training programs"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization implements an on-the-job training program designed for new employees. How does on-the- job training contribute to the development and success of these new employees?", "opts": ["New employees gather in a group and learn from one another.", "On-the-job training prevents new employees from actively participating in real work situations.", "On-the-job training involves theoretical lectures and classroom sessions to enhance new employees' skills.", "New employees can observe and work with experienced employees, making them proficient in their new positions."], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager uses talent management systems to automate compensation management. What does compensation management involve?", "opts": ["The legal requirements, pay equity within an organization, and competitive pay within an industry", "Ensuring employees know what they need to do to achieve the organization's goals", "What training, education, and experience those employees will need to occupy executive roles in the organization", "The performance review process across each department in an organization"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager aims to evaluate the differences in cost of living to help them determine the salary levels in different locations. How can they find this information?", "opts": ["Conduct a survey among employees to gather information on their expenses and living costs.", "Use the Cost of Living Index provided by the Council for Community and Economic Research.", "Consult with local real estate agents to gather data on housing prices and rental rates.", "Use the organization's financial reports to assess the average expenses incurred by employees in different locations."], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR associate uses formal career planning resources as a career development tool. What does this include?", "opts": ["Subsidizing tuition for employees' formal education.", "Hosting team building activities with other organization.", "Offering employees career resources and support, such as access to career counselors.", "Allowing new employees to work with experienced employees."], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR team conducts an apprenticeship program within an organization and identifies employees to participate. What would the employees do as an apprentice?", "opts": ["Manage a team of employees and conduct on-the-job training.", "Move employees around the organization to perform different duties.", "Present employees with real or fictional scenarios that they analyze and solv group.", "Mentor new employees and teach them about their new role wit the organization."], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager uses talent management systems to automate compensation management. What does compensation management involve?", "opts": ["The legal requirements, pay equity within an organization, and competitive pay within an industry.", "What training, education, and experience those employees will need to occupy executive roles in the organization.", "The performance review process across each department in an organization.", "Ensuring employees know what they need to do to achieve the organization's goals."], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "According to OSHA, which of the following is one thing that businesses with more than ten employees are required to do?", "opts": ["Maintain complete and accurate records of work-related illnesses and injuries", "Conduct monthly safety inspections and submit reports", "Conduct weekly fire drills", "Share yearly records of existing and previous employees"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "According to ADA, the Americans with Disabilities Act, when may an employer breach confidentiality and disclose employees' medical records?", "opts": ["During presentations for informational purposes", "During workers' compensation claims", "At managers' discretion", "During performance appraisals"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "A company is building a new office. Which of the following is a negative risk they might experience during the Project?", "opts": ["Construction costs increase unexpectedly due to unforeseen circumstances", "The building materials used are designed to withstand extreme weather conditions", "The contractor is known for their expertise", "The building is completed on schedule and below budget"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An HR manager identifies an organization's potential risks. What does the HR manager do at this stage of the risk management process?", "opts": ["Training a team of workers in new safety equipment.", "Identify all possible risks including a comprehensive audit of the organization.", "Develop strategies to increase the organization's risk appetite.", "Determine the likelihood that a particular will occur and mitigate the risk."], "ans": 1, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "A furniture brand creates the following mission statement: \"We aim to provide sustainability-focused businesses with the highest level of service and top-quality products.\" Which mission statement component does this refer to?", "opts": ["A mission statement should describe the set of values upon which the organization wants to build its culture.", "A mission statement should outline the company's specific financial targets and revenue goals.", "A mission statement should list specific product features and technical specifications.", "A mission statement should differentiate an organization from its competitors."], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "According to copyright rules, what exception allows someone other than the author to publish the work?", "opts": ["Work written by full-time employees and freelancers who are paid by an employer", "Anyone who has purchased the right to publish the work", "Contractors who work in collaboration with the author", "Individuals with access to the public domain"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "How can an organization enable an employee's career development during the maintenance stage of the career lifecycle?", "opts": ["Offer them new challenges, such as learning new skills or mentoring co-workers", "Assess their values, interests, and preferences", "Enable them to navigate their own growth and development", "Keep their duties and responsibilities consistent and similar"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "How does an availability analysis enable HR teams to determine if discrimination occurs in the workplace?", "opts": ["Availability analyses assess the number of promotions based on employee performance.", "Availability analyses examine the health and wellness of employees from protected classes in a given organization.", "Availability analyses assess attendance records of protected classes against the rest of the workforce to determine eligibility for promotion.", "Availability analyses examine how many individuals from protected classes qualify, have the necessary skills, and live in the areas to qualify for employment."], "ans": 3, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "How does flexible scheduling help an organization attract a more diverse workforce and appeal to diverse candidates?", "opts": ["Itgives certain employees preferential treatment.", "It allows the organization to prioritize specific religious holidays over others.", "It allows employees to work longer hours.", "It shows the organization understands individual circumstances, such as time off for religious holidays."], "ans": 3, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Why would a leadership team issue a values, or corporate values statement?", "opts": ["It informs employees how to conduct business within the organization", "It helps maximize profits and shareholder value", "It ensures the organization complies with government regulations", "It provides a legal framework for the organization's operations"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Why would an organization offer childcare options to help employees achieve a work-life balance?", "opts": ["It increases employee satisfaction by keeping children occupied during work hours.", "It allows employees to bring their pets to work and reduce their stress levels.", "It allows parents to focus on work, knowing their children are nearby and cared for.", "It encourages children to learn independently and develop social skills."], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Why is training an effective part of an organization's employee communication strategy?", "opts": ["Employees receive this on their first day and can refer to it when they have any questions", "Training allows organizations to share information quickly with employees", "Training offers employees skills and knowledge while promoting a shared understanding of processes nd procedures", "All organizations are required to offer mandatory training"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Why is succession planning considered a tactic for retaining employees?", "opts": ["It helps create a career path for highly valued employees by presenting career opportunities within an organization", "It helps build an organization's culture and encourages external candidate to apply for positions within the organization", "It offers employees training and development and a bonus for training they complete", "It offers managers time off from onboarding new employees and allows them to be more productive"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Why would an organization include home injuries insurance in its benefits package?", "opts": ["To provide free dental check-ups", "To offer discounts on gym memberships for employees", "To provide coverage and support for work-from-home injuries and ergonomic-related issues", "To focus on employee nutrition and exercise"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "When approaching risk with a positive mindset, why is it important to emphasize open communication?", "opts": ["Open communication allows an organization to ignore some of the smaller risks that can harm other organizations.", "Open communication has been proven to consistently increase profits for many organizations.", "When communication is valued, everyone in the organization is more confident to share potential risks.", "When members of an organization are communicating openly, some risks are inherently avoided."], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "When would an organization consider offering tenure-based raises?", "opts": ["To incentivize higher performers to apply for management positions", "To reward employees for completing a challenging project", "To recognize employees who accept additional responsibilities", "To retain employees and create long-term partnerships with employees"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following is an example of mitigating risk?", "opts": ["Implementing a strict work-from-home policy and closing the office in the case of a flu outbreak", "Planning the next steps after several employees become sick from a flu outbreak in the office", "Conducting a risk assessment to identify potential health risks", "Offering employees regular flu vaccinations and personal protective equipment such as masks at work"], "ans": 3, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Which of the following is a common HR task associated with risk management?", "opts": ["Identify and comply with laws", "Coordinate team-building exercises for employees to understand risk-taking", "Implement a workplace policy allowing for anonymous personal complaints about coworkers", "Implement a workplace policy regarding damage to physical property"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Which of the following fundamental guidelines of retirement plans should employees know?", "opts": ["Employees must be 21 years old and have at least one year of service to qualify", "Retirement plans have no impact on an employee's financial security.", "Employers handle all aspects of retirement planning", "Retirement plans are most beneficial for senior employees."], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following is a strength of the performance appraisal process?", "opts": ["Agood performance appraisal process reinforces good behavior", "Itis a one-way communication from the manager to the employee", "It only occurs annually to align with organizational deadlines", "Performance appraisals focus solely on identifying improvement areas and addressing performance gaps"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "Which of the following are applicable to both 457", "opts": ["Employees can contribute an unlimited amount per year", "plans and 401(k) plans?", "Employees can choose to place their contributions into investments and earn money", "Employees can withdraw the money early without a 10% penalty"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following is usually true about time off allowances?", "opts": ["Time off typically resets every six months.", "New hires typically receive more time off to incentivize them to stay at the company.", "The more time employees work for a company, the more days off they receive.", "Time-off comes from a bank of hours that an employee can use for emergencies only."], "ans": 2, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "Which of the following is true about pay grades?", "opts": ["Pay grades ensure all employees are in the green circle pay rate and no employees are in the red circle pay rate.", "Pay grades have upper and lower limits, and once a worker reaches the top, any salary increase requires job change", "Pay grades refer to the amount of money a worker is paid by the hour.", "Pay grades occur when employees receive compensation above the maximum compensation for their salary range."], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following statements about using an HRM system for training needs analysis is true?", "opts": ["HRM systems identify skill gaps and improve employee performance.", "HRM systems ensure organization adheres to relevant regulations and standards.", "HRM systems gather data and present it to leadership and management teams.", "HRM systems gather feedback from training attendees."], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following refers to employee involvement?", "opts": ["An organization's team-building activities and social events that promote collaboration among employees", "The process of encouraging employees to solve other employees' disputes and actively solve other problems", "The system providing employees with opportunities for professional development and skill enhancement", "The structure and standards encouraging employees to influence how an organization functions and ensuring that their contributions make a difference"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following are examples of training methods for visual learners?", "opts": ["Lectures, podcasts, or audio recordings", "Handouts, books, and articles with illustrations and images", "Audio-based learning tools such as language learning apps or audiobooks", "Hands-on activities, experiments, simulations, or projects"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following is covered in an organization's code of ethics?", "opts": ["Sanctions and disciplinary actions that result from code violations", "Employee benefits and compensation packages", "Marketing strategies and advertising campaigns", "Technical specifications and product development processes"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following is a reason that learner engagement can be useful in measuring the training cost per employee?", "opts": ["It can help predict how much an employee will receive in raises.", "It can help gauge whether the financial cost was worth the improvement in employee knowledge and development.", "It can help gauge whether an employee will get promoted.", "It can help predict how long an employee will stay at the company."], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following describes a workplace conflict relating to values?", "opts": ["Differing skills, experience, and time management abilities between employees", "Differing religious, moral, ethical, or political beliefs affect relationships between employees", "Miscommunication and deadline constraints", "Workload distribution and behavior incidents"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following is a common HR task associated with risk management?", "opts": ["Protect organizational assets from loss and liability", "Coordinate team-building exercises for employees to understand risk-taking", "Create weekly social gatherings, reducing the risk of employee conflicts", "Implement a workplace policy regarding damage to physical property"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Which of the following describes the difference between instructor-led versus self-paced training?", "opts": ["In instructor-led training, employees learn with an instructor in-class or in a live online class; self-paced training llows learners to choose when the training best fits their schedule to complete it.", "In self-paced training, employees learn with an instructor in-class or in a live online class; instructor-led training llows learners to choose when the training best fits their schedule to complete it.", "In instructor-led training, employees learn with an assigned mentor, self-paced training allows learners to choose when the training best fits their schedule to complete it.", "In instructor-led training, employees take courses at a university of their choice; self-paced training allows employees to learn with an instructor in-class or in a live online class"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "iat makes a mission statement \"relevant\"?", "opts": ["Readers should easily understand how it relates to their lives or applies to them", "The mission statement should only make sense to a specific group of people", "Readers should feel an emotional connection with the organization", "The statement should include language that is easy to understand"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What generally occurs if an organization goes through a concentration?", "opts": ["Recruiting and retaining quality workers", "Eliminate units that are not supporting profits,", "Two organizations combine to form one organization", "Jobs need to be eliminated to maintain or improve the organization's productivity"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What happens during the \"analyze\" level according to Bloom's taxonomy framework?", "opts": ["Employees recognize and recall facts, terms, concepts, or procedures", "Employees produce new or original content based on what they have learned", "Employees organize, relate, compare and contrast, or test their knowledge through critical thinking skills", "Employees justify a decision by arguing, defending, judging, critiquing, or supporting it based on what they have learned"], "ans": 2, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "What tools can an HR professional use to compare their organization's compensation to those offered by similar organizations in the same geographic area?", "opts": ["Hire a sales firm specializing in compensation analysis", "Consult the local newspaper's classified ads section to compare compensation offered by similar organizations", "Analyze the social media posts and comments of employees from similar organizations", "Consult industry associations to access compensation surveys"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What four components of a vision statement should an organization consider?", "opts": ["Vision statements should be simple, captivating, measurable, and relevant.", "Vision statements should be detailed, operational, focused, and specific to a small group of people.", "Vision statements should be ambitious, feasible, broad, and strategic.", "Vision statements should be temporary, changeable, relevant, and narrow in scope."], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What does COBRA ensure for employees?", "opts": ["COBRA requires employers to provide health care after an employee has been terminated or has resigned", "COBRA ensures that employees receive all their medical records from an employer after being terminated or resigning", "COBRA ensures that employers offer affordable healthcare to all current and past employees", "COBRA allows employees to purchase a health care coverage extension after being terminated or resigning"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What does the HR manager do in the \"assess the risks\" stage of the risk management process?", "opts": ["Conduct a cost-benefit analysis for safety equipment", "Identify all stakeholders involved in the risk management process", "Develop strategies to increase the organization's risk appetite", "Determine the chance of a particular risk occurring and the financial impact on the organization if it does."], "ans": 3, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "What are the four characteristics of a mission statement?", "opts": ["Mission statements should be generic, detailed, theoretical, and similar to other organizations.", "Mission statements should be simple, captivating, measurable, and relevant.", "Mission statements should be lengthy, elaborate, repetitive, and detailed.", "Mission statements should be secretive, confidential, exclusive, and hidden from employees."], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What are the three main components to an effective code of ethics?", "opts": ["Employee training, corporate social responsibility initiatives, and management benefits", "Mission statement, employee guidelines, and reporting systems", "Vision statement, company slogan, and employee benefits", "Values, explicit and unambiguous rules, and clear internal controls"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What risks might an organization experience due to a lack of diversity?", "opts": ["The organization may face reputational damage due to the perception it is closed-minded", "Innovation and creativity may suffer as diverse perspectives and ideas must be adequately represented", "Perceived differences may lead to discomfort, and the majority excluding underrepresented groups", "Employees may experience reduced job satisfaction and engagement, decreasing productivity"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What does an impact ratio analysis measure?", "opts": ["If protected groups in an organization are receiving the same internal trainings as the entire organization", "If protected groups in an organization are represented fairly compared to the past workforce in the organization", "If protected groups in an organization are pald appropriately", "If protected groups in an organization are represented fairly compared to the overall labor force"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What are the benefits of pay for performance for employees?", "opts": ["Employees can earn more by performing well and contributing to the organization's success.", "Employees receive a fixed salary regardless of their performance", "Pay for performance creates competition among employees", "Pay for performance only benefits high-level executives"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What is a learning management system (LMS)? '", "opts": ["A software system used to create, administer, document, track, report on, and deliver online educational", "A platform for managing employee benefits and payroll information", "A too! for managing customer information and relationships", "A software system used for tracking, managing, and assessing employee performance"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is job instruction training? '", "opts": ["Atype of training based on the idea that an employee can learn a job while simultaneously working", "Atype of training where the learner observes a task before demonstrating their skills", "Atype of training that emphasizes collaboration and group projects", "A type of training based on theoretical knowledge and conceptual understanding"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What isthe purpose of employee onboarding?", "opts": ["To facitate understanding of the organization's procedures in addition to ob responsibilities,", "To share the organization's mission and vision", "To reduce the time spent teaching employees and encourage independent study of organization policies", "To increase employees' productivity when they star working Mue dich ciia onboarding"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is a collaborative negotiation?", "opts": ["The area where the organization and the employee's interests overtap", "When a hiring manager works with a candidate toward a mutually beneficial outcome", "When HR determines the highest possible benefits or salary level to offer a candidate", "When a candidate requests a change to the offer"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What is a compressed work schedule?", "opts": ["Awotk schedule that allows employees to perform a certain number of work hours in fewer work days each week", "A work schedule that requires employees to work regular and unpredictable hours,", "A work schediule that requires employees to work longer hours each day but fewer weeks per month", "A work schediule that involves alternating between day and night shifts,"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What isthe role of the Fair Labor Standards Act (FLSA)?", "opts": ["It sets basic minimum wage and overtime pay standards for nonexempt employees and regulates the employment of minors.", "It regulates workplace safety standards and procedures.", "It manages employee healthcare benefits and requires all employers to offer medical subsidies.", "It outlines the rules regarding equal pay for all employees regardless of job responsibilities."], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What s a cyber security \"quid pro quo* attack?", "opts": ["tactic where cybercriminals make random calls o individuals within an organization, pretending they are from the tech support team.", "A deceptive tactic where cyber criminals send fraudulent messages that act as bat enticing recipients to Aliscose valuable information.", "The act of looking over someone's shoulder to get information", "The act of searching fr valuable or sensitive information through discarded trash,"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Whatis a divestiture?", "opts": ["When a business unit is partially or completely disposed of through sale, exchange, closure, or bankruptcy.", "Overseeing the process of two organizations combining to form a single entity", "Paying an outside entity to perform specialized business functions,", "When a business unit is purchased through exchange, closure, or bankruptcy."], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Whatis hostile work environment harassment?", "opts": ["When coworkers or supervisors engage in unwelcome sexually charged behavior making the workplace tmosphere intimidating, unpleasant, or offensive", "When coworkers or supervisors hire and promote their friends and family.", "When coworkers or supervisors date each other and proceed to discuss their relationship with friends at work", "When coworkers or supervisors make more money than other people in a similar position with similar responsibiies"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "When would an organization consider offering tenure-based raises?", "opts": ["To retain employees and create long-term partnerships with employees", "To reward employees for completing a challenging project", "To incentivize higher performers to apply for management positions", "To recognize employees who accept additional responsibilities"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "How can compliance save organizations money?", "opts": ["Non-compliance may result in fines and penalties", "Non-compliance can improve brand reputation", "Non-compliance may increase sales", "Non-compliance requires additional resources,"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Which of the following are examples of employee assistance programs (EAPs)?", "opts": ["Counseling and advisory services for personal matters", "Free gym memberships for employees", "Flexible working hours and remote work options", "On-site cafeteria with healthy food options"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What law prevents employers from discriminating in job descriptions based on race, color, religion, sex, or national origin?", "opts": ["Title VII of the Civil Rights Acts", "Family and Medical Leave Act", "Equal Pay Act", "Employee Retirement Income and Security Act"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "The first step of handling a dificult employee is to address the unwanted behavior. What comes next?", "opts": ["Active coaching and feedback", "Establishing needed changes and consequences", "Panning and goal setting", "Active listening and discussion"], "ans": 3, "cat": "Đánh giá hiệu suất"},
-  {"q": "Telecom brand, Connective, outlines its employee conduct expectations, reporting structure, and key roles in the company in a detailed manual. Where can employees find this information?", "opts": ["At monthly team-building activities", "On the company's social media profiles and blog", "In the employee handbook", "Inthe company's marketing materials and advertisements"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Employees at an organization access their training courses through an online platform that tracks and reports their progress to management. What type of software are they using?", "opts": ["Leaming management system", "Employee scheduling software", "Training model software", "Employee performance system"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "During a downsizing, how can an HR professional be an \"employee champion\"?", "opts": ["Offering incentives such as relocation or bonuses to new hires", "By making the downsizing process dignified and fair", "Working with local temporary staffing agencies", "Laying off one department to make way for the new employees"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "During an audit, which of the following strategic planning efforts do HR professionals assist with?", "opts": ["Understanding the current business and mission of the organization", "Conducting performance reviews", "Providing legal assistance", "Managing the organization's IT infrastructure"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "During an organizational audit, you assess six significant organizational characteristics. What do you learn when determining the \"shared mindset\" of the organization?", "opts": ["Are the organization's financial resources managed correctly?", "Are employees performing their best?", "Does the organization agree on the same mission and goals?", "Are employees satisfied with their work environment?"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "According to The Family and Medical Leave Act, which of the following is an example of continuous leave?", "opts": ["Sick leave for a single day", "Vacation leave", "Short-term medical leave", "Parental leave"], "ans": 3, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "An HR manager drafts an organization's value statement and receives feedback. How can they share the finished value statement with employees?", "opts": ["Print the value statement on employee ID cards", "Ask a manager to require employees to review the statement", "Publish the values on the organization's website", "Include the value statement in the annual financial report"], "ans": 2, "cat": "Đánh giá hiệu suất"},
-  {"q": "An HR professional is assisting with a downsizing effort at their organization. Which of the following actions vill help the employees being let go?", "opts": ["Conduct public interviews.", "Terminate employees with no warning", "Ask for volunteers frst", "Establish outplacement support"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An organization aims to reduce the cost of paying employee benefits. Which of the following options might they consider to reduce healthcare costs?", "opts": ["Restrict access to certain healthcare services", "Eliminate coverage for pre-existing conditions", "Increase employee salaries", "Offer defined coverage plans"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An organization creates a compensation program to incentivize employees. Which of the following incentives might they include in their compensation program?", "opts": ["Company-branded merchandise and promotional items", "Mandatory remote work", "Bonuses, commissions, profit sharing, and extra time off", "Company-sponsored fitness programs and gym memberships"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR rep must erase all HR-related digital records on an organization's hard drives. How should they do this?", "opts": ["Perform a DoD 5220.22-M wipe", "Format the hard drives", "Delete the fles and empty the Recycle Bin", "Use a magnet to erase the data on the hard drives"], "ans": 2, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "An HR team Is attempting to create a more diverse workforce that is more representative of the local Population. Which of the following activities is ikely to help them achieve this?", "opts": ["Implement a quota system for hiring employees", "Actively recruit individuals from underrepresented groups", "Provide training to employees from underrepresented groups.", "Create separate departments for employees trom underrepresented groups"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "As an HR professional, you aim to detall your organization's culture to understand and make it more inclusive. Which of the following steps should you follow?", "opts": ["Ask a select few employees for their opinions", "Conducta training session", "Publish a company-wide newsletter", "Conduct anonymous surveys"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An organization conducts workplace training covering the internal policies and procedures related to honesty nd integrity, respect, and upholding the organization' standards. What type of training did they implement?", "opts": ["Code of conduct and ethics training", "Health and safety training", "Information security training", "Workplace behavior training"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization offers discounted education as a career development tool. What does this involve?", "opts": ["Allowing new employees to work with experienced employees", "Encouraging employees to learn about employees in different roles", "Subsidizing tuition for employees' formal education", "Sharing management experiences with employees"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization offers employees career development opportunities including coaching to learn skills to grow: their carers. What type of career development tol does this refer to?", "opts": ["Mentorship", "Promotion", "Subsidized education", "Job Rotation"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "A manager meets with an employee to define performance expectations. What are examples of these expectations?", "opts": ["Personal goals and aspirations", "Vacation time preferences and duration", "Deadlines, quality standards, and performance criteria", "Progress and accomplishments"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "A manager at your organization sent in a request to fil a position. What do you produce to begin the hiring process?", "opts": ["An employee requisition", "A tracking applicant form", "A competition form", "A fair and transparent recruitment practice"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "sales team lead demonstrates excellent communication and organizational bites to meet targets. Which part of the KSA model does ths refer to?", "opts": ["The instinctive talents or traits that an employee brings tothe job", "Applying knowledge through hands-on experience or training", "The abilty to theoretically understand concepts", "Learning through group or one-on-one interaction"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Why is competitive pay an essential part of an organization's compensation strategy?", "opts": ["Ithelps attract and retain top talent", "It encourages high employee tumover rates", "It helps the organization save money", "It increases employees' length of time at an organization"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "When defining HR goals, which of the following is most important to remember?", "opts": ["HR goals should align with the overall organizational goals", "HR goals should focus on reducing the number of employees", "HR goals should align with the organization's marketing goals", "HR goals should prioritize gender equality above all else"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "How long does employee onboarding typically last?", "opts": ["Amonth to a year", "As long as an employee works there", "One day", "A few hours"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "When does a Family and Medical Leave Act (FMLA) violation occur?", "opts": ["When an organization refuses or delays a valid FMLA request", "When an organization grants too many FMLA requests in a month", "When an employee requests longer than two weeks leave", "When an employee takes FMLA leave for personal vacation"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Which act made it illegal for employers to mistreat employees because of their race, color, religion, sex, or national origin?", "opts": ["Title VII of the Civil Rights Act of 1964", "The Family and Medical Leave Act (FMLA)", "The National Labor Relations Act (NLRA)", "The Americans with Disabilties Act (ADA)"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Wien of the following strategies neips establish elective communication within an organization'?", "opts": ["Communication through written memos", "Limit communication to formal channels only", "Management by walking around", "Exclusive chat platform"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following is typically part of an employee's first day of onboarding?", "opts": ["Meet the head of the organization", "Have a performance review", "Lead a team meeting", "Take a tour of the office"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following is true about the compa ratio?", "opts": ["Compa ratios are used to determine employee benefits", "Employees in comparable positions should have similar compa-ratios", "Employees' compa ratios are calculated based on seniority", "Compa ratios are fixed and do not change over time"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following is an interview best practice?", "opts": ["Ask questions about protected classes", "Asks different questions to each candidate", "Ask questions about required tasks or skills for the role", "Ask personal questions"], "ans": 2, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What should an organization consider when offering onsite child care?", "opts": ["Toys and games are a safety hazard for office buildings", "Fully-equipped playgrounds are required at childcare facilities", "The average distance between the workplace and employees' homes", "Onsite childcare has risks and is expensive"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What term describes the legislation and policies that require all employees be treated the same regardless of race, national origin, age, religion, or sex?", "opts": ["Equal Employment Opportunity (EEO)", "Health Insurance Portability and Accountability Act (HIPAA)", "Federal Trade Commission (FTC)", "Employee Assistance Program (EAP)"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What documents fall under payroll administration?", "opts": ["Pay rate, tax forms, and paid time off requests", "Performance evaluations, training history, and letters of recognition", "Statements of resignation and records of an employee's final paycheck", "Onboarding paperwork and a record of contract"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What best practices is one of the first things you can do to foster an inclusive workplace culture?", "opts": ["Detail the current culture", "Implement a top-down decision-making process", "Focus on individual achievements", "Encourage a competitive culture"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What does providing stock and stock options allow employees to do?", "opts": ["Gain voting rights in an organization", "Owna portion of an organization", "Gain access to career development services", "Receive additional paid time off"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What activities does the Taft-Hartley Act define as unfair labor practices?", "opts": ["Employees striking for better working conditions", "Unions asking employers to promote unionizing", "Unions forcing employees to join a union", "Employers sharing information about unions with employees"], "ans": 2, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What are the types of patents that grant rights to an individual or organization?", "opts": ["Utility, design, and plant patents", "International, regional, and local patents", "Technical, artistic, and literary patents", "Temporary, illegal, and permanent patents"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What are the consequences of wage compression?", "opts": ["It leads to increased job satisfaction among employees", "It promotes a positive work environment and team collaboration", "It causes uncertainty about an organization's fairness", "It encourages healthy competition among employees"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What is an employment relationship?", "opts": ["A hierarchical structure within an organization", "An informal agreement between business partners", "A friendship or personal connection between co-workers", "The legal link between employers and employees"], "ans": 3, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What is the difference between internships and apprenticeships?", "opts": ["Internships are for small organizations", "Internships are short term", "Internships often require a higher level of education", "Internships are for large organizations"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is a common reason for dismissing an employee?", "opts": ["Taking family or medical leave", "Lack of social skills", "Unsatisfactory performance", "Personal conflicts outside of the workplace"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What type of recruitment strategy leverages existing workers' professional networks?", "opts": ["Employee resource groups", "Blind resumes", "Pre-employment assessments", "Referral programs"], "ans": 3, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What workforce forecast tool involves identifying promising employees who have the potential to occupy managerial or executive oles in an organization?", "opts": ["Succession planning", "Job bidding", "Turnover forecasting", "Replacement charting"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "NNTGE PROCESS GOES AN) PIN Poles StONat TONOW NO Establish Ine MONETArY WORT OF 4 Paricular JOD Dased on hs: intemal and external market value?", "opts": ["Jb pricing", "Pay grades", "Job ranking", "Pay rating"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What tool allows organizations to list job openings, store data, use background-screening providers, and create reports for reviews and government reporting?", "opts": ["Applicant tracking systems", "Fair and transparent recruitment practices", "Employer branding", "Executive search firms"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An HR manager sends a candidate a legally binding document that includes their salary, benefits, and scope of duties. What did they send?", "opts": ["Employment contract", "Offer letter", "Termination letter", "Job description"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What method do HR teams use to identify employee training goals by examining areas in an organization that could be improved?", "opts": ["Training needs analysis", "Development evaluation", "Skills audit", "Performance analysis"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "During an interview, an interviewer focuses on the candidate's experience working at prestigious companies nd asks specific questions highlighting their competence. The interviewer downplays the skills and ccomplishments of candidates from lesser-known companies, reinforcing the interviewer's favorable pinion of the prestigious companies. What bias is this known as?", "opts": ["Confirmation bias,", "Afnity bias", "Contrast effect", "Central tendency bias"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization outlines its reporting structure and key roles in a manual. What is this manual referred to s?", "opts": ["Employee handbook", "Company guide", "Company directory", "Employee spec sheet"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An organization creates an inspiring statement that provides insight about its goals and ideals for the future. What is this known as?", "opts": ["A vision statement", "A mission statement", "A slogan", "A company manifesto"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Your company has a strict policy that states management is not allowed to hire their relatives or friends. What bias is this policy attempting to avoid?", "opts": ["Nepotism", "Competition", "Employer branding", "Branding"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which of the following is a tool to help an employee learn new tasks, gain new skills, or tackle problems outside of their current position?", "opts": ["Coaching", "Counseling", "Orientation", "Testing"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following is where an employee's misbehavior, and any corrective conversations or actions are documented A Disciplinary records", "opts": ["Disciplinary records", "Managerial hearings", "Punishment appeals", "Performance reports"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An HR manager identifies high-performing employees with executive potential as part of their organization's training and development strategy. These employees undergo leadership training and receive mentorship from executives within the organization over the next few months. What career planning tool is this?", "opts": ["Succession planning", "Onboarding", "Job rotation", "Performance rating"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What common law doctrine addresses employers creating a hostile and unpleasant workplace leading to an employee's resignation?", "opts": ["Constructive discharge", "Defamation", "Employment at will", "Promissory estoppel"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Dividing the total amount of money spent on a training by the number of participants is an example of which of the following metrics for training?", "opts": ["Data and scores from courses,", "Leamer engagement", "Cost per employee", "Retum on investment Cc"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "In addition to mergers and acquisitions, which of the following is an example of organization restructuring?", "opts": ["Startups", "Downsizing", "Conducting interviews", "Hiring contract workers"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An HR manager identifies employees with the potential to fill key roles within an organization in the future. They provide these employees with training and development opportunities. Which retention strategy does this refer to?", "opts": ["Succession planning", "Team building", "Coaching", "Tenure"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is the first step in risk management?", "opts": ["Identify the risks", "Assess the risks", "Mitigate the risks", "Monitor the risk management program"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "What career planning tool enables employees to advance in their profession without becoming managers?", "opts": ["Dual career ladders", "Succession planning", "Non-managerial promotion", "Apprenticeship"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "You need to hire a new employee that does not currently work at your organization. What type of recruitment should you use?", "opts": ["External recruitment", "Internal recruitment", "In-house recruitment", "Intra-team advancement"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "You are creating a listing for a new position in your organization. You include the education, experience, training, and required skits needed for the position. What is this an example of?", "opts": ["Job analysis", "Job specification", "Job process", "Job description"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "You are responsible for creating a job description for a new position within your organization. In order to achieve your organization's objectives for a varied and welcoming workforce, you must align your recruitment strategies with what? [", "opts": ["The organization's hiring goals", "Job analysis techniques.", "Employee resource groups", "Diversity and inclusion principles"], "ans": 3, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "You have been asked to create an inclusive professional development session with a group of like-minded colleagues to share knowledge about diversity and inclusion. What recruitment strategy is this?", "opts": ["Employee resource groups", "Blind resumes", "Pre-employment assessments", "Structured interviews"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "es | Your organization needs o hire fe new employees that al have sina personally tras, including good communication skills and the ably to adapt easly to situations. You use an outside organization to create a personally evaluation to reveal whether a candidate Is Ikely to succeed in your organization, What rectutment strategy is his?", "opts": ["Employee resource groups", "Pre-employment assessments", "Bind resumes", "Job simulations"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Your staffing agency found you a short-term job working at Connective for three months while they go through the hiring process for ful-term employees. What type of worker are you?", "opts": ["A temporary employee", "A telecommuter", "A gig worker", "An independent contractor"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "SliceU wants to implement a new DEL initiative to improve employee knowledge on various DE! topics. They need a training method that allows new and current employees to experience real.word situations, receive immediate feedback, and improve their engagement and retention. Which of the following methods should they use?", "opts": ["Tiial and error", "Onethe-ob training", "Kirkpatrick method", "Diving in and seeing what happens"], "ans": 1, "cat": "Đánh giá hiệu suất"},
-  {"q": "Ita furlough changes into a round of layoffs, HR is generally responsible for sharing this information with employees and informing them about their severance pay. Which of the following might an HR team also be tasked with explaining?", "opts": ["Outplacement services,", "When workers will be rehired", "Other job openings", "Competitors' situations,"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "In addition to state and federal governments, what other group might require compliance training?", "opts": ["A department head", "The organization itsetf", "An internal employee team", "An outside consultant"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "In addition to possibly helping an organization become profitable and repay debts, what is another benefit of a divestiture?", "opts": ["Cut costs", "Positive brand recognition", "Guaranteed growth", "Acquire competitors"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "During which stage of the career life cycle does an employee's performance increase, and they are most interested in their work?", "opts": ["Disengagement", "Maintenance", "Exploration", "Establishment"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "During an employee's first day, they receive information regarding employee procedures, policies, and benefits. What did they receive?", "opts": ["An employee handbook", "An HR handbook", "An employee laptop", "A company workbook"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "During an interview, you ask the following question: \"What are your most time-sensitive responsibilities in your current role, and how do you prioritize them?\" The applicant answers and you follow-up with more questions. What type of interview is this?", "opts": ["A basic interview", "An unstructured interview", "A structured interview", "A Questionnaire interview"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "During the hiring process, your company hides candidates' ethnicity and educational institutions to eliminate bias and more fairly assess candidates. What recruitment strategy does this involve?", "opts": ["Blind resume", "Employee resource groups", "Pre-employment assessments", "Job descriptions EE"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An organization compensates employees according to how well they complete tasks. If employees do well, the organization gives them salary increases and bonuses. What payment strategy does the organization use?", "opts": ["Pay for performance", "Pay for attendance", "Pay for seniority", "Pay for awards:"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager asks a candidate to explain their response toa specific situation inthe past. This wil help them determine how the candidate would react when faced with a particular situation inte role. What type of interview is this?", "opts": ["Behavioral interview", "Panel interview", "Stress interview", "Hypothetical interview"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "According to the Family Medical Leave Act, or FMLA, which of the following types of leave refers to when an employee is away from work for an extended time, usually starting after three consecutive absent days?", "opts": ["Intermittent", "Continuous", "Reduced", "Suspended"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "After conducting a business impact analysis, what is the second step in preparing a business continuity plan?", "opts": ["Survey the workers at the organization", "Create recovery strategies", "Conduct a business impact analysis", "Consult with competitors"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "At the beginning of the COVID-19 pandemic, a restaurant was forced to dramatically cut back on hours and staffing to meet safety requirements. Workers were expected to return to work as restrictions lifted and were gradually given hours or additional hours as business returned to normal. Which term describes this situation?", "opts": ["Divestitures", "Mergers", "Layoffs", "Furloughs"], "ans": 3, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Alex from Connective is not expected to work outside their scheduled hours. However, their manager asked that they be available at a specic ime. What type of employee is Alex?", "opts": ["Part-time employee", "On-call employee", "Exempt employee", "Full-time employee"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "As an HR professional, you build and communicate total rewards programs and identify best practices for employee pay. What HR tasks are these related to?", "opts": ["Performance reviews", "The hiring process", "Promotions", "Compensation and benefits"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "As part of a training program, an organization includes lectures, podcasts, and recordings that create a conducive learning environment. What type of learning style is this best suited for?", "opts": ["Visual", "Logical", "Auditory", "Social"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "A retail organization rewards employees for achieving collective sales goals. What type of incentive pay is this?", "opts": ["Group incentive pay", "Performance-based bonuses", "Profit-sharing program", "Commission-based compensation"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "A hiring manager evaluates candidates by comparing their responses and interactions with one another. What type of interview is this?", "opts": ["Pattemed interview", "Group interview", "Panel interview", "Hypothetical interview"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An organization lists an employee's role as follows: Customer Service Representative: Handles demanding customers and other customer-eated situations cooperatively, politely, and helpfully Armanager then rates the employee's customer service skills on a scale from 1 to 5 What method di they use?", "opts": ["Ranking scale", "Behavioral observation", "Graphic rating scale", "Critical incident"], "ans": 2, "cat": "Đánh giá hiệu suất"},
-  {"q": "An employee has been consistently late for multiple shifts. After repeated conversations, the supervisor gives the employee a paid day off to think about their actions, how they can improve their behavior and performance, and whether they can commit to the organization. Which form of discipline did the manager use?", "opts": ["Progressive discipline", "Positive discipline", "Limited discipline", "Minimal discipline"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "As an HR professional, you aim to inform employees about the behaviors your company restricts or prohibits. What source of information helps you achieve your goal?", "opts": ["Code of ethics", "A company tagline", "A mission statement", "A company overview"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An organization recruits and hires candidates outside their city. What work arrangement allows them to do this?", "opts": ["Compressed workdays", "Flexible schedules", "Telecommuting", "Job sharing"], "ans": 2, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An organization compensates employees for their availability outside the standard working schedule or working conditions. What form of dferential pay could the organization offer tots employees?", "opts": ["Flextime pay", "On-call pay", "Bonus pay", "Remote work allowance"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An organization compensates employees for their availability outside the standard working schedule or working conditions. What form of differential pay could the organization offer to its employees?", "opts": ["On-call pay", "Bonus pay", "Flextime pay", "Remote work allowance"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An organization requires all employees to complete online training on ethical Behavior inthe workplace. What type of compliance is this an example of?", "opts": ["Worker compliance", "Legal compliance", "Financial compliance", "Organizational compliance"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager introduces an increase in employee base salary that compensates for inflation. What is this compensation known as?", "opts": ["Merit-based bonus", "Profit-sharing increase", "Cost of living increase", "Performance-based salary"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An employee completes one hour's work in one hour and earns an hourly rate. Another employee completes the same amount of work in two hours and makes a portion of the hourly rate based on their completed work. What merit pay approach does this describe?", "opts": ["The standard hour plan", "The rate plan", "The gainsharing plan", "The individual incentive plan"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager wants to evaluate the effectiveness of a leadership development training program. What testing method can they use?", "opts": ["Observational study", "Experimental design", "Solomon four-group design", "Case study"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization is interested in offering employees professional development and growth opportunities. What tool might they use to achieve this?", "opts": ["Team-building activities", "Performance evaluations", "Voluntary training programs", "Employee recognition programs"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization pays employees a fixed monetary reward for performing standard duties. What is this known s?", "opts": ["Base wage or salary", "Merit pay", "Total compensation", "Stock options"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager aims to ensure pay equity within their organization. They identify skills and responsibilities for the various roles in the organization, and compare the compensation packages for employees with similar skills at other organizations. What process did the HR manager follow?", "opts": ["Payroll management", "Benchmarking", "Performance evaluation", "Talent acquisition"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An individual assesses their values and interests to identify the type of work they would like to pursue. What stage of the career life cycle does this refer to?", "opts": ["Establishment stage", "Maintenance stage", "Exploration stage", "Disengagement stage"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager determines employees' strengths and weaknesses as part of their career development plan. What career development tool does this refer to?", "opts": ["Assessing", "Coaching", "Counseling", "Testing"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An architecture firm accepts a large-scale project to design a complex building within a tight deadline. The firm ends up completing the project earlier than anticipated. What type of risk does this situation present?", "opts": ["Positive risk", "Skills risk", "Unidentified risk", "Negative risk"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An RR team protects an organization as part of its risk management process. What responsibilities typically fall under this risk management category?", "opts": ["Offering employees' health plans", "Securing goods and services", "Injury and illness prevention", "Safety and health programs"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An HR manager identifies promising employees who can fulfill managerial or executive roles in an organization. What area of talent management systems helps them to complete this process?", "opts": ["Performance management", "Compensation management", "Succession planning", "Learning and development"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager groups positions with common characteristics, such as managers, in the same grade. Then they assign all managers in the organization to a specific pay range. What job evaluation technique did the HR manager use?", "opts": ["Classification", "Factor comparison", "Point factor", "Market pricing"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An RR team invites a HIPAA expert to come in and provide training about new HIPAA guidelines they need to bide by. What type of compliance is this an example of?", "opts": ["Organizational compliance", "Informational compliance", "Legal compliance", "Worker compliance"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager is attempting to approach risk with a negative mindset. Which of the following is a benefit of this mindset?", "opts": ["Focuses on embracing change", "Focuses on avoiding change", "Avoids minimal change", "Avoids extreme change"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR manager asks applicants to submit a portfolio to verify they have the required skills for a job. What screening technique does this refer to?", "opts": ["Work sample", "Application blank", "Screening interview", "Reference check"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An HR manager is attempting to approach risk with a positive mindset. Which of the following is a best practice they can follow?", "opts": ["Avoid open communication", "Emphasize limited communication", "Avoid planned communication", "Emphasize open communication"], "ans": 1, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An HR manager is trying to define how they perceive, assess, and respond to risk. They are trying to define their risk what?", "opts": ["Appreciation", "Mindset", "Development", "Reaction"], "ans": 1, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An HR professional conducts several informal face-to-face interviews to find qualified candidates. What talent-sourcing strategy did they use?", "opts": ["Job board", "Job fairs", "Candidate pipeline", "Employee referral"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "An HR team is reviewing complaints from workers in a plant. Which of the following would be considered a safety issue?", "opts": ["Missing protective gear", "Ergonomic issues with equipment", "Repetitive motion injuries", "Seasonal flu outbreaks"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An organization uses a process to create a limited number of salary bands with a large difference between the minimum and maximum pay levels. What happens to jobs in this case?", "opts": ["Broadbanding", "Job classification", "Standardization", "Job categorization"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An organization plans activities intended to expand the knowledge or skills of its employees. What does this refer to?", "opts": ["Training", "Development", "Upskilling", "Mentoring"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An HR manager aims to ensure that jobs of similar value receive equal compensation. What compensation concept are they hoping to achieve?", "opts": ["Internal equity", "Job rotation", "Employee benefits", "Performance pay"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An employee is offered additional pay for a work assignment. What is this pay known as?", "opts": ["Differential pay", "Salary", "Wages", "Extra pay"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An HR professional creates an employee pay schedule with two different components. What are these two components?", "opts": ["Gross income and the deductions", "Pay period and date of payment", "Hours worked and commission", "Base salary and overtime pay"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "An organization focuses on protecting its employees as part of the risk management process. What responsibilities typically fall under this risk management category?", "opts": ["Safety and health programs", "Employee benefits", "Enterprise risk management", "Financial resources"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "An HR manager moves employees across various jobs to increase their interest and motivation in their individual roles and within the organization. What type of training does this refer to?", "opts": ["Job rotation", "Mentorship", "Apprenticeship", "On-the-job training"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "A hostile work environment is generally created by supervisors and co-workers. Which of the following groups can also potentially create a hostile work environment?", "opts": ["Friends", "Family", "Customers", "Competitors"], "ans": 2, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "A high school graduate considers their career plans. After carefully considering their interests and strengths, they decide to become a healthcare provider, focusing on children's health. They research the requirements they need to reach this career goal. What phase of career development is the high school graduate in?", "opts": ["Commitment", "Investigation", "Preparation", "Retention"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "A manager promises an employee a promotion if they go on a date with and later sleep with them. What type of harassment is this?", "opts": ["Cyberbullying", "Managerial", "Stalking", "Quid pro quo"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "An organization presents its employees with group discussions, audiobooks, and podcasts as part of its training program. Which learning style do these methods best cater to?", "opts": ["Auditory", "Tactile", "Visual", "Solitary"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "A sales representative exceeds their annual sales target and receives a 10% raise. What type of raise did they receive?", "opts": ["A performance based-raise", "A merit increase", "An annual increase", "A tenure-based raise"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "A graduate applies for a job, accepts a job offer, and chooses a career in marketing. What career development phase are they in?", "opts": ["Commitment", "Preparation", "Assessment", "Investigation"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Accustomer service team has been discussing layoffs. A supervisor approaches an employee and asks if she'd like to go on a date with him. She says \"No, thank you.\" A couple of weeks later, the supervisor lets the employee know that the company has decided to let her go. When she asks why this is happening, the supervisor responds by saying that he didn't think she was interested in her job because she wasn't interested in him. Which of the following has just happened?", "opts": ["Discrimination", "Workplace violence", "Hostile work environment", "Quid pro quo harassment"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "A local restaurant chain is beginning the process of closing down their table service locations so that they can focus all their efforts on the more profitable counter service. What restructuring process is this an example of?", "opts": ["Implementation", "Growth", "Acquisitions", "Concentration"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "A clothing company has been working toward expansion. They've noticed a similar clothing business that is. growing too and could become a significant rival. The company offers to buy the other organization and the other company accepts. Which of the following stages of restructuring have these two companies completed?", "opts": ["Acquisitions", "Downsizing", "Concentration", "Growth"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "An organization pays employees a base salary for performing their duties. What does this base salary include?", "opts": ["Fixed monetary reward", "Monthly benefits", "Yearly bonuses", "Sale-related commissions"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "When managers assess the \"behavior\" level in the Kirkpatrick model, what aspects of employee performance do they typically evaluate?", "opts": ["Job performance after training", "How well participants learn training material", "The tangible benefits to the organization's objectives", "Employees' initial reaction to training materials"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Who are individuals that agree to do specific work for other people or organizations, but they are not considered employees?", "opts": ["Temporary workers", "Full-time employees", "Dependent contractors", "Independent contractors"], "ans": 3, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "Which stage of Bloom's taxonomy do learners differentiate, organize, relate, compare and contrast, or test their knowledge through critical thinking skills?", "opts": ["Remember", "Apply", "Analyze", "Understand"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which section of a risk management policy usually defines the reason the document exists clearly and concisely?", "opts": ["Management", "Scope", "Purpose", "Oversight"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following is training led by employees within the organization?", "opts": ["In-house training", "Self-paced training", "Mentorship training", "External training"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which step in the talent acquisition life cycle includes using bias-free interview techniques?", "opts": ["Candidate screening", "Talent sourcing", "Candidate testing", "Employee evaluation"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which type of employee relations programs involve acknowledging employees for their excellent performance?", "opts": ["Employee wellness program", "Recognition program", "Diversity program", "Special events"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which employee communication tool includes huddles, workshops, and status updates?", "opts": ["Meetings", "Newsletters", "Emails", "Notice boards"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which type of training includes policies and procedures related to unconscious bias and cultural sensitivity?", "opts": ["Diversity and inclusion training", "Code of conduct/ethics training", "Morality/self-discovery training", "Health and safety training"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which type of incentive pays employees a percentage of sales?", "opts": ["Commission", "Annual bonus", "Stock options", "Overtime pay"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which approach to employee career growth involves mentoring, ongoing discussion, and role play?", "opts": ["Training", "Development", "Performance evaluation", "Quality control"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following organizational restructuring strategies involves recruiting and retaining quality workers to support an organization's business model?", "opts": ["Mergers.", "Growth", "Concentration", "Downsizing"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which of the following programs can managers use to promote safety and awareness in the workplace?", "opts": ["Social media campaigns", "Employee safety committees", "Third-party audits", "Pop quizzes every quarter"], "ans": 1, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Which of the following is a type of organization that monitors compliance across all industries?", "opts": ["Federal governing bodies", "Lobbying groups", "Professional industrial associations", "Local community organizations"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Which of the following processes should include the completion of required organization, local, or federal training?", "opts": ["Interviewing", "Hiring", "Orientation", "Promotion"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following help organizations create and maintain an inclusive and diverse workplace?", "opts": ["Targeted recruiting", "Team-building activities", "Designate diversity to one department", "Encourage employees to conform"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which of the following refers to a specific function central to an organization's success and is difficult for competitors to imitate?", "opts": ["Core competency", "Mission", "Value statement", "Ethics code"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following terms describes how a person perceives, assesses, and responds to potential risks?", "opts": ["Risk mindset", "Risk perception", "Risk action", "Risk awareness"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Which of the following is a diversity and inclusion initiative an organization might implement?", "opts": ["Training", "Mentorship", "Performance workshops", "Ethics policies"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following aspects informs base salary decisions?", "opts": ["HR preferences", "Employee tenure", "Pay equity", "PTO requirements"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following healthcare plans prioritizes reducing employee expenses and requires all healthcare be obtained from a specific group of providers?", "opts": ["Health maintenance organizations", "Health savings accounts", "Preferred provider organizations", "Health reimbursement arrangements"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following types of simulation training would an HR manager use for training employees?", "opts": ["Lecture-based training", "Vestibule training", "Apprenticeship", "Independent learning"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following is an example of a career development tool?", "opts": ["Skills assessment", "Performance evaluation", "Job rotation", "Employee recognition"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following entities defines sexual harassment as unwelcome sexual advances, requests for sexual favors, and other verbal or physical conduct of a sexual nature?", "opts": ["Federal Bureau of Investigation", "Occupational Safety and Health Administration", "Equal Employment Opportunity Commission", "Americans with Disabilities Act"], "ans": 2, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Which of the following strategies will help improve employee motivation and retention?", "opts": ["Coaching", "Performance targets", "Socializing", "Micro-managing"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Which of the following laws requires employers to allow employees to purchase a health care coverage extension after being terminated or resigning?", "opts": ["COBRA", "ACA", "ADA", "HIPAA"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following is NOT a pre-employment test organizations use to evaluate potential employees?", "opts": ["Relationship test", "Polygraph tests", "Paper/Pencil tests", "Medical tests"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which of the following sourcing strategies refers to a list of potential talent with skills, backgrounds, and experiences that often match particular roles in an organization?", "opts": ["Candidate vetting", "Online recruitment", "Candidate pipeline", "Referral program"], "ans": 2, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Which of the following are optional health benefits an organization may offer its employees?", "opts": ["Social Security contributions", "Health insurance", "Family and medical leave", "Dental insurance"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which career planning tool focuses on identifying promising employees who have the potential to occupy managerial or executive roles in an organization?", "opts": ["Team building", "Management training", "Succession planning", "Leadership coaching"], "ans": 2, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following challenges might make instructor-led training less effective for different learning styles?", "opts": ["Cost", "Learning mismatch", "Scheduling", "Inconsistent quality of instructor"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Which of the following benefits do organizations typically offer their employees?", "opts": ["Gym membership", "Disability pay", "Childcare", "Unlimited vacation days"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following tasks can a talent management system include?", "opts": ["Payroll administration", "Customer relationship management", "Succession planning", "Stock taking"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Which of the following rating methods rates employees based on statements or questions about components of an employee's job performance?", "opts": ["Graphic rating scale", "BOS scale", "BARS appraisal system", "Critical incident method"], "ans": 1, "cat": "Đánh giá hiệu suất"},
-  {"q": "Which of the following benefits allows employees to work from somewhere other than an office, usually their home?", "opts": ["Remote work", "Volunteer time off", "FMLA", "Employee assistance programs"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What type of background check would an organization use to determine if an application is suitable to work with children or be a security guard?", "opts": ["Criminal record check", "Motor vehicle record check", "Credit check", "Medical check"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What type of interview uses open-ended questions to allow employees to provide in-depth responses?", "opts": ["An unstructured interview", "A basic interview", "A structured interview", "A Questionnaire interview"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What term refers to how employees and processes are grouped into departments or functions?", "opts": ["Organizational structure", "Workplace arrangement", "Workplace hierarchy", "Team composition"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "What takes place when workers earn similar salaries regardless of their experience, skills, or seniority?", "opts": ["Wage compression", "Pay equity", "Salary differentiation", "Wage control"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What strategy would you consider implementing to build a sense of involvement within an organization?", "opts": ["Mandatory yoga sessions", "Work teams", "Office pranks", "Weekly costume parties"], "ans": 1, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "What term describes unfair and unjust treatment based on characteristics such as race, gender, or disability, which is prohibited by law?", "opts": ["Illegal discrimination", "Prejudice", "Hiring bias", "Legal bias"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What would an organization use to reduce the risks of investing resources in a training program that may or may not be effective?", "opts": ["A pilot test", "An after-action review", "A post-evaluation test", "A learning test"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What method for forecasting workforce needs is based on the expectation of how particular employment-related factors may change over time?", "opts": ["Trend predictions", "Probabilistic models", "Unit demand", "Ratio analysis"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "What refers to the deliberate, discriminatory language and actions that express prejudiced attitudes toward certain groups?", "opts": ["Explicit bias", "Horn effect", "Unconscious bias", "Availability heuristic"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What refers to the deliberate, discriminatory language and actions that express prejudiced attitudes toward certain groups?", "opts": ["Explicit bias", "Horn effect", "Unconscious bias", "Availability heuristic"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What type of workplace hazard is a specific activity, condition, or contaminated object that might expose an employee to an infectious disease?", "opts": ["Biological", "Disease", "Chemical", "Physical"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "What type of recruitment involves sharing the job description with people outside of the organization through various platforms?", "opts": ["Executive search firms", "Internal recruitment", "External recruitment", "In-house recruitment"], "ans": 2, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What process is used for choosing the best candidate for a job?", "opts": ["Selection", "Planning", "Sourcing", "Recruitment"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What recruitment strategy hides personal information and characteristics that are unrelated to the qualification and experiences needed in the role?", "opts": ["Job descriptions", "Blind resume", "Employee resource groups", "Pre-employment assessments"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What recruitment strategy hides personal information and characteristics that are unrelated to the qualification and experiences needed in the role?", "opts": ["Job descriptions", "Blind resume", "Employee resource groups", "Pre-employment assessments"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What step in the Management by Objectives (MBO) process involves managers meeting with employees to provide feedback on their performance?", "opts": ["Plan performance", "Reward meeting objectives", "Set objectives", "Review performance"], "ans": 3, "cat": "Đánh giá hiệu suất"},
-  {"q": "What term is used to describe groups of people legally protected from harm or harassment by laws, practices, nd policies that discriminate against them due to a shared characteristic?", "opts": ["Harassment classes", "Protected classes", "Harmed groups", "Discrimination groups"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "What type of training gives employees flexibility to complete the training at their convenience?", "opts": ["Onboarding", "Optional", "Informal", "Virtual"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What type of interview uses open-ended questions and allows the candidate to guide the conversation?", "opts": ["Panel interview", "Non-directive interview", "Stress interview", "Group interview"], "ans": 1, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What type of background check requires an employer to seek permission from an applicant before obtaining report?", "opts": ["Motor vehicle record check", "Dependents check", "Medical check", "Credit check"], "ans": 3, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "What type of employment generally does not require a specific skill, is temporary, and flexible?", "opts": ["Remote work", "Gig work", "Independent contracting", "Apprenticeships"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What level of the Kirkpatrick model evaluates how well participants apply the knowledge and skills they learned during training?", "opts": ["The third level, \"Behavior\"", "The fourth level, \"Results\"", "The second level, \"Learning\"", "The first level, \"Reaction\""], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What license grants the inventor the exclusive right to use or sell an invention for a set amount of time?", "opts": ["Patent", "Public domain", "Copyright", "Trademark"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "What law mandates that employers specify whether duties and tasks will require mandatory overtime?", "opts": ["Fair Labor Standards Act", "Social Security Act", "Age Discrimination in Employment Act", "Equal Pay Act"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What term describes an instance where one organization purchases and absorbs another organization?", "opts": ["Acquisitions", "Concentration", "Downsizing", "Growth"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What term describes the amount of copyrighted work that can be used without permission under certain circumstances?", "opts": ["Fair use doctrine limit", "Unlimited use license", "Infringement barrier", "Possessive certification"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What goal-setting tool helps organizations ensure their goals are clear, specific, and feasible?", "opts": ["SMART goals", "Team goals", "Organizational resolutions", "Achievable targets"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "What is the agreed upon compensation given to an employee when they join a company?", "opts": ["Joining fee", "Bonus pay", "Base pay", "New hire pay"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What clause includes information about any severance an organization might owe an employee?", "opts": ["Termination clause", "Non-compete clause", "Non-disclosure clause", "New employment clause"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "What are the Career Lifecycle stages?", "opts": ["Exploration, establishment, maintenance, and disengagement", "Exploration, establishment, promotion, retirement", "Research, establishment, maintenance, success", "Interview, establishment, success, disengagement"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What are the most important parts an effective code of ethics?", "opts": ["Legal terms and conditions", "Disciplinary actions", "Performance standards", "Explicit and unambiguous rules"], "ans": 3, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What is the restructuring phase or process where underperforming business units are closed in favor of better performing units?", "opts": ["Downsizing", "Growth", "Acquisitions", "Concentration"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "What is the term used to describe a group of employees who share common personal characteristics or life experiences and come together to offer each other mutual support, networking opportunities, and career development resources?", "opts": ["Employee social clubs", "Employee resource groups", "Minority support teams", "Inclusion circles"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is the last phase of career development?", "opts": ["Transition", "Exploration", "Satisfaction", "Retention"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "What is a written document that describes an employee's work tasks and responsibilities?", "opts": ["Job description", "Job analysis", "Job specification", "Job process"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "What is a common practice that relies on paying a third party business to perform a specific function that does not align with the company's ideals?", "opts": ["Outsourcing", "Insourcing", "Offshoring", "Inshoring"], "ans": 0, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "In order for an employee to be eligible for Medicare, they must be at least how old?", "opts": ["65", "55", "70", "75"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "According to the IRS, how many years since beginning their retirement plan must a worker have accumulated before they can collect their retirement payments?", "opts": ["10", "15", "20", "25"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: ____ is the degree of fulfillment felt from the learning received.", "opts": ["Training experience satisfaction", "Employee retention", "Customer satisfaction", "Learner engagement"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: A can be used to assess the economic feasibility of a training program by comparing the total expense associated with the training program to the outcomes derived from the program.", "opts": ["cost-benefit analysis", "training experience", "SMART goal", "Feedback form"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "X Fill in the blank: Organizations can contain costs by shifting toa benefits package, where employees can opt for more paid time off, or other benefits that are less costly than healthcare, in lieu of participating in the organization's health insurance plan.", "opts": ["cafeteria-style", "randomized", "alacarte", "Customizable"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: A is the process of helping people complete tasks to the best of their abilities, which begins by defining a job, and ends when an employee leaves the organization.", "opts": ["Performance management system", "Performance engagement system", "Performance manipulation strategy", "Performance engagement survey"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "The relational approach evaluates a specific job stage or site and focuses the of job tasks within a process and the relationships of workers to each other and the end-user.", "opts": ["completion", "timing", "position", "goal"], "ans": 1, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "Fill in the blank: is the planning and actions that an organization undertakes to ensure it can operate business functions during emergency events.", "opts": ["Business continuity", "Employment continuity", "Business acuity", "Succession planning"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Fill in the blank: You have identified Devon as an employee who has the potential to become a manager. You create a succession plan to indicate what training, education, and Alex needs to become a manager.", "opts": ["experience", "payment quota", "career path", "information systems"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: Union employees can the union if they are unhappy with its performance.", "opts": ["terminate", "decertify", "re-elect", "disband"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: Organizations assist employees in developing their careers and increasing productivity by implementing", "opts": ["performance management system", "an employee discipline system", "benefits system", "job analysis system"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: Employment is a practice that allows employers to fire employees without giving a reason, as long as the reason isn't illegal.", "opts": ["at discretion", "pro tempore", "at will", "under contract"], "ans": 2, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: The performance appraisal method judges the performance of individual employees in relation to other employees.", "opts": ["behavioral", "rating", "comparison", "narrative"], "ans": 2, "cat": "Đánh giá hiệu suất"},
-  {"q": "Fill in the blank:", "opts": ["furlough", "lay off", "divestiture", "leave of absence is a mandatory suspension from work."], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: Compliance can help boost employee by making them feel more secure and motivated.", "opts": ["fear", "vacation time", "pay", "morale"], "ans": 3, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: Telemedicine and are examples of optional healthcare benefits that might be offered.", "opts": ["free tickets to concerts and sport events", "housecalls", "discounts on products and services", "mental health resources"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: One of the most common survey question types is the , in which employees read a statement and are asked to select one choice from on a spectrum from Strongly Agree to Strongly Disagree.", "opts": ["open-ended question", "ranking scale", "five-point scale", "multiple-choice selection"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Fill in the blank: In training, a manager or another experienced team member provides real-time instruction on a specific topic.", "opts": ["on-the-job", "self-paced", "external", "Mandatory"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: The Health Insurance Portability and Accountability Act (HIPAA) regulates access to", "opts": ["employee assistance programs", "health insurance", "employee contact information", "protected health information"], "ans": 3, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: To measure learner engagement, can be administered before, during, and after training to gauge the engagement and satisfaction of the learners.", "opts": ["exams", "surveys", "real-world tests", "group discussions"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: When developing an onboarding process, HR should consider", "opts": ["the employees' objectives during onboarding", "the employees' compensation packages", "the employees' previous workplaces", "the employees' personal lives"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: If a reporting employee is not satisfied with the outcome of their sexual harassment investigation, they can file a complaint with the or file a lawsuit.", "opts": ["EEOC", "OSHA", "FDA", "ADA"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: Healthy conversations about diversity and inclusion and incorporating initiatives into the workplace help prevent", "opts": ["employee engagement", "productivity loss", "workplace conflicts", "groupthink"], "ans": 2, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "Fill in the blank: In a pilot test, a consisting of a small number of workers and management evaluate training program before it is implemented and provide feedback on any changes that need to be made.", "opts": ["Team", "Focus group", "Control group", "Department"], "ans": 1, "cat": "Đánh giá hiệu suất"},
-  {"q": "Fill in the blank: Most, though not all, workers who are paid by the hour are__— employees.", "opts": ["Exempt employees", "Gig workers", "Nonexempt employees", "Independent contractors"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: Creating a provides a clear objective and measurable target that allows you to evaluate the training implementation across the organization.", "opts": ["Training needs analysis", "TMACK plan", "Training evaluation assessment", "SMART goal"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: Business continuity is the planning and actions that an organization undertakes to ensure it can operate critical business functions during .", "opts": ["Emergency Events", "Audits", "Company-wide Vacations", "Holidays"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: After-action reviews answer three questions: what happened, , and how did it happen or how can it be improved?", "opts": ["What should we say on social media?", "Who was responsible?", "How much will it cost to fix?", "Why did it happen?"], "ans": 3, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Fill in the blank: A uses various communication tools such as posters, publications, films, bulletins, pamphlets, newsletters, and displays to engage and inform individuals about safety practices and potential risks in the workplace.", "opts": ["accident prevention program", "safety incentive program", "safety audit", "safety awareness campaign"], "ans": 3, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "Fill in the blank: ____ is an optional health-related benefit employers commonly offer.", "opts": ["Car insurance", "Pet insurance", "Life insurance", "Renters' insurance"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: A hazard is a specific activity, condition, or contaminated object that might expose an employee to an infectious disease.", "opts": ["biological", "chemical", "physical", "cyber"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Fill in the blank: The should include an easy-to-understand introduction to organizational procedures, including safety and risk management for new employees.", "opts": ["onboarding plan", "safety manual", "offer letter", "employee contract"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "Fill in the blank: A___ supports all aspects of HR.", "opts": ["operational HRIS", "comprehensive HRIS", "tactical HRIS", "strategic HRIS"], "ans": 1, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "Fill in the blank: is a technique in which employees act out a scenario or situation to practice and develop specific skills or behaviors.", "opts": ["Team play", "Roleplay", "Vestibule training", "A case study"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: ____ is a form of payment linked to the organization's desired result.", "opts": ["Hourly wage", "Pay for participation", "Pay for performance", "Rate pay"], "ans": 2, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: ____ promotes compensation fairness and reduces pay disparities for similar work.", "opts": ["A hierarchical pay structure", "Broadbanding", "A flat rate increase", "Performance-based pay"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "Fill in the blank: ____ is the practice of paying an outside entity to perform specialized business functions.", "opts": ["Gig work", "Insourcing", "Acquiring", "Outsourcing"], "ans": 3, "cat": "Tuyển dụng & tuyển chọn"},
-  {"q": "Fill in the blank: is a deceptive tactic where cyber criminals send fraudulent messages, such as emails, phone recordings, or social media messages, that appear legitimate and trustworthy. These messages act as bait, enticing recipients to disclose valuable information.", "opts": ["Tailgating", "Phishing", "Falsemail", "Quid pro quo"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "According to the Family and Medical Leave Act, eligible employees can take up to weeks of unpaid leave for specific family and medical reasons?", "opts": ["12", "16", "8", "6"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "Fill in the blank: involves the following steps: set objectives, create action plans, review performance, and assess performance and reward meeting objectives.", "opts": ["Motivation by objective", "Management by objectives", "Management by subject", "Motivation by subject"], "ans": 1, "cat": "Đánh giá hiệu suất"},
-  {"q": "Fill in the blank: are untaxed retirement savings accounts established through a bank instead of an employer.", "opts": ["Incorporated retirement accounts", "Invested retirement accounts", "Individual retirement accounts", "Included retirement accounts"], "ans": 2, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "True or false: Business continuity can be threatened by one or any combination of financial, physical, information, or human assets.", "opts": ["True", "Fales"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "True or false: Threat assessments can help HR teams prevent workplace violence because it educates them on the needs of the organization.", "opts": ["True", "False"], "ans": 0, "cat": "An toàn, sức khỏe & quản trị rủi ro"},
-  {"q": "True or False: Networking encourages employees to get to know individuals within their industry or in different roles within the organization.", "opts": ["True", "False"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "True or false: One of the cons of self-paced training is that it is repeatable.", "opts": ["True", "False"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "True or false: A manager should always wait for the victim of sexual harassment to come forward themselves.", "opts": ["True", "False"], "ans": 1, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "True or false: Hazard pay compensates employees for the physical and psychological risks they encounter on the job.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: Health maintenance organizations reduce the costs of healthcare for employers.", "opts": ["True", "False"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: In order to prevent sexual harassment, managers in an organization should lead by example and intervene as early as possible.", "opts": ["True", "False"], "ans": 0, "cat": "Pháp luật lao động & tuân thủ"},
-  {"q": "True or False: When creating a training program, it is necessary to create a SMART goal first, then conduct a training needs analysis.", "opts": ["True", "False"], "ans": 1, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "True or False: Internal equity ensures that jobs of similar value receive different compensation.", "opts": ["True", "False"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: Divisional structure refers to a department or division where people have similar specialties or skills, such as the accounting or IT department in an organization.", "opts": ["True", "False"], "ans": 1, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "True or False: The most common behavioral method for employee evaluation is the BARS method.", "opts": ["True", "False"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "True or False: While engaged employees are almost always satisfied with their jobs, satisfied employees are not necessarily engaged.", "opts": ["True", "False"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "True or False: Rating scales can be numeric or descriptive.", "opts": ["True", "False"], "ans": 0, "cat": "Đánh giá hiệu suất"},
-  {"q": "True or False: Reporting pay is not required under the federal Fair Labor Standard Act (FLSA).", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: Training experience satisfaction is the degree of satisfaction felt from the learning received and can be gauged using a net promoter score (NPS).", "opts": ["True", "False"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "True or False: Return on investment, or ROI is the amount of money that an organization earns from an investment minus the amount of money it cost to make that investment.", "opts": ["True", "False"], "ans": 0, "cat": "Tổng quan, hoạch định & phân tích công việc"},
-  {"q": "True or False: In-house training programs are led by employees within the organization, and external training is conducted by outside experts.", "opts": ["True", "False"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "True or False: Employees do not pay taxes on traditional 401 (k) contributions until withdrawn.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: Employees may expect to receive regular raises after each evaluation, reducing the motivational impact of merit pay.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: Conducting pre-training and post-training assessments is a common practice for evaluating the effectiveness of training programs.", "opts": ["True", "False"], "ans": 0, "cat": "Đào tạo, phát triển & nghề nghiệp"},
-  {"q": "True or False: A mission statement is a one-sentence statement that explains what an organization does, why it does it, and how it gets done.", "opts": ["True", "False"], "ans": 0, "cat": "Quan hệ lao động, gắn kết & văn hóa"},
-  {"q": "True or False: IRA retirement plans are untaxed retirement savings accounts established through a bank instead of an employer.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or false: Remote childcare is a type of childcare option many employers offer.", "opts": ["True", "False"], "ans": 1, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: An incentive is a monetary or non-monetary reward to motivate an employee, like a bonus or extra time off.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
-  {"q": "True or False: 457 Retirement Plans are offered by state or local governments and some non-profits, where interest and earnings are tax-deferred.", "opts": ["True", "False"], "ans": 0, "cat": "Lương, thưởng & phúc lợi"},
+  {
+    "q": "Nhiệm vụ của khoa học lịch sử Đảng Cộng sản Việt Nam.",
+    "opts": [
+      "Trình bày có hệ thống Cương lĩnh, đường lối của Đảng",
+      "Tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng",
+      "Tổng kết lịch sử của Đảng",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Phương pháp nghiên cứu môn lịc sử Đảng Cộng sản Việt Nam gồm những phương pháp nào?",
+    "opts": [
+      "Phương pháp lịch sử; phương pháp logic",
+      "Phương pháp lịch sử; phương pháp logic; phương pháp tổng kết thực tiễn lịch sử",
+      "Phương pháp lịch sử; phương pháp logic; phương pháp tổng kết thực tiễn lịch sử; phương pháp so sánh",
+      "Phương pháp logic; phương pháp tổng kết thực tiễn lịch sử; phương pháp so sánh"
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Chức năng của khoa học Lịch sử Đảng Cộng sản Việt Nam.",
+    "opts": [
+      "Chức năng nhận thức; chức năng giáo dục; chức năng dự báo và phê phán",
+      "Chức năng nhận thức; chức năng giáo dục",
+      "Chức năng giáo dục; chức năng dự báo và phê phán",
+      "Chức năng nhận thức; chức năng dự báo và phê phán"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Năm 1929 ở Việt Nam đã xuất hiện các tổ chức cộng sản nào?",
+    "opts": [
+      "Đông Dương Cộng sản Đảng",
+      "An Nam Cộng sản Đảng",
+      "Đông Dương Cộng sản Liên đoàn",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Hội nghị thành lập Đảng năm 1930 do ai chủ trì?",
+    "opts": [
+      "Nguyễn Đức Cảnh",
+      "Trịnh Đình Cửu",
+      "Nguyễn Ái Quốc",
+      "Trần Phú"
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Đảng Cộng sản Việt Nam thành lập ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 03 tháng 2 năm 1930",
+      "Ngày 06 tháng 2 năm 1930",
+      "Ngày 24 tháng 2 năm 1930",
+      "Ngày 07 tháng 3 năm 1930"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo xác định phương hướng chiến lược của cách mạng Việt Nam là gì?",
+    "opts": [
+      "Tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản",
+      "Tư sản dân quyền cách mạng và thổ địa cách mạng",
+      "Thổ địa cách mạng",
+      "Tư sản dân quyền"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Ai là Tổng Bí thư đầu tiên của Đảng Đảng Cộng sản Việt Nam?",
+    "opts": [
+      "Trịnh Đình Cửu",
+      "Trần Phú",
+      "Lê Hồng Phong",
+      "Hà Huy Tập"
+    ],
+    "ans": 1,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Khi nào phong trào công nhân Việt Nam hoàn toàn trở thành một phong trào tự giác?",
+    "opts": [
+      "Năm 1920 (tổ chức công hội ở Sài Gòn được thành lập)",
+      "Năm 1925 (cuộc bãi công Ba Son)",
+      "Năm 1929 (sự ra đời ba tổ chức cộng sản)",
+      "Năm 1930 (Đảng Cộng sản Việt Nam ra đời)"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Luận cương chính trị tháng 10 năm 1930 do ai soạn thảo?",
+    "opts": [
+      "Trần Phú",
+      "Nguyễn Ái Quốc",
+      "Trịnh Đình Cửu",
+      "Nguyễn Đức Cảnh"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Vai trò lãnh đạo của Đảng Cộng sản Đông dương trong Luận cương Chính trị tháng 10 năm 1930 được xác định như thế nào?",
+    "opts": [
+      "Sự lãnh đạo của Đảng là điều kiện cốt yếu cho thắng lợi của cách mạng Việt Nam",
+      "Làm cách mạng tư sản dân quyền và tổ địa cách mạng",
+      "Đoàn kết rộng rãi các tầng lớp nhân dân chống thực dân, phong kiến",
+      "Đánh đuổi thực dân Pháp xâm lược"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Tháng 6 năm 1932, Chương trình hành động của Đảng Cộng sản Đông Dương được công bố, gồm những nội dung nào?",
+    "opts": [
+      "Đòi các quyền tự do tổ chức, xuất bản, ngôn luận, đi lại. Bỏ những luật hình đặc biệt đối với người bản xứ, trả tự do cho tù chính trị, bỏ ngay chính sách đàn áp, giải tán hội đồng đề hình",
+      "Bỏ thuế thân, thuế ngụ cư và các thứ thuế vô lý khác",
+      "Bỏ các độc quyền về rượu, muối và thuốc phiện",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Ngày 16 tháng 8 năm 1945, Quốc dân Đại hội họp tại Tân Trào quyết định những vấn đề gì?",
+    "opts": [
+      "Tán thành chủ trương Tổng khởi nghĩa của Đảng và Mười chính sách của Việt Minh",
+      "Quyết định đặt tên nước là Việt Nam Dân chủ Cộng hòa, xác định quốc kỳ, quốc ca",
+      "Thành lập Ủy ban dân tộc giải phóng Việt Nam (Chính phủ lâm thời) do Hồ Chí Minh làm Chủ tịch",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Ngày 16 tháng 8 năm 1945, Quốc dân Đại hội họp tại Tân Trào quyết định thành lập Uỷ ban dân tộc giải phóng do ai làm chủ tịch?",
+    "opts": [
+      "Hồ Chí Minh",
+      "Phạm Văn Đồng",
+      "Võ Nguyên Giáp",
+      "Trường Chinh"
+    ],
+    "ans": 0,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Việt Nam Tuyên truyền giải phóng quân được thành lập ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 19 tháng 12 năm 1944",
+      "Ngày 20 tháng 12 năm 1944",
+      "Ngày 21 tháng 12 năm 1944",
+      "Ngày 22 tháng 12 năm 1944"
+    ],
+    "ans": 3,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Tổ chức tiền thân của Đảng Cộng sản Việt Nam là:",
+    "opts": [
+      "Việt Nam Quốc dân đảng",
+      "Tân Việt Cách mạng đảng",
+      "Hội Việt Nam Cách mạng Thanh niên",
+      "Hội Phục Việt"
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Đại hội lần thứ nhất của Đảng (3/1935) họp ở:",
+    "opts": [
+      "Hồng Kông",
+      "Quảng Châu",
+      "Ma Cao",
+      "Bắc Kinh"
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Luận cương chính trị tháng 10-1930 do ai khởi thảo?",
+    "opts": [
+      "Nguyễn Ái Quốc",
+      "Trần Phú",
+      "Hà Huy Tập",
+      "Lê Hồng Phong"
+    ],
+    "ans": 1,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Việc Nguyễn Ái Quốc tham gia sáng lập báo Le Paria (Người cùng khổ) và viết nhiều bài trên các báo khác từ năm 1921 thể hiện sự chuẩn bị nào cho việc thành lập Đảng?",
+    "opts": [
+      "Về tổ chức",
+      "Về chính trị",
+      "Về tư tưởng",
+      "Về lực lượng"
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Sự ra đời của Đảng Cộng sản Việt Nam đã chấm dứt được sự khủng hoảng, bế tắc nào của cách mạng Việt Nam?",
+    "opts": [
+      "Khủng hoảng về tổ chức và cán bộ.",
+      "Khủng hoảng về lực lượng cơ bản.",
+      "Khủng hoảng về đường lối cứu nước.",
+      "Khủng hoảng về tinh thần đoàn kết quốc tế."
+    ],
+    "ans": 2,
+    "cat": "Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945"
+  },
+  {
+    "q": "Ngày 25 tháng 11 năm 1945, Ban Chấp hành trung ương Đảng ra chỉ thị “Kháng chiến, kiến quốc” xác định ai là kẻ thù chính của cách mạng Việt Nam?",
+    "opts": [
+      "Phát xít Nhật",
+      "Quân đội Tưởng Giới Thạch",
+      "Thực dân Pháp xâm lược",
+      "Thực dân Anh"
+    ],
+    "ans": 2,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh viết vào ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 18 tháng 12 năm 1946",
+      "Ngày 19 tháng 12 năm 1946",
+      "Ngày 20 tháng 12 năm 1946",
+      "Ngày 21 tháng 12 năm 1946"
+    ],
+    "ans": 1,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Đường lối kháng chiến (1945-1954) được hoàn chỉnh và thể hiện tập trung trong những văn kiện nào?",
+    "opts": [
+      "Toàn dân kháng chiến của Trung ương Đảng (12/12/1946)",
+      "Lời kêu gọi toàn quốc kháng chiến (19/12/1946) của Hồ Chủ Tịch",
+      "Kháng chiến nhất định thắng lợi (1947) của đồng chí Trường Chinh",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Ngày 3-9-1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh đã xác định ngay nhiệm vụ lớn trước mắt, gồm những nhiệm vụ nào?",
+    "opts": [
+      "Diệt giặc đói",
+      "Diệt giặc dốt",
+      "Diệt giặc ngoại xâm",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Quốc hội khóa I đã họp phiên đầu tiên tại Nhà hát lớn Hà Nội vào ngày 2-3-1946 đã nhất trí bầu Ban Thường trực Quốc hội do ai làm Chủ tịch?",
+    "opts": [
+      "Trường Chinh",
+      "Phạm Văn Đồng",
+      "Huỳnh Thúc Kháng",
+      "Nguyễn Văn Tố"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Trong cuộc kháng chiến chống Pháp và can thiệp Mỹ Đảng ta đã chủ trương xây dựng và phát triển lực lượng vũ trang nhằm đáp ứng kịp thời yêu cầu của nhiệm vụ chính trị-quân sự của cuộc kháng chiến, gồm những lực lượng nào?",
+    "opts": [
+      "Bộ đội chủ lực",
+      "Bộ đội địa phương",
+      "Dân quân du kích",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Sau khi miền Bắc được giải phóng, tháng 9/1954 Bộ Chính trị đề ra nhiệm vụ chủ yếu trước mắt của miền Bắc là gì?",
+    "opts": [
+      "Hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân",
+      "Giảm tô, giảm tức và cải cách ruộng đất",
+      "Đưa miền Bắc tiến lên chủ nghĩa xã hội",
+      "Xây dựng nền văn hóa mới, con người mới"
+    ],
+    "ans": 0,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Nghị quyết Bộ Chính trị, tháng 9-1954, nêu rõ nhiệm vụ cụ thể trước mắt của cách mạng miền Nam là gì?",
+    "opts": [
+      "Đấu tranh đòi thi hành Hiệp định",
+      "Chuyển hướng công tác cho phù hợp điều kiện mới",
+      "Tập hợp mọi lực lượng dân tộc, dân chủ, hòa bình, thống nhất, độc lập, đấu tranh",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Từ thắng lợi của phong trào Đồng khởi, ngày 20/12/1960, tại xã Tân Lập (Tây Ninh), Mặt trận Dân tộc giải phóng miền Nam Việt Nam được thành lập, do ai làm chủ tịch?",
+    "opts": [
+      "Nguyễn Thị Bình",
+      "Nguyễn Thị Định",
+      "Huỳnh Tấn Phát",
+      "Nguyễn Hữu Thọ"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Đại hội đại biểu toàn quốc lần thứ III của Đảng họp tại Thủ đô Hà Nội, vào tháng năm nào?",
+    "opts": [
+      "Tháng 8 năm 1960",
+      "Tháng 9 năm 1960",
+      "Tháng 10 năm 1960",
+      "Tháng 11 năm 1960"
+    ],
+    "ans": 1,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Trận “Điện Biên Phủ trên không”, đánh bại hoàn toàn cuộc tập kích chiến lược bằng máy bay B52 của Mỹ vào Hà Nội và Hải Phòng, diễn ra thời gian nào?",
+    "opts": [
+      "Từ 18 đến ngày 30 tháng 12 năm 1972",
+      "Từ 18 đến ngày 24 tháng 12 năm 1972",
+      "Từ 18 đến ngày 26 tháng 12 năm 1972",
+      "Từ 18 đến ngày 28 tháng 12 năm 1972"
+    ],
+    "ans": 0,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Cuộc đấu tranh ngoại giao trên bàn Hội nghị Paris với việc ký kết “Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam, kết thúc vào ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 27 tháng 1 năm 1973",
+      "Ngày 28 tháng 1 năm 1973",
+      "Ngày 29 tháng 1 năm 1973",
+      "Ngày 30 tháng 1 năm 1973"
+    ],
+    "ans": 0,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Cuộc Tổng tiến công và nổi dậy mùa Xuân 1975 bắt đầu bằng chiến dịch nào?",
+    "opts": [
+      "Chiến dịch giải phóng Phước Long",
+      "Chiến dịch tiến công giải phóng thành phố Đà Nẵng",
+      "Chiến dịch Tây Nguyên",
+      "Chiến dịch tiến công giải phóng Huế"
+    ],
+    "ans": 2,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Chiến dịch Hồ Chí Minh giải phóng Sài Gòn-Gia Định bắt đầu vào ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 25 tháng 4 năm 1975",
+      "Ngày 26 tháng 4 năm 1975",
+      "Ngày 27 tháng 4 năm 1975",
+      "Ngày 28 tháng 4 năm 1975"
+    ],
+    "ans": 1,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Cuộc tổng tiến công và nổi dậy Xuân năm 1975 đã toàn thắng, kết thúc vào ngày, tháng, năm nào?",
+    "opts": [
+      "Ngày 27 tháng 4 năm 1975",
+      "Ngày 28 tháng 4 năm 1975",
+      "Ngày 29 tháng 4 năm 1975",
+      "Ngày 30 tháng 4 năm 1975"
+    ],
+    "ans": 3,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Đại hội đại biểu toàn quốc lần thứ II của Đảng được tổ chức vào thời gian nào?",
+    "opts": [
+      "Tháng 2-1950",
+      "Tháng 2-1951",
+      "Tháng 12-1951",
+      "Tháng 10-1952"
+    ],
+    "ans": 1,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Thắng lợi nào bước ngoặt quyết định của cách mạng miền Nam, chuyển cách mạng từ thế giữ gìn lực lượng sang thế tiến công và mở đầu cho các thắng lợi sau này?",
+    "opts": [
+      "Chiến thắng Ấp Bắc.",
+      "Chiến thắng Bình Giã.",
+      "Phong trào Đồng Khởi.",
+      "Chiến dịch Tây Nguyên."
+    ],
+    "ans": 2,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 được phát động vào đêm nào?",
+    "opts": [
+      "Đêm 30 rạng ngày 31-1-1968",
+      "Đêm 20 rạng ngày 21-1-1968",
+      "Đêm 10 rạng ngày 11-3-1975",
+      "Đêm 29 rạng ngày 30-4-1975"
+    ],
+    "ans": 0,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Quyết tâm chiến lược của Bộ Chính trị \"giải phóng miền Nam trong năm 1975\" được đề ra chính thức vào thời điểm nào?",
+    "opts": [
+      "Sau chiến thắng Phước Long (1-1975).",
+      "Sau chiến thắng Buôn Ma Thuột và toàn bộ Tây Nguyên (18-3-1975).",
+      "Sau chiến thắng Huế và Đà Nẵng (25-3-1975).",
+      "Ngày 6-4-1975, khi Đại tướng Võ Nguyên Giáp ra mệnh lệnh \"Thần tốc, thần tốc hơn nữa\"."
+    ],
+    "ans": 1,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Việc Mỹ phải chấp nhận đàm phán với Việt Nam tại Hội nghị Paris (1968) có nguyên nhân trực tiếp từ thất bại chiến lược nào?",
+    "opts": [
+      "Chiến dịch Tây Nguyên",
+      "Trận \"Điện Biên Phủ trên không\"",
+      "Tổng tiến công và nổi dậy Mậu Thân 1968",
+      "Chiến dịch Đường 9 - Khe Sanh"
+    ],
+    "ans": 2,
+    "cat": "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975"
+  },
+  {
+    "q": "Từ ngày 24 tháng 6 đến ngày 3 tháng 7 năm 1976, kỳ họp thứ nhất của Quốc hội nước Việt Nam thống nhất đã họp tại Thủ đô Hà Nội đã quyết định hững vấn đề gì?",
+    "opts": [
+      "Đặt tên nước ta là nước Cộng hoà Xã hội chủ nghĩa Việt Nam, Quốc kỳ nền đỏ sao vàng 5 cánh, Thủ đô là Hà Nội, Quốc ca là bài Tiến quân ca, Quốc huy mang dòng chữ Cộng hòa Xã hội chủ nghĩa Việt Nam",
+      "Thành phố Sài Gòn đổi tên là Thành phố Hồ Chí Minh",
+      "Quốc hội đã bầu Tôn Đức Thắng làm Chủ tịch nước; Nguyễn Lương Bằng, Nguyễn Hữu Thọ làm Phó Chủ tịch nước; Trường Chinh làm Chủ tịch Quốc hội và Phạm Văn Đồng làm Thủ tướng Chính phủ nước Cộng hòa Xã hội chủ nghĩa Việt Nam. Quốc hội đã thành lập Ủy ban dự thảo Hiến pháp mới",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Đại hội lần thứ mấy của Đảng là đại hội toàn thắng của sự nghiệp giải phóng dân tộc, thống nhất Tổ quốc, khẳng định và xác định đường lối đưa cả nước tiến lên chủ nghĩa xã hội?",
+    "opts": [
+      "Đại hội lần thứ IV",
+      "Đại hội lần thứ V",
+      "Đại hội lần thứ VI",
+      "Đại hội lần thứ VII"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Đại hội lần thứ mấy của Đảng xác định cách mạng Việt Nam có hai nhiệm vụ chiến lược là: xây dựng thành công chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Hai nhiệm vụ chiến lược có quan hệ mật thiết với nhau?",
+    "opts": [
+      "Đại hội lần thứ IV",
+      "Đại hội lần thứ V",
+      "Đại hội lần thứ VI",
+      "Đại hội lần thứ VII"
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Đại hội nào xác định quan điểm mới nổi bật cho phép đảng viên làm kinh tế tư nhân, kể cả tư bản tư nhân nhưng yêu cầu phải tuân thủ Điều lệ Đảng, nghị quyết của Đảng và quy định của pháp luật Nhà nước đồng thời nêu cao tính tiền phong gương mẫu của người đảng viên?",
+    "opts": [
+      "Đại hội lần thứ IX",
+      "Đại hội lần thứ X",
+      "Đại hội lần thứ XI",
+      "Đại hội lần thứ XII"
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Vấn đề trọng tâm trong xây dựng văn hóa được Hội nghị Trung ương 9 (khóa XI) xác định là gì?",
+    "opts": [
+      "Xây dựng lối sống \"Mỗi người vì mọi người, mọi người vì mỗi người\"; hình thành lối sống có ý thức tự trọng, tự chủ, sống và làm việc theo Hiến pháp và pháp luật",
+      "Xây dựng nền văn hoá Việt Nam tiên tiến, đậm đà bản sắc dân tộc, thống nhất trong đa dạng của cộng đồng các dân tộc Việt Nam",
+      "Chăm lo xây dựng con người có nhân cách, lối sống tốt đẹp, với các đặc tính cơ bản: yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo",
+      "Giáo dục nghệ thuật, nâng cao năng lực cảm thụ thẩm mỹ cho nhân dân, đặc biệt là thanh, thiếu niên"
+    ],
+    "ans": 2,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Thế nào là văn hóa tiến tiến theo tinh thần Nghị quyết Hội nghị Trung ương IX (khóa XI)?",
+    "opts": [
+      "Văn hóa Tiên tiến là yêu nước và tiến bộ với nội dung cốt lõi là lý tưởng độc lập dân tộc và chủ nghĩa xã hội theo chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, nhằm mục tiêu tất cả vì con người",
+      "Là những giá trị văn hoá truyền thống bền vững của cộng đồng các dân tộc Việt Nam được vun đắp qua lịch sử hàng ngàn năm đấu tranh dựng nước và giữ nước",
+      "Đó là lòng nhân ái, khoan dung trọng tình nghĩa, đạo lý",
+      "Là đức tính cần cù, sáng tạo trong lao động"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Vai trò của đội ngũ trí thức trong xây dựng và phát triển văn hóa hiện nay, được Hội nghị Trung ương 9 (khóa XI) xác định là gì?",
+    "opts": [
+      "Cùng với giai cấp công nhân, nông dân, trí thức có vai trò quan trọng là nền tảng của sự nghiệp xây dựng và phát triển văn hóa dưới sự lãnh đạo của Đảng, quản lý của Nhà nước",
+      "Tham gia sự nghiệp xây dựng và phát triển nền văn hoá nước nhà",
+      "Đi đầu trong xây dựng và phát triển văn hóa, con người Việt Nam",
+      "Góp phần giáo dục, rèn luyện con người về nhân cách, lối sống"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Nguyên tắc cơ bản trong thực hiện chính sách đối ngoại của Đảng ta được Hội nghị Trung ương 8 (khóa XI) xác định là gì?",
+    "opts": [
+      "Nắm vững hai mặt hợp tác và đấu tranh trong quan hệ quốc tế",
+      "Tôn trọng độc lập chủ quyền không can thiệp vào công việc nội bộ của nhau",
+      "Thúc đẩy hợp tác, cân bằng lợi ích",
+      "Chủ động và tích cực hội nhập quốc tế; là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Trong chiến lược phát triển kinh tế-xã hội 2011-2020, Đại hội XI nhấn mạnh ba đột phá chiến lược, gồm những chiến lược nào?",
+    "opts": [
+      "Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa, trọng tâm là tạo lập môi trường cạnh tranh bình đẳng và cải cách hành chính",
+      "Phát triển nhanh nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao, tập trung vào việc đổi mới căn bản và toàn diện nền giáo dục quốc dân; gắn kết chặt chẽ phát triển nguồn nhân lực với phát triển và ứng dụng khoa học, công nghệ",
+      "Xây dựng hệ thống kết cấu hạ tầng đồng bộ, với một số công trình hiện đại, tập trung vào hệ thống giao thông và hạ tầng đô thị lớn",
+      "Tất cả các phương án đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Theo quan điểm Đại hội XII của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa trong điều kiện phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế gắn với phát triển kinh tế tri thức, Đảng ta xác định cần lấy những yếu tố nào làm động lực chủ yếu?",
+    "opts": [
+      "Nguồn nhân lực chất lượng cao",
+      "Khoa học và công nghệ",
+      "Khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao",
+      "Nguồn lực về tài chính"
+    ],
+    "ans": 2,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Mục đích nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta do Đại hội XII của Đảng xác định?",
+    "opts": [
+      "Phát triển nền kinh tế với nhiều hình thức sở hữu, nhiều thành phần kinh tế nhằm giải phóng mọi tiềm năng trong mọi thành phần kinh tế",
+      "Nhằm thực hiện \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh“; giải phóng mạnh mẽ lực lượng sản xuất, không ngừng nâng cao đời sống nhân dân",
+      "Phát huy vai trò làm chủ xã hội của nhân dân, bảo đảm vai trò quản lý, điều tiết nền kinh tế của Nhà nước pháp quyền xã hội chủ nghĩa dưới sự lãnh đạo của Đảng.",
+      "Phát huy vai trò làm chủ xã hội của nhân dân."
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Vai trò của thành phần kinh tế tư nhân trong nền kinh tế thị trường ở nước ta hiện nay do Hội nghị Trung ương 5 (khóa XII) xác đinh là gì?",
+    "opts": [
+      "Là một động lực quan trọng của nền kinh tế",
+      "Điều tiết nền kinh tế, tạo môi trường và điều kiện thúc đẩy các thành phần kinh tế cùng phát triển",
+      "Giữ vai trò chủ đạo, là lực lượng vật chất quan trọng để Nhà nước định hướng và điều tiết nền kinh tế",
+      "Là lực lượng vật chất quan trọng để Nhà nước định hướng và điều tiết nền kinh tế, tạo môi trường và điều kiện thúc đẩy các thành phần kinh tế cùng phát triển"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Chủ trương: \"Bảo đảm lợi ích tối cao của quốc gia - dân tộc, trên cơ sở các nguyên tắc cơ bản của luật pháp quốc tế, bình đẳng và cùng có lợi, thực hiện nhất quán đường lối đối ngoại độc lập, tự chủ, hoà bình, hợp tác và phát triển; đa dạng hoá, đa phương hoá trong quan hệ đối ngoại; chủ động và tích cực hội nhập quốc tế; là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế\" được Đại hội nào xác định?",
+    "opts": [
+      "Đại hội XII",
+      "Đại hội XI",
+      "Đại hội X",
+      "Đại hội IX"
+    ],
+    "ans": 0,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Cấu trúc hệ thống chính trị ở Việt Nam hiện nay bao gồm những bộ phận nào?",
+    "opts": [
+      "Đảng Cộng sản Việt Nam",
+      "Nhà nước",
+      "Mặt trận Tổ quốc Việt Nam và các đoàn thể chính trị xã hội",
+      "Tất cả đều đúng"
+    ],
+    "ans": 3,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Đại hội XII của Đảng chủ trương triển khai mạnh mẽ định hướng chiến lược chủ động và tích cực hội nhập quốc tế hiện nay lấy hội nhập lĩnh vực nào là trọng tâm?",
+    "opts": [
+      "Chính trị",
+      "Kinh tế",
+      "Văn hóa, xã hội",
+      "Quốc phòng, an ninh"
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Hội nghị nào của Ban Chấp hành Trung ương Đảng khóa III (8-1975) đã chủ trương hoàn thành thống nhất nước nhà, đưa cả nước tiến lên chủ nghĩa xã hội?",
+    "opts": [
+      "Hội nghị lần thứ 23",
+      "Hội nghị lần thứ 24",
+      "Hội nghị lần thứ 25",
+      "Hội nghị lần thứ 26"
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Đảng Lao động Việt Nam đã quyết định đổi tên thành Đảng Cộng sản Việt Nam vào thời gian nào?",
+    "opts": [
+      "Tháng 2 năm 1951",
+      "Tháng 9 năm 1960",
+      "Tháng 12 năm 1976",
+      "Tháng 3 năm 1982"
+    ],
+    "ans": 2,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Công cuộc đổi mới do Đảng Cộng sản Việt Nam khởi xướng bắt đầu từ Đại hội nào?",
+    "opts": [
+      "Đại hội IV (1975)",
+      "Đại hội V (1980)",
+      "Đại hội VI (1986)",
+      "Đại hội VII (1991)"
+    ],
+    "ans": 2,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ đi lên Chủ nghĩa xã hội (bổ sung, phát triển năm 2011) được thông qua tại Đại hội đại biểu toàn quốc lần thứ mấy của Đảng?",
+    "opts": [
+      "Đại hội VI",
+      "Đại hội IX",
+      "Đại hội XI",
+      "Đại hội XII"
+    ],
+    "ans": 2,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  },
+  {
+    "q": "Mục tiêu của sự nghiệp cách mạng to lớn của toàn Đảng, toàn dân trong công cuộc đổi mới là gì?",
+    "opts": [
+      "Xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa",
+      "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+      "Tăng trưởng kinh tế nhanh và bền vững.",
+      "Hội nhập quốc tế toàn diện"
+    ],
+    "ans": 1,
+    "cat": "Chương III – Đất nước thống nhất và đổi mới"
+  }
 ];
-const CATS = ["Lương, thưởng & phúc lợi", "Đánh giá hiệu suất", "Đào tạo, phát triển & nghề nghiệp", "Tuyển dụng & tuyển chọn", "Pháp luật lao động & tuân thủ", "Quan hệ lao động, gắn kết & văn hóa", "An toàn, sức khỏe & quản trị rủi ro", "Tổng quan, hoạch định & phân tích công việc"];
+const CATS = ["Chương I – Đảng ra đời và lãnh đạo cách mạng 1930–1945", "Chương II – Kháng chiến và giải phóng dân tộc 1945–1975", "Chương III – Đất nước thống nhất và đổi mới"];
+
 
 let questions = [...ALL_QUESTIONS];
 let currentIdx = 0;
@@ -659,7 +959,7 @@ function checkAnswer(selected, correct, clickedBtn, q) {
     feedbackEl.style.display = 'block';
     titleEl.className = 'feedback-title correct-title';
     titleEl.textContent = '✅ Chính xác!';
-    const enc = ['Tuyệt vời! Bạn nắm vững khái niệm này rồi!','Xuất sắc! Tiếp tục phát huy nhé!','Đúng rồi! Bạn đang rất ổn đấy!','Perfect! Kiến thức nhân sự vững chắc!','Bingo! Bạn hiểu đúng hoàn toàn!'];
+    const enc = ['Tuyệt vời! Bạn nắm vững khái niệm này rồi!','Xuất sắc! Tiếp tục phát huy nhé!','Đúng rồi! Bạn đang rất ổn đấy!','Perfect! Kiến thức kinh tế vững chắc!','Bingo! Bạn hiểu đúng hoàn toàn!'];
     bodyEl.textContent = enc[Math.floor(Math.random() * enc.length)];
     spawnParticles();
   } else {
@@ -697,7 +997,7 @@ function showCompletion() {
 }
 
 function spawnParticles(big = false) {
-  const colors = ['#3b82f6','#06b6d4','#22c55e','#f59e0b','#f472b6'];
+  const colors = ['#7c5cfc','#fc5c7d','#22c55e','#f4c430','#38bdf8'];
   const count = big ? 3 : 1;
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
